@@ -5,8 +5,9 @@ import del3 from './data/del-3.js';
 import del4 from './data/del-4.js';
 import del5 from './data/del-5.js';
 import del6 from './data/del-6.js';
+import del7 from './data/del-7.js';
 
-export const STREKER = [...del1, ...del2, ...del3, ...del4, ...del5, ...del6];
+export const STREKER = [...del1, ...del2, ...del3, ...del4, ...del5, ...del6, ...del7];
 
 const etterId = new Map(STREKER.map((s) => [s.id, s]));
 

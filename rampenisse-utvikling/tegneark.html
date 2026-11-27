@@ -22,7 +22,8 @@
   import { finnStrek } from '../rampenisse/streker.js';
   document.getElementById('defs').innerHTML = SYMBOLER;
   const ark = document.getElementById('ark');
-  const ider = Object.keys(SCENER);
+  const filter = new URLSearchParams(location.search).get('ider');
+  const ider = filter ? filter.split(',').filter((id) => id in SCENER) : Object.keys(SCENER);
   document.getElementById('tittel').textContent = `Tegneark – ${ider.length} tegninger`;
   for (const id of ider) {
     const fig = document.createElement('figure');

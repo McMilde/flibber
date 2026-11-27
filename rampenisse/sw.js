@@ -16,6 +16,7 @@ const FILER = [
   'data/del-4.js',
   'data/del-5.js',
   'data/del-6.js',
+  'data/del-7.js',
   'tegninger/index.js',
   'tegninger/symboler.js',
   'tegninger/scener-1.js',
