@@ -96,9 +96,9 @@ export const SYMBOLER = `
 
   <!-- Nissen kikker opp over en kant. Anker: midt på kanten. Hendene holder i kanten. -->
   <g id="nisse-kikker" ${K}>
-    <use href="#nisse-hode" y="8"/>
-    <circle cx="-22" cy="1" r="5.5" fill="#F4C7A1"/>
-    <circle cx="22" cy="1" r="5.5" fill="#F4C7A1"/>
+    <use href="#nisse-hode" y="2"/>
+    <circle cx="-21" cy="0" r="5.5" fill="#F4C7A1"/>
+    <circle cx="21" cy="0" r="5.5" fill="#F4C7A1"/>
   </g>
 
   <!-- Lapp fra nissen. Anker: midt på lappen. 34 x 26. -->

@@ -1,0 +1,184 @@
+"""Nettlesertester for Rampenisse generator. Kjør: cd rampenisse-utvikling && python -m pytest e2e -q"""
+from playwright.sync_api import expect
+
+KJENT_ID = "nissen-fisker-godteri"
+KJENT_TITTEL = "Nissen er på fisketur"
+UTEN_TEGNING_ID = "gronn-melk"
+IPHONE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 "
+             "(KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1")
+
+
+def generer(side):
+    side.get_by_role("button", name="Generer rampestrek").click()
+
+
+def gjeldende_id(side):
+    return side.locator("#strek").get_attribute("data-id")
+
+
+def antall_streker(side):
+    return side.evaluate("async () => (await import('./streker.js')).STREKER.length")
+
+
+def test_forste_besok_viser_velkomst_og_knapp(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    expect(side.locator("h1")).to_have_text("Rampenisse generator")
+    expect(side.get_by_role("button", name="Generer rampestrek")).to_be_visible()
+    expect(side.locator("#velkomst")).to_be_visible()
+    expect(side.locator("#strek")).to_be_hidden()
+
+
+def test_generer_viser_strek(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    generer(side)
+    expect(side.locator("#strek h2")).to_be_visible()
+    assert side.locator("#strek h2").inner_text().strip()
+    assert side.locator("#trenger li").count() >= 1
+    assert 2 <= side.locator("#steg li").count() <= 4
+    assert side.evaluate("location.hash") == "#" + gjeldende_id(side)
+    expect(side.locator("#velkomst")).to_be_hidden()
+
+
+def test_ingen_gjentakelse_pa_rad(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    n = min(30, antall_streker(side))
+    sett = []
+    for _ in range(n):
+        generer(side)
+        sett.append(gjeldende_id(side))
+    assert len(set(sett)) == n, f"gjentakelse før alle var vist: {sett}"
+
+
+def test_husker_sette_streker_etter_ny_innlasting(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    generer(side)
+    forste = gjeldende_id(side)
+    side.goto(base_url)  # uten lenke-id
+    n = antall_streker(side)
+    for _ in range(n - 1):
+        generer(side)
+        assert gjeldende_id(side) != forste
+
+
+def test_delt_lenke_apner_strek(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#" + KJENT_ID)
+    expect(side.locator("#strek h2")).to_have_text(KJENT_TITTEL)
+
+
+def test_ukjent_lenke_gir_melding_og_strek(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#finnes-ikke")
+    expect(side.locator("#melding")).to_contain_text("Fant ikke den rampestreken")
+    expect(side.locator("#strek h2")).to_be_visible()
+
+
+def test_lagring_blokkert(ny_side, base_url):
+    blokker = """
+      Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blokkert', 'SecurityError'); } });
+    """
+    side = ny_side(init_script=blokker)
+    side.goto(base_url)
+    generer(side)
+    expect(side.locator("#strek h2")).to_be_visible()
+    forste = gjeldende_id(side)
+    generer(side)
+    assert gjeldende_id(side) != forste
+
+
+def test_del_med_share_api_sender_lenke(ny_side, base_url):
+    side = ny_side(init_script="navigator.share = (d) => { window.__delt = d; return Promise.resolve(); };")
+    side.goto(base_url + "#" + KJENT_ID)
+    side.get_by_role("button", name="Del").click()
+    delt = side.evaluate("window.__delt")
+    assert delt["url"].endswith("/rampenisse/#" + KJENT_ID)
+    assert KJENT_TITTEL in delt["title"]
+
+
+def test_del_uten_share_api_kopierer(ny_side, base_url):
+    side = ny_side(init_script="Object.defineProperty(Navigator.prototype, 'share', { value: undefined, configurable: true });",
+                   permissions=["clipboard-read", "clipboard-write"])
+    side.goto(base_url + "#" + KJENT_ID)
+    side.get_by_role("button", name="Del").click()
+    expect(side.locator("#melding")).to_contain_text("Lenken er kopiert")
+    assert side.evaluate("navigator.clipboard.readText()").endswith("#" + KJENT_ID)
+
+
+def test_del_avbrutt_gir_ingen_feil(ny_side, base_url):
+    side = ny_side(init_script="navigator.share = () => Promise.reject(new DOMException('avbrutt', 'AbortError'));")
+    side.goto(base_url + "#" + KJENT_ID)
+    side.get_by_role("button", name="Del").click()
+    side.wait_for_timeout(300)
+    expect(side.locator("#melding")).to_have_text("")
+
+
+def test_tegning_vises(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#" + KJENT_ID)
+    figur = side.locator("#strek figure")
+    expect(figur).to_be_visible()
+    boks = figur.locator("svg use").first.bounding_box()
+    assert boks and boks["height"] > 20, "tegnedelene ble ikke tegnet"
+
+
+def test_strek_uten_tegning_har_ingen_figur(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#" + UTEN_TEGNING_ID)
+    expect(side.locator("#strek h2")).to_be_visible()
+    expect(side.locator("#strek figure")).to_be_hidden()
+
+
+def test_ingen_sidelengs_rulling(ny_side, base_url):
+    for bredde, hoyde in [(390, 540), (390, 780), (1366, 768), (320, 568)]:
+        side = ny_side(bredde, hoyde)
+        side.goto(base_url + "#" + KJENT_ID)
+        expect(side.locator("#strek h2")).to_be_visible()
+        bredder = side.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+        assert bredder[0] <= bredder[1], f"sidelengs rulling ved {bredde}x{hoyde}: {bredder}"
+
+
+def test_knappen_er_synlig_pa_lav_skjerm(ny_side, base_url):
+    side = ny_side(390, 540)
+    side.goto(base_url + "#" + KJENT_ID)
+    knapp = side.get_by_role("button", name="Generer rampestrek")
+    expect(knapp).to_be_in_viewport()
+
+
+def test_installasjonshjelp_ios(ny_side, base_url):
+    side = ny_side(user_agent=IPHONE_UA)
+    side.goto(base_url)
+    side.get_by_role("button", name="Legg til på hjemskjermen").click()
+    expect(side.locator("#installer-hjelp")).to_be_visible()
+    expect(side.locator("#installer-hjelp")).to_contain_text("Legg til på Hjem-skjerm")
+
+
+def test_ny_runde_gir_beskjed(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    for _ in range(antall_streker(side)):
+        generer(side)
+    expect(side.locator("#melding")).to_have_text("")
+    generer(side)
+    expect(side.locator("#melding")).to_contain_text("Du har sett alle rampestrekene")
+
+
+def test_etter_trykk_vises_kortet_overst(ny_side, base_url):
+    side = ny_side(390, 780)
+    side.goto(base_url + "#" + KJENT_ID)
+    side.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    generer(side)
+    side.wait_for_timeout(900)
+    topp = side.locator("#kort-ramme").bounding_box()["y"]
+    assert -5 <= topp <= 40, f"kortet starter {topp}px fra toppen av skjermen"
+
+
+def test_pc_viser_tittel_og_tegning_uten_rulling(ny_side, base_url):
+    side = ny_side(1366, 768)
+    side.goto(base_url + "#" + KJENT_ID)
+    expect(side.locator("#strek h2")).to_be_in_viewport(ratio=1)
+    expect(side.locator("#steg")).to_be_in_viewport(ratio=0.5)
+    expect(side.locator("#tegning")).to_be_in_viewport(ratio=0.8)

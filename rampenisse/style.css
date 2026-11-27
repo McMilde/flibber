@@ -1,0 +1,392 @@
+/* Rampenisse generator – norsk strikkejul.
+   Rød strikkebakgrunn med selburose-bånd, hvitt kort, grangrønn tekst og knapp. */
+
+@font-face { font-family: 'Bagel Fat One'; src: url('fonter/bagel-fat-one-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonter/atkinson-hyperlegible-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonter/atkinson-hyperlegible-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Gochi Hand'; src: url('fonter/gochi-hand-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --luerod: #C6232F;
+  --luerod-dyp: #8E1520;
+  --granskog: #17392B;
+  --granskog-dyp: #0D2219;
+  --sno: #FFFFFF;
+  --frost: #DCE8E4;
+  --gull: #E8B33A;
+  --lapp: #FFF4C2;
+  --overskrift: 'Bagel Fat One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --tekst: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand: 'Gochi Hand', 'Comic Sans MS', cursive;
+  --kikk-hoyde: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+#tegnedeler { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 400 1.0625rem/1.5 var(--tekst);
+  color: var(--granskog);
+  background-color: var(--luerod);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpath d='M2 3 Q4 10 7 13 M12 3 Q10 10 7 13' fill='none' stroke='%23A81B26' stroke-width='2.4' stroke-linecap='round' opacity='0.45'/%3E%3C/svg%3E");
+  overflow-x: hidden;
+}
+
+/* ---------- Toppen med strikkebånd ---------- */
+
+.topp {
+  text-align: center;
+  padding: env(safe-area-inset-top) 16px 0;
+}
+
+.strikk {
+  height: 76px;
+  margin: 0 -16px;
+  background:
+    linear-gradient(var(--sno), var(--sno)) top 4px left 0 / 100% 3px no-repeat,
+    linear-gradient(var(--sno), var(--sno)) bottom 4px left 0 / 100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' viewBox='0 0 48 56'%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M24.0 26.4L21.6 22.3L24.0 15.0L26.4 22.3ZM25.1 26.9L26.4 22.3L33.2 18.8L29.7 25.6ZM25.6 28.0L29.7 25.6L37.0 28.0L29.7 30.4ZM25.1 29.1L29.7 30.4L33.2 37.2L26.4 33.7ZM24.0 29.6L26.4 33.7L24.0 41.0L21.6 33.7ZM22.9 29.1L21.6 33.7L14.8 37.2L18.3 30.4ZM22.4 28.0L18.3 30.4L11.0 28.0L18.3 25.6ZM22.9 26.9L18.3 25.6L14.8 18.8L21.6 22.3Z'/%3E%3Cpath d='M6 1.5L9.5 5L6 8.5L2.5 5ZM18 1.5L21.5 5L18 8.5L14.5 5ZM30 1.5L33.5 5L30 8.5L26.5 5ZM42 1.5L45.5 5L42 8.5L38.5 5ZM6 47.5L9.5 51L6 54.5L2.5 51ZM18 47.5L21.5 51L18 54.5L14.5 51ZM30 47.5L33.5 51L30 54.5L26.5 51ZM42 47.5L45.5 51L42 54.5L38.5 51ZM0 24L4 28L0 32L-4 28ZM48 24L52 28L48 32L44 28Z'/%3E%3C/g%3E%3C/svg%3E") center 10px / 48px 56px repeat-x;
+}
+
+h1 {
+  margin: 14px 0 2px;
+  font: 400 clamp(2.1rem, 10.5vw, 3.5rem)/1 var(--overskrift);
+  letter-spacing: 0.005em;
+  color: var(--sno);
+  text-shadow: 0 4px 0 var(--luerod-dyp);
+  text-wrap: balance;
+}
+
+.ingress {
+  margin: 8px 0 6px;
+  color: var(--sno);
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* ---------- Kortet ---------- */
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+.kort-ramme {
+  position: relative;
+  padding-top: var(--kikk-hoyde);
+}
+
+.kikk {
+  position: absolute;
+  top: 0;
+  right: 26px;
+  width: 84px;
+  height: var(--kikk-hoyde);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kikk svg {
+  position: absolute;
+  left: 0;
+  bottom: -6.3px; /* 6 av 66 enheter av tegningen ligger under kortkanten */
+  width: 84px;
+  height: 69.3px;
+  overflow: visible;
+}
+
+.kort {
+  position: relative;
+  background: var(--sno);
+  border-radius: 22px;
+  padding: 20px 20px 22px;
+  box-shadow: 0 6px 0 var(--luerod-dyp);
+}
+
+.kort h2 {
+  margin: 0 0 10px;
+  font: 400 clamp(1.6rem, 7vw, 2.15rem)/1.08 var(--overskrift);
+  color: var(--granskog);
+  text-wrap: balance;
+}
+
+.kort h3 {
+  margin: 20px 0 8px;
+  font: 700 1rem/1.3 var(--tekst);
+  color: var(--luerod);
+}
+
+#tegning {
+  margin: -6px -6px 16px;
+  background: var(--frost);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#tegning svg { display: block; width: 100%; height: auto; }
+
+.merker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.merker li {
+  padding: 2px 11px;
+  border-radius: 99px;
+  background: var(--frost);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hva { margin: 0; font-size: 1.1rem; }
+
+.trenger { margin: 0; padding: 0; list-style: none; }
+
+.trenger li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+/* Liten gullrute – en maske fra selburosa */
+.trenger li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  background: var(--gull);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+.steg { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
+
+.steg li {
+  position: relative;
+  counter-increment: steg;
+  padding: 4px 0 10px 44px;
+  min-height: 34px;
+}
+
+.steg li::before {
+  content: counter(steg);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--granskog);
+  color: var(--sno);
+  font: 400 1rem/1 var(--overskrift);
+}
+
+.lapp {
+  margin: 6px 4px 2px;
+  padding: 14px 18px 16px;
+  background: var(--lapp);
+  border-radius: 3px;
+  box-shadow: 0 3px 0 rgba(23, 57, 43, 0.14);
+  transform: rotate(-1.2deg);
+  font: 400 1.4rem/1.25 var(--hand);
+  color: var(--granskog);
+}
+
+.del-knapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 9px 18px 9px 14px;
+  border: 2px solid var(--granskog);
+  border-radius: 99px;
+  background: var(--sno);
+  color: var(--granskog);
+  font: 700 1rem/1 var(--tekst);
+  cursor: pointer;
+}
+
+.del-knapp svg { width: 20px; height: 20px; }
+.del-knapp:hover { background: var(--frost); }
+
+/* Velkomst før første trykk */
+.velkomst-steg { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
+.velkomst-steg li { position: relative; counter-increment: steg; padding: 4px 0 10px 44px; min-height: 34px; }
+.velkomst-steg li::before {
+  content: counter(steg);
+  position: absolute; left: 0; top: 2px; width: 31px; height: 31px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--frost); color: var(--granskog);
+  font: 400 1rem/1 var(--overskrift);
+}
+
+/* ---------- Bunnen ---------- */
+
+.bunn {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 22px 16px calc(120px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--sno);
+  font-size: 0.9375rem;
+}
+
+.bunn p { margin: 4px 0 0; opacity: 0.9; }
+
+.lenkeknapp {
+  padding: 8px 6px;
+  border: 0;
+  background: none;
+  color: var(--sno);
+  font: 700 1rem/1.3 var(--tekst);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.knappefelt {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 26px 16px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--luerod) 62%, rgba(198, 35, 47, 0));
+  pointer-events: none;
+}
+
+.generer {
+  pointer-events: auto;
+  width: min(100%, 34rem);
+  min-height: 62px;
+  padding: 8px 20px;
+  border: 3px solid var(--sno);
+  border-radius: 99px;
+  background: var(--granskog);
+  color: var(--sno);
+  font: 400 1.4rem/1 var(--overskrift);
+  letter-spacing: 0.01em;
+  box-shadow: 0 5px 0 var(--granskog-dyp);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.generer:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--granskog-dyp); }
+
+:focus-visible { outline: 3px solid var(--gull); outline-offset: 3px; }
+
+.melding {
+  position: fixed;
+  left: 50%;
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  z-index: 6;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--granskog);
+  color: var(--sno);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 0 var(--granskog-dyp);
+  overflow-wrap: anywhere;
+}
+
+.melding:empty { display: none; }
+
+/* ---------- Hjelp til å legge på hjemskjermen ---------- */
+
+.hjelp {
+  width: min(26rem, calc(100% - 32px));
+  padding: 22px 22px 18px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--granskog);
+  font: 400 1.0625rem/1.5 var(--tekst);
+}
+
+.hjelp::backdrop { background: rgba(13, 34, 25, 0.6); }
+.hjelp h2 { margin: 0 0 12px; font: 400 1.5rem/1.1 var(--overskrift); }
+.hjelp ol { margin: 0; padding-left: 1.3em; }
+.hjelp li { margin-bottom: 6px; }
+
+.lukk {
+  margin-top: 14px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--granskog);
+  color: var(--sno);
+  font: 700 1rem/1 var(--tekst);
+  cursor: pointer;
+}
+
+/* ---------- Bevegelse: nissen dukker og kortet får et dytt ---------- */
+
+.ny .kikk svg { animation: dukk 560ms cubic-bezier(0.3, 0.7, 0.4, 1); }
+.ny .kort { animation: dytt 360ms ease-out; }
+
+@keyframes dukk {
+  0% { transform: translateY(0); }
+  38% { transform: translateY(72px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes dytt {
+  0% { transform: translateY(5px) rotate(-0.5deg); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny .kikk svg, .ny .kort { animation: none; }
+  .generer { transition: none; }
+}
+
+@media (min-width: 700px) {
+  .kort { padding: 26px 30px 28px; }
+  #tegning { margin: -10px -14px 20px; }
+  .ingress { font-size: 1.125rem; }
+}
+
+/* Store skjermer: tegningen til venstre, teksten til høyre */
+@media (min-width: 1000px) {
+  main { max-width: 66rem; }
+  .kort-ramme { max-width: 36rem; margin: 0 auto; }
+  .kort-ramme.med-tegning { max-width: 66rem; }
+  .strikk { height: 70px; }
+  h1 { margin-top: 10px; }
+
+  .med-tegning #strek {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 36px;
+    align-items: start;
+  }
+  .med-tegning #strek > * { grid-column: 2; }
+  .med-tegning #strek > #tegning {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    margin: -6px 0 0 -10px;
+    position: sticky;
+    top: 20px;
+  }
+  .med-tegning #strek > .del-knapp { justify-self: start; }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rampenisse generator</title>
+  <meta name="description" content="Trenger rampenissen en idé i kveld? Trykk på knappen og få en enkel, morsom rampestrek – med tegning når det trengs.">
+  <meta property="og:title" content="Rampenisse generator">
+  <meta property="og:description" content="Trenger rampenissen en idé i kveld? Trykk på knappen og få en enkel, morsom rampestrek.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#C6232F">
+  <link rel="preload" href="fonter/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonter/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg id="tegnedeler" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+
+  <header class="topp">
+    <div class="strikk" aria-hidden="true"></div>
+    <h1>Rampenisse generator</h1>
+    <p class="ingress">En ny rampestrek hver gang du trykker.</p>
+  </header>
+
+  <main>
+    <div class="kort-ramme" id="kort-ramme">
+      <div class="kikk" aria-hidden="true">
+        <svg viewBox="-40 -60 80 66"><use href="#nisse-kikker"/></svg>
+      </div>
+      <article class="kort" id="kort">
+        <section id="velkomst">
+          <h2 class="velkomst-tittel">Hva skal nissen finne på i natt?</h2>
+          <ol class="velkomst-steg">
+            <li>Trykk på knappen og få en rampestrek.</li>
+            <li>Passer den ikke? Trykk igjen.</li>
+            <li>Gjør streken når barna sover – og se ansiktene deres i morgen.</li>
+          </ol>
+        </section>
+
+        <section id="strek" hidden>
+          <figure id="tegning" hidden>
+            <svg viewBox="0 0 320 220" role="img"></svg>
+          </figure>
+          <h2 id="strek-tittel"></h2>
+          <ul class="merker" id="merker"></ul>
+          <p id="strek-hva" class="hva"></p>
+          <h3>Du trenger</h3>
+          <ul id="trenger" class="trenger"></ul>
+          <h3>Slik gjør du</h3>
+          <ol id="steg" class="steg"></ol>
+          <div id="lapp-boks" hidden>
+            <h3>Lapp fra nissen</h3>
+            <p id="lapp-tekst" class="lapp"></p>
+          </div>
+          <button type="button" id="del" class="del-knapp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Del</span>
+          </button>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="bunn">
+    <button type="button" id="installer" class="lenkeknapp">Legg til på hjemskjermen</button>
+    <p>Gratis for alle. Siden husker hvilke streker du har sett – bare på din egen telefon.</p>
+  </footer>
+
+  <p id="melding" class="melding" role="status" aria-live="polite"></p>
+
+  <div class="knappefelt">
+    <button type="button" id="generer" class="generer">Generer rampestrek</button>
+  </div>
+
+  <dialog id="installer-hjelp" class="hjelp" aria-labelledby="hjelp-tittel">
+    <h2 id="hjelp-tittel">Legg Rampenissen på hjemskjermen</h2>
+    <div id="hjelp-ios" hidden>
+      <ol>
+        <li>Trykk på Del-knappen (firkanten med pil opp) nederst i Safari.</li>
+        <li>Bla ned og velg «Legg til på Hjem-skjerm».</li>
+        <li>Trykk «Legg til». Nå ligger nissen blant appene dine.</li>
+      </ol>
+    </div>
+    <div id="hjelp-android" hidden>
+      <ol>
+        <li>Trykk på menyen (de tre prikkene) øverst til høyre i Chrome.</li>
+        <li>Velg «Installer app» eller «Legg til på startsiden».</li>
+        <li>Trykk «Installer». Nå ligger nissen blant appene dine.</li>
+      </ol>
+    </div>
+    <div id="hjelp-annen" hidden>
+      <p>Åpne flibber.no/rampenisse på telefonen, så kan du legge den til på hjemskjermen derfra.</p>
+    </div>
+    <form method="dialog"><button class="lukk">Lukk</button></form>
+  </dialog>
+</body>
+</html>
