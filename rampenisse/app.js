@@ -177,3 +177,9 @@ $('installer').addEventListener('click', installer);
 $('installer').hidden = kjorerSomApp();
 window.addEventListener('hashchange', visFraLenke);
 visFraLenke();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {
+    // Uten service worker virker siden fortsatt, bare ikke uten nett.
+  });
+}

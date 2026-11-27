@@ -182,3 +182,56 @@ def test_pc_viser_tittel_og_tegning_uten_rulling(ny_side, base_url):
     expect(side.locator("#strek h2")).to_be_in_viewport(ratio=1)
     expect(side.locator("#steg")).to_be_in_viewport(ratio=0.5)
     expect(side.locator("#tegning")).to_be_in_viewport(ratio=0.8)
+
+
+def test_manifest_og_ikoner(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    href = side.locator("link[rel=manifest]").get_attribute("href")
+    svar = side.request.get(base_url + href)
+    assert svar.ok
+    m = svar.json()
+    assert m["name"] == "Rampenisse generator"
+    assert m["short_name"] == "Rampenisse"
+    assert m["start_url"] == "./" and m["scope"] == "./" and m["display"] == "standalone"
+    formaal = set()
+    for ikon in m["icons"]:
+        bilde = side.request.get(base_url + ikon["src"])
+        assert bilde.ok, ikon["src"]
+        b, h = (int(x) for x in ikon["sizes"].split("x"))
+        data = bilde.body()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n", ikon["src"]
+        assert int.from_bytes(data[16:20], "big") == b and int.from_bytes(data[20:24], "big") == h, ikon["src"]
+        formaal.add(ikon.get("purpose", "any"))
+    assert {"any", "maskable"} <= formaal
+    for rel in ["apple-touch-icon", "icon"]:
+        assert side.request.get(base_url + side.locator(f"link[rel={rel}]").get_attribute("href")).ok
+    og = side.locator("meta[property='og:image']").get_attribute("content")
+    assert og == "https://flibber.no/rampenisse/ikon/del-bilde.png"
+    assert side.request.get(base_url + "ikon/del-bilde.png").ok
+
+
+def _vent_pa_service_worker(side):
+    side.wait_for_function("navigator.serviceWorker.controller !== null", timeout=10000)
+
+
+def test_service_worker_omfang(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    _vent_pa_service_worker(side)
+    omfang = side.evaluate("navigator.serviceWorker.getRegistration().then(r => r && r.scope)")
+    assert omfang.endswith("/rampenisse/")
+
+
+def test_virker_uten_nett(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    _vent_pa_service_worker(side)
+    side.wait_for_timeout(500)
+    side.context.set_offline(True)
+    side.reload()
+    generer(side)
+    expect(side.locator("#strek h2")).to_be_visible()
+    side.goto(base_url + "#" + KJENT_ID)
+    expect(side.locator("#strek h2")).to_have_text(KJENT_TITTEL)
+    expect(side.locator("#tegning")).to_be_visible()

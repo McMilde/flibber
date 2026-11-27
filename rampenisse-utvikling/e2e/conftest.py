@@ -20,10 +20,15 @@ class StilleHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class StilleServer(socketserver.ThreadingTCPServer):
+    def handle_error(self, request, client_address):
+        pass  # nettleseren lukker ofte forbindelser midt i en nedlasting når en test er ferdig
+
+
 @pytest.fixture(scope="session")
 def base_url():
     handler = functools.partial(StilleHandler, directory=str(REPO))
-    server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    server = StilleServer(("127.0.0.1", 0), handler)
     server.daemon_threads = True
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{server.server_address[1]}/rampenisse/"
