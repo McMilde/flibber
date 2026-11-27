@@ -121,8 +121,8 @@ def test_tegning_vises(ny_side, base_url):
     side.goto(base_url + "#" + KJENT_ID)
     figur = side.locator("#strek figure")
     expect(figur).to_be_visible()
-    boks = figur.locator("svg use").first.bounding_box()
-    assert boks and boks["height"] > 20, "tegnedelene ble ikke tegnet"
+    boks = figur.locator("svg use[href='#nisse-sitter']").bounding_box()
+    assert boks and boks["height"] > 60, f"nissen ble ikke tegnet: {boks}"
 
 
 def test_strek_uten_tegning_har_ingen_figur(ny_side, base_url):
@@ -235,3 +235,10 @@ def test_virker_uten_nett(ny_side, base_url):
     side.goto(base_url + "#" + KJENT_ID)
     expect(side.locator("#strek h2")).to_have_text(KJENT_TITTEL)
     expect(side.locator("#tegning")).to_be_visible()
+
+
+def test_velkomst_viser_antall_streker(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    n = antall_streker(side)
+    expect(side.locator("#velkomst")).to_contain_text(f"Nissen har {n} rampestreker i sekken")

@@ -171,6 +171,7 @@ window.addEventListener('appinstalled', () => { $('installer').hidden = true; })
 // ---------- Oppstart ----------
 
 $('tegnedeler').innerHTML = SYMBOLER;
+$('antall').textContent = `Nissen har ${STREKER.length} rampestreker i sekken.`;
 $('generer').addEventListener('click', generer);
 $('del').addEventListener('click', del);
 $('installer').addEventListener('click', installer);

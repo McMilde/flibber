@@ -223,6 +223,7 @@ main {
 .del-knapp:hover { background: var(--frost); }
 
 /* Velkomst før første trykk */
+.antall { margin: -4px 0 16px; font-weight: 700; color: var(--luerod); }
 .velkomst-steg { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
 .velkomst-steg li { position: relative; counter-increment: steg; padding: 4px 0 10px 44px; min-height: 34px; }
 .velkomst-steg li::before {

@@ -2,3 +2,5 @@ data/
 node_modules/
 *.db
 .playwright-mcp/
+__pycache__/
+.pytest_cache/
