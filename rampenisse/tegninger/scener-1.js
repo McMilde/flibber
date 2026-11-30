@@ -31,15 +31,17 @@ export default {
     <rect x="50" y="56" width="12" height="32" fill="#E8B33A" ${K} stroke-width="2"/>
     <rect x="28" y="114" width="12" height="30" fill="#DCE8E4" ${K} stroke-width="2"/>
     <rect x="42" y="118" width="10" height="26" fill="#C6232F" ${K} stroke-width="2"/>
-    <path d="M250 112 L250 200 M296 112 L296 200" fill="none" ${K}/>
-    <rect x="244" y="150" width="60" height="10" rx="3" fill="#C08A5B" ${K}/>
-    <rect x="290" y="96" width="12" height="62" rx="4" fill="#C08A5B" ${K}/>
-    <path d="M88 40 L294 100" fill="none" stroke="#17392B" stroke-width="2"/>
-    <path d="M182 74 L182 67 q0 -8 -6 -8 q-5 0 -5 5" fill="none" stroke="#17392B" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M182 74 L146 88 L218 88 Z" fill="none" stroke="#17392B" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M182 74 L146 88 L218 88 Z" fill="none" stroke="#9AA9A4" stroke-width="2" stroke-linejoin="round"/>
-    <use href="#nisse-henger" x="182" y="90"/>
-    <path d="M132 76 l-24 -6 M128 94 l-28 -4 M134 112 l-22 -2" fill="none" ${K} stroke-width="2" opacity="0.6"/>
+    <rect x="238" y="74" width="66" height="96" fill="#BFE0E8" ${K}/>
+    <path d="M271 74 L271 170 M238 122 L304 122" fill="none" ${K} stroke-width="2.5"/>
+    <path d="M232 66 Q244 120 236 176 L226 176 L226 66 Z" fill="#C6232F" ${K}/>
+    <path d="M310 66 Q298 120 306 176 L316 176 L316 66 Z" fill="#C6232F" ${K}/>
+    <path d="M220 64 L320 64" fill="none" ${K} stroke-width="4"/>
+    <path d="M88 38 L300 64" fill="none" stroke="#17392B" stroke-width="2"/>
+    <path d="M182 57 L182 52 q0 -8 -6 -8 q-5 0 -5 5" fill="none" stroke="#17392B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M182 57 L146 71 L218 71 Z" fill="none" stroke="#17392B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M182 57 L146 71 L218 71 Z" fill="none" stroke="#9AA9A4" stroke-width="2" stroke-linejoin="round"/>
+    <use href="#nisse-henger" x="182" y="73"/>
+    <path d="M132 64 l-24 -6 M128 82 l-28 -4 M134 100 l-22 -2" fill="none" ${K} stroke-width="2" opacity="0.6"/>
   `,
 
   'snoengel-i-melet': `
