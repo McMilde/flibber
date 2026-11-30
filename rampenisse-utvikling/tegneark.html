@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Tegneark – Rampenisse generator</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; background: #f2f4f3; color: #17392B; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .ark { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  figure { margin: 0; background: #fff; border-radius: 12px; padding: 10px; }
+  svg { width: 100%; height: auto; display: block; background: #DCE8E4; border-radius: 8px; }
+  figcaption { font-size: 13px; padding: 8px 2px 0; }
+  .id { color: #6b7c76; font-size: 11px; }
+</style>
+</head>
+<body>
+<h1 id="tittel">Tegneark</h1>
+<div class="ark" id="ark"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<script type="module">
+  import { SCENER, SYMBOLER } from '../rampenisse/tegninger/index.js';
+  import { finnStrek } from '../rampenisse/streker.js';
+  document.getElementById('defs').innerHTML = SYMBOLER;
+  const ark = document.getElementById('ark');
+  const filter = new URLSearchParams(location.search).get('ider');
+  const ider = filter ? filter.split(',').filter((id) => id in SCENER) : Object.keys(SCENER);
+  document.getElementById('tittel').textContent = `Tegneark – ${ider.length} tegninger`;
+  for (const id of ider) {
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<svg viewBox="0 0 320 220">${SCENER[id]}</svg><figcaption>${finnStrek(id)?.tittel ?? '(ukjent strek)'}<br><span class="id">${id}</span></figcaption>`;
+    ark.append(fig);
+  }
+  document.body.dataset.klar = 'ja';
+</script>
+</body>
+</html>

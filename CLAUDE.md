@@ -38,3 +38,47 @@ Skriv forklaringer til eieren på vanlig norsk, uten faguttrykk.
 - Ta med alle tilstander: lasting, tom liste, feil (topplisten er nede, men spillet virker likevel) og tilbakemelding når noe er gjort.
 - Ved større endringer i utseendet: test i Playwright på både mobil (390×780) og PC (1366×768), se på skjermbildene og rett opp feil før du sier at noe er ferdig.
 - Skill tydelig mellom hva som er bygget og hva som faktisk er testet når du rapporterer.
+
+---
+
+# Rampenisse generator (flibber.no/rampenisse)
+
+Et privat familieprosjekt, ikke Mack. Det ligger på samme domene og i samme repo som Pipeslipp, men har ingenting med spillet å gjøre. Det er en gratis side der foreldre trykker på «Generer rampestrek» og får en tilfeldig, enkel rampestrek til rampenissen. Siden kan legges på hjemskjermen som en app.
+
+## Hva som er bestemt (2026-11-27)
+- Siden har én knapp og ingen filtre. Valg av tid eller rot og desemberplan er valgt bort.
+- Ingen innlogging, server, database eller sporing. Alt skjer på telefonen. Hvilke streker som er vist huskes i `localStorage`, og samme strek kommer ikke igjen før alle er vist.
+- Del-knappen deler lenken `flibber.no/rampenisse/#<strek-id>`, som åpner akkurat den streken.
+- Strekene må være trygge med en 5-åring i huset. Det betyr ingen ballonger, levende lys, ovn eller apparater, batterier, magneter, småting som kan svelges, kjemikalier, kniv eller saks som blir liggende, eller snorer i halshøyde. Strekene skal heller ikke være slemme, skumle eller ødelegge noe. `rampenisse-utvikling/tests/streker.test.js` har en liste med forbudte ord, men les også selv.
+- Tegningene er egne SVG-tegninger i én fast stil: grangrønn kontur, flate farger og én felles nissefigur.
+
+## Filer
+- `rampenisse/`: alt som publiseres.
+  - `app.js` styrer siden.
+  - `trekk.js` trekker streker uten gjentakelse.
+  - `streker.js` samler `data/del-1.js` … `del-7.js`.
+  - `tegninger/symboler.js` har de felles tegnedelene. `tegninger/scener-*.js` har én tegning per strek-id.
+  - `sw.js` gjør at siden virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers ser folk gammelt innhold.
+- `rampenisse-utvikling/`: tester og verktøy, som ikke brukes av siden.
+  - `verktoy/skjermbilde.py` tar skjermbilder.
+  - `verktoy/lag_ikoner.py` lager app-ikonene og delingsbildet.
+  - `verktoy/sjekk_streker.mjs` lister alle avvik i strekene.
+  - `tegneark.html?ider=a,b` viser tegningene.
+- Datamodell for én strek: `{ id, tittel, hva, trenger[1–8], steg[2–4], lapp?, rot: 'ingen'|'litt', nissefigur: bool, tegning: bool, startForLeggetid?: true }`. `startForLeggetid` gir merket «Start før leggetid». Er `nissefigur` false, skal figuren være valgfri i stegene («hvis dere har figuren»). `tegning: true` krever en scene med samme id.
+- Arbeidsnotater og søkeresultater ligger utenfor repoet, i mappen `Rampenisse-arbeid` ved siden av repoet under PersonligeProsjekter, fordi alt i repoet blir offentlig på GitHub Pages.
+
+## Testing
+- `cd rampenisse-utvikling && npm test` kjører kontrollen av strekene, tegningene og fillisten i `sw.js`.
+- `cd rampenisse-utvikling && python -m pytest e2e -q` kjører nettlesertestene med Playwright. De starter en egen lokal server.
+- `curl` er sperret av AppLocker. Bruk Python (`urllib`) til nedlastinger.
+
+## Designarbeidsflyt
+- Bruk `frontend-design`-skillen ved større endringer i utseendet. Si fra hvis den ikke er tilgjengelig.
+- Designretningen er norsk strikkejul:
+  - rød strikkebakgrunn (`#C6232F`) med selburose-bånd
+  - hvitt kort, grangrønn tekst og knapp (`#17392B`)
+  - Bagel Fat One til overskrifter, Atkinson Hyperlegible til tekst og Gochi Hand til lappen fra nissen (fontene ligger lokalt i `fonter/`)
+- Siden er laget for slitne foreldre om kvelden. Knappen står fast nederst, der tommelen er, og teksten skal være lett å lese.
+- Ta med alle tilstander: velkomst, strek med og uten tegning, ukjent delt lenke, at alle strekene er vist, at lagring er blokkert, og kopiert lenke.
+- Ved større endringer: test i Playwright på mobil (390×780 og 390×540) og PC (1366×768), se på skjermbildene og rett feil før du sier at noe er ferdig.
+- Skill tydelig mellom hva som er bygget og hva som faktisk er testet når du rapporterer.

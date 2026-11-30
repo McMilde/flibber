@@ -1,0 +1,10 @@
+{
+  "name": "rampenisse-utvikling",
+  "private": true,
+  "type": "module",
+  "description": "Tester og verktøy for Rampenisse generator (flibber.no/rampenisse)",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

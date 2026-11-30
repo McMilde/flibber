@@ -2,3 +2,7 @@ data/
 node_modules/
 *.db
 .playwright-mcp/
+__pycache__/
+.pytest_cache/
+# Rampenissens strekfiler skal være med (regelen over gjelder Pipeslipp-serverens database)
+!rampenisse/data/

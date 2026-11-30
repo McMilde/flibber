@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../rampenisse/style.css">
+<style>
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+  body { display: grid; grid-template-rows: 76px 1fr; }
+  .strikk { margin: 0; }
+  .innhold { display: grid; grid-template-columns: minmax(0, 1fr) 480px; align-items: center; gap: 44px; padding: 0 60px 36px; }
+  h1 { text-align: left; font-size: 92px; line-height: 0.95; margin: 0; }
+  p { color: #fff; font: 700 34px/1.25 var(--tekst); margin: 22px 0 0; }
+  .kort { padding: 16px; border-radius: 26px; }
+  .kort svg { display: block; width: 100%; height: auto; background: var(--frost); border-radius: 16px; }
+</style>
+</head>
+<body>
+  <svg id="tegnedeler" width="0" height="0" aria-hidden="true"></svg>
+  <div class="strikk"></div>
+  <div class="innhold">
+    <div>
+      <h1>Rampenisse generator</h1>
+      <p>En ny rampestrek hver gang du trykker.</p>
+    </div>
+    <div class="kort"><svg viewBox="0 0 320 220" id="scene"></svg></div>
+  </div>
+<script type="module">
+  import { SCENER, SYMBOLER } from '../../rampenisse/tegninger/index.js';
+  document.getElementById('tegnedeler').innerHTML = SYMBOLER;
+  document.getElementById('scene').innerHTML = SCENER['nissen-fisker-godteri'];
+  await document.fonts.ready;
+  document.body.dataset.klar = 'ja';
+</script>
+</body>
+</html>
