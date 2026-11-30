@@ -154,6 +154,7 @@ def test_installasjonshjelp_ios(ny_side, base_url):
     side.get_by_role("button", name="Legg til på hjemskjermen").click()
     expect(side.locator("#installer-hjelp")).to_be_visible()
     expect(side.locator("#installer-hjelp")).to_contain_text("Legg til på Hjem-skjerm")
+    expect(side.locator("#installer-hjelp")).to_contain_text("…")
 
 
 def test_ny_runde_gir_beskjed(ny_side, base_url):
@@ -250,3 +251,40 @@ def test_merke_start_for_leggetid(ny_side, base_url):
     expect(side.locator("#merker")).to_contain_text("Start før leggetid")
     side.goto(base_url + "#" + KJENT_ID)
     expect(side.locator("#merker")).not_to_contain_text("Start før leggetid")
+
+
+def test_lenker_med_sporingskode_lagres_ikke_som_egne_kopier(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    _vent_pa_service_worker(side)
+    side.goto(base_url + "?fbclid=abc123#" + KJENT_ID)
+    expect(side.locator("#strek h2")).to_have_text(KJENT_TITTEL)
+    side.wait_for_timeout(800)
+    nokler = side.evaluate("""async () => {
+        const navn = (await caches.keys()).filter(n => n.startsWith('rampenisse-'));
+        const ut = [];
+        for (const n of navn) for (const r of await (await caches.open(n)).keys()) ut.push(r.url);
+        return ut;
+    }""")
+    assert nokler, "ingenting i hurtiglageret"
+    assert not [u for u in nokler if "?" in u], f"kopier med spørrestreng: {[u for u in nokler if '?' in u]}"
+
+
+def test_ny_strek_leses_opp_for_skjermleser(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url)
+    generer(side)
+    tittel = side.locator("#strek h2").inner_text()
+    kunngjoring = side.locator("#kunngjoring")
+    assert kunngjoring.get_attribute("aria-live") == "polite"
+    expect(kunngjoring).to_have_text(f"Ny rampestrek: {tittel}")
+
+
+def test_fokus_er_tydelig_pa_hvit_bakgrunn(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#" + KJENT_ID)
+    side.locator("#del").focus()
+    side.keyboard.press("Shift+Tab")
+    side.keyboard.press("Tab")
+    farge = side.locator("#del").evaluate("e => getComputedStyle(e).outlineColor")
+    assert farge == "rgb(23, 57, 43)", f"fokusringen på hvitt er {farge}"

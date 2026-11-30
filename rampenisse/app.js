@@ -58,6 +58,7 @@ function visStrek(strek) {
   const seksjon = $('strek');
   seksjon.dataset.id = strek.id;
   $('strek-tittel').textContent = strek.tittel;
+  $('kunngjoring').textContent = `Ny rampestrek: ${strek.tittel}`;
   $('strek-hva').textContent = strek.hva;
 
   const merker = [];

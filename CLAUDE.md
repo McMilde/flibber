@@ -64,8 +64,8 @@ Et privat familieprosjekt, ikke Mack. Det ligger på samme domene og i samme rep
   - `verktoy/lag_ikoner.py` lager app-ikonene og delingsbildet.
   - `verktoy/sjekk_streker.mjs` lister alle avvik i strekene.
   - `tegneark.html?ider=a,b` viser tegningene.
-- Datamodell for én strek: `{ id, tittel, hva, trenger[1–8], steg[2–4], lapp?, rot: 'ingen'|'litt', nissefigur: bool, tegning: bool }`. `tegning: true` krever en scene med samme id.
-- Arbeidsnotater og søkeresultater ligger utenfor repoet, i `C:\Users\milei\PersonligeProsjekter\Rampenisse-arbeid`, fordi alt i repoet blir offentlig på GitHub Pages.
+- Datamodell for én strek: `{ id, tittel, hva, trenger[1–8], steg[2–4], lapp?, rot: 'ingen'|'litt', nissefigur: bool, tegning: bool, startForLeggetid?: true }`. `startForLeggetid` gir merket «Start før leggetid». Er `nissefigur` false, skal figuren være valgfri i stegene («hvis dere har figuren»). `tegning: true` krever en scene med samme id.
+- Arbeidsnotater og søkeresultater ligger utenfor repoet, i mappen `Rampenisse-arbeid` ved siden av repoet under PersonligeProsjekter, fordi alt i repoet blir offentlig på GitHub Pages.
 
 ## Testing
 - `cd rampenisse-utvikling && npm test` kjører kontrollen av strekene, tegningene og fillisten i `sw.js`.

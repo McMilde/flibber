@@ -57,12 +57,19 @@ self.addEventListener('fetch', (hendelse) => {
   const { request } = hendelse;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
 
+  // Lenker fra Facebook o.l. får ?fbclid=… på slutten. Lagre alltid uten spørrestreng,
+  // og la selve siden ha én fast nøkkel, så den ikke blir liggende i mange gamle kopier.
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  const nokkel = request.mode === 'navigate' ? self.registration.scope : url.href;
+
   hendelse.respondWith((async () => {
     const lager = await caches.open(LAGER);
-    const lagret = await lager.match(request, { ignoreSearch: true });
+    const lagret = await lager.match(nokkel);
     const fraNett = fetch(request)
-      .then((svar) => {
-        if (svar.ok) lager.put(request, svar.clone());
+      .then(async (svar) => {
+        if (svar.ok && svar.status === 200) await lager.put(nokkel, svar.clone()).catch(() => {});
         return svar;
       })
       .catch(() => undefined);
