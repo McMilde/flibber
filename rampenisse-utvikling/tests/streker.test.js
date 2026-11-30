@@ -21,7 +21,7 @@ function lengde(tekst, min, maks, hva) {
 }
 
 test('alle streker følger datamodellen', () => {
-  const lovligeFelt = new Set(['id', 'tittel', 'hva', 'trenger', 'steg', 'lapp', 'rot', 'nissefigur', 'tegning']);
+  const lovligeFelt = new Set(['id', 'tittel', 'hva', 'trenger', 'steg', 'lapp', 'rot', 'nissefigur', 'tegning', 'startForLeggetid']);
   for (const s of STREKER) {
     const navn = `strek ${s.id}`;
     for (const felt of Object.keys(s)) assert.ok(lovligeFelt.has(felt), `${navn}: ukjent felt ${felt}`);
@@ -35,6 +35,7 @@ test('alle streker følger datamodellen', () => {
     assert.ok(s.rot === 'ingen' || s.rot === 'litt', `${navn}: rot må være «ingen» eller «litt»`);
     assert.equal(typeof s.nissefigur, 'boolean', `${navn}: nissefigur må være true/false`);
     assert.equal(typeof s.tegning, 'boolean', `${navn}: tegning må være true/false`);
+    if (s.startForLeggetid !== undefined) assert.equal(s.startForLeggetid, true, `${navn}: startForLeggetid brukes bare som true`);
   }
 });
 
@@ -79,6 +80,12 @@ test('ingen farlige ord', () => {
 test('finnStrek finner kjent id og gir undefined for ukjent', () => {
   assert.equal(finnStrek(STREKER[0].id), STREKER[0]);
   assert.equal(finnStrek('finnes-ikke'), undefined);
+});
+
+test('strekene som må startes før leggetid er merket', () => {
+  for (const id of ['nissens-trylleaker', 'spor-nissen', 'grot-til-nissen', 'klementinvaktene', 'barnas-losepengebrev-til-nissen', 'barna-bestemmer-morgendagens-strek', 'gi-bort-esken']) {
+    assert.equal(finnStrek(id)?.startForLeggetid, true, `${id} mangler startForLeggetid`);
+  }
 });
 
 test('minst 200 streker', () => {

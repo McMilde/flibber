@@ -242,3 +242,11 @@ def test_velkomst_viser_antall_streker(ny_side, base_url):
     side.goto(base_url)
     n = antall_streker(side)
     expect(side.locator("#velkomst")).to_contain_text(f"Nissen har {n} rampestreker i sekken")
+
+
+def test_merke_start_for_leggetid(ny_side, base_url):
+    side = ny_side()
+    side.goto(base_url + "#nissens-trylleaker")
+    expect(side.locator("#merker")).to_contain_text("Start før leggetid")
+    side.goto(base_url + "#" + KJENT_ID)
+    expect(side.locator("#merker")).not_to_contain_text("Start før leggetid")

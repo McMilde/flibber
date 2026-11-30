@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const MAPPE = fileURLToPath(new URL('../../rampenisse/', import.meta.url));
 
@@ -35,4 +36,11 @@ test('alle i FILER finnes', () => {
 test('FILER starter med selve siden', () => {
   const liste = filliste();
   assert.ok(liste.includes('./') && liste.includes('index.html'));
+});
+
+test('ingen filer i rampenisse/ blir holdt utenfor git (ellers mangler de på nettsiden)', () => {
+  const filer = alleFiler(MAPPE).map((f) => `rampenisse/${f}`);
+  const svar = spawnSync('git', ['check-ignore', '--no-index', ...filer], { cwd: join(MAPPE, '..'), encoding: 'utf8' });
+  assert.equal(svar.stdout.trim(), '', `disse filene ignoreres av .gitignore:
+${svar.stdout}`);
 });

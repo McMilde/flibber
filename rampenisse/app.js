@@ -61,6 +61,7 @@ function visStrek(strek) {
   $('strek-hva').textContent = strek.hva;
 
   const merker = [];
+  if (strek.startForLeggetid) merker.push('Start før leggetid');
   if (!strek.nissefigur) merker.push('Uten nissefigur');
   if (strek.rot === 'litt') merker.push('Litt rot');
   fyllListe($('merker'), merker);
