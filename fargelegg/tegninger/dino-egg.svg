@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M144 80 L162 80 M128.2 118.2 L140.9 130.9 M90 134 L90 152 M51.8 118.2 L39.1 130.9 M36 80 L18 80 M51.8 41.8 L39.1 29.1 M90 26 L90 8 M128.2 41.8 L140.9 29.1"/>
+    <circle cx="90" cy="80" r="40"/>
+    <circle cx="76.4" cy="72" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="103.6" cy="72" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M73.4 88 Q90 102 106.6 88"/>
+    <path fill="none" d="M0 520 C200 508 600 508 800 520"/>
+    <path fill="#fff" stroke-width="6" d="M250 138 L255.8 152 L270.9 153.2 L259.4 163.1 L262.9 177.8 L250 169.9 L237.1 177.8 L240.6 163.1 L229.1 153.2 L244.2 152 Z"/>
+    <path fill="#fff" stroke-width="6" d="M600 282 L604.8 293.4 L617.1 294.4 L607.7 302.5 L610.6 314.6 L600 308.1 L589.4 314.6 L592.3 302.5 L582.9 294.4 L595.2 293.4 Z"/>
+    <path transform="translate(610 150) rotate(20)" d="M-60 0 Q-60 -90 0 -90 Q60 -90 60 0 L40 -22 L20 0 L0 -22 L-20 0 L-40 -22 Z"/>
+    <path fill="none" stroke-width="6" d="M520 120 l-22 -8 M528 84 l-18 -14"/>
+    <ellipse cx="400" cy="300" rx="72" ry="70"/>
+    <path d="M333 184 L311 140 L355 161 Z"/>
+    <path d="M357 160 L356 112 L387 149 Z"/>
+    <path d="M385 150 L397 103 L417 147 Z"/>
+    <ellipse cx="410" cy="200" rx="84" ry="58"/>
+    <circle cx="440" cy="182" r="16"/>
+    <circle cx="444" cy="184" r="7" fill="#000" stroke-width="5"/>
+    <circle cx="480" cy="190" r="4" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M438 222 Q468 236 490 212"/>
+    <path d="M274 330 L316 296 L358 330 L400 296 L442 330 L484 296 L526 330 A130 160 0 1 1 274 330 Z"/>
+    <circle cx="340" cy="430" r="24"/>
+    <circle cx="460" cy="460" r="20"/>
+    <circle cx="300" cy="312" r="18"/>
+    <circle cx="500" cy="312" r="18"/>
+    <path d="M220 480 Q250 462 280 482 Q310 464 340 486 Q370 468 400 488 Q430 468 460 486 Q490 464 520 482 Q550 462 580 480 Q600 520 560 552 Q400 590 240 552 Q200 520 220 480 Z"/>
+    <path fill="none" stroke-width="6" d="M262 512 Q282 502 304 514 M330 534 Q356 522 382 534 M418 534 Q444 522 470 534 M496 514 Q518 502 540 512 M300 552 Q328 544 356 554 M444 554 Q472 544 500 552"/>
+  </g>
+</svg>

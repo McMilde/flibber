@@ -31,6 +31,16 @@ export const TEGNINGER = [
   { id: 'maskin-ambulanse', tema: 'maskiner' },
   { id: 'maskin-gravemaskin', tema: 'maskiner' },
   { id: 'maskin-traktor', tema: 'maskiner' },
+  { id: 'dino-trex', tema: 'dinoer' },
+  { id: 'dino-triceratops', tema: 'dinoer' },
+  { id: 'dino-langhals', tema: 'dinoer' },
+  { id: 'dino-egg', tema: 'dinoer' },
+  { id: 'dino-skateboard', tema: 'dinoer' },
+  { id: 'rom-rakett', tema: 'rom' },
+  { id: 'rom-astronaut', tema: 'rom' },
+  { id: 'rom-ufo', tema: 'rom' },
+  { id: 'rom-robot', tema: 'rom' },
+  { id: 'rom-planeter', tema: 'rom' },
   { id: 'blank', tema: 'tegn-selv' },
 ];
 

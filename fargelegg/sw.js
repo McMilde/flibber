@@ -31,6 +31,11 @@ const FILER = [
   'tegninger/bil-racer.svg',
   'tegninger/bil-rally.svg',
   'tegninger/blank.svg',
+  'tegninger/dino-egg.svg',
+  'tegninger/dino-langhals.svg',
+  'tegninger/dino-skateboard.svg',
+  'tegninger/dino-trex.svg',
+  'tegninger/dino-triceratops.svg',
   'tegninger/fotball-dino.svg',
   'tegninger/fotball-drakt.svg',
   'tegninger/fotball-keeper.svg',
@@ -43,6 +48,11 @@ const FILER = [
   'tegninger/maskin-gravemaskin.svg',
   'tegninger/maskin-politibil.svg',
   'tegninger/maskin-traktor.svg',
+  'tegninger/rom-astronaut.svg',
+  'tegninger/rom-planeter.svg',
+  'tegninger/rom-rakett.svg',
+  'tegninger/rom-robot.svg',
+  'tegninger/rom-ufo.svg',
 ];
 
 self.addEventListener('install', (hendelse) => {

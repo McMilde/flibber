@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M752 80 L770 80 M736.8 116.8 L749.5 129.5 M700 132 L700 150 M663.2 116.8 L650.5 129.5 M648 80 L630 80 M663.2 43.2 L650.5 30.5 M700 28 L700 10 M736.8 43.2 L749.5 30.5"/>
+    <circle cx="700" cy="80" r="38"/>
+    <circle cx="687.1" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="712.9" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M684.1 87.6 Q700 100.9 715.9 87.6"/>
+    <path transform="translate(80 110) scale(0.8)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 534 H800"/>
+    <path d="M0 534 L0 300 L20 300 Q60 300 100 360 Q150 440 220 534 Z"/>
+    <path fill="none" stroke-width="6" d="M196 280 H256 M176 316 H236"/>
+    <circle cx="275" cy="512" r="20"/>
+    <circle cx="525" cy="512" r="20"/>
+    <path d="M240 466 L560 466 Q590 466 600 444 L610 446 Q604 496 560 498 L240 498 Q196 496 190 446 L200 444 Q210 466 240 466 Z"/>
+    <rect x="330" y="396" width="50" height="72" rx="14"/>
+    <rect x="430" y="396" width="50" height="72" rx="14"/>
+    <path d="M310 360 C250 368 200 380 150 360 C190 420 250 420 310 400 Z"/>
+    <path d="M470 320 Q480 270 520 250 L560 276 Q520 290 516 330 Z"/>
+    <path d="M306 295 L330 225 L354 295 Z"/> <path d="M346 281.7 L370 211.7 L394 281.7 Z"/> <path d="M386 279.3 L410 209.3 L434 279.3 Z"/> <path d="M426 286.7 L450 216.7 L474 286.7 Z"/>
+    <ellipse cx="400" cy="350" rx="120" ry="85"/>
+    <circle cx="370" cy="330" r="22"/>
+    <circle cx="440" cy="380" r="18"/>
+    <rect x="-11" y="0" width="22" height="44" rx="11" transform="translate(500 360) rotate(-70)"/>
+    <ellipse cx="548" cy="242" rx="64" ry="48"/>
+    <circle cx="566" cy="232" r="6" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M556 262 Q582 274 604 256"/>
+  </g>
+</svg>
