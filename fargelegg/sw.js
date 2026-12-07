@@ -65,6 +65,16 @@ const FILER = [
   'tegninger/rom-rakett.svg',
   'tegninger/rom-robot.svg',
   'tegninger/rom-ufo.svg',
+  'tegninger/sport-basket.svg',
+  'tegninger/sport-bmx.svg',
+  'tegninger/sport-hockey.svg',
+  'tegninger/sport-karate.svg',
+  'tegninger/sport-skateboard.svg',
+  'tegninger/sport-skihopp.svg',
+  'tegninger/sport-slalam.svg',
+  'tegninger/sport-snowboard.svg',
+  'tegninger/sport-sparkesykkel.svg',
+  'tegninger/sport-surf.svg',
 ];
 
 self.addEventListener('install', (hendelse) => {
