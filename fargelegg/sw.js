@@ -1,6 +1,6 @@
 // Gjør at Fargelegg virker uten nett.
 // Øk VERSJON når noe endres, så iPaden henter alt på nytt.
-const VERSJON = 'v3';
+const VERSJON = 'v4';
 const LAGER = `fargelegg-${VERSJON}`;
 
 const FILER = [

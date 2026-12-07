@@ -96,7 +96,8 @@ Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins søn
 - (2026-12-07, utgave 2) 100 nye tegninger kom til. De 40 gamle id-ene er uendret, så fargelagte tegninger på iPaden er beholdt.
 - «Tegn selv»: først ligger et ark med gult pluss som åpner et nytt, blankt ark (id `blank-<tidspunkt>`, bruker `tegninger/blank.svg`). Ark det er tegnet på blir liggende, nyeste først. Ark som aldri tegnes på, eller som tømmes med søppelbøtta, forsvinner av seg selv. Det opprinnelige `blank` står alltid.
 - Det skal ikke være tekst barnet må lese. Alt styres med store ikoner, og knappene er minst 52×52 CSS-px.
-- Det skal ikke være lyd, innlogging, server, database, sporing eller reklame. Forslag til ekstra funksjoner står i spec-en og bygges ikke uten at Eivin ber om det.
+- (2026-12-07, feiring) Den store gule stjerneknappen (`#ferdig`) starter en feiring når han er ferdig: arket hopper, stjerner drysser og en glad lyd spilles. 10 favoritter har i tillegg sin egen animasjon (3–4 s til sammen), der deler av hans egen fargelagte tegning beveger seg, med lyd. Malingen endres aldri, og et trykk på arket hopper over feiringen. Med «reduser bevegelse» blir det bare stjerner som tones inn og ut.
+- Lyd finnes bare i feiringen (lages i appen med Web Audio, ingen lydfiler). Det skal ikke være innlogging, server, database, sporing eller reklame. Forslag til ekstra funksjoner står i spec-en og bygges ikke uten at Eivin ber om det.
 - Det skal ikke være merkenavn eller kjente figurer (Hot Wheels, Marvel, klubbmerker). Alt er egne tegninger, og de er glade og ikke skumle.
 - Spec, plan og byggelogg ligger i `PersonligeProsjekter\Fargelegg-arbeid`, utenfor repoet, fordi repoet er offentlig.
 
@@ -114,10 +115,14 @@ Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins søn
   - `tegneflate.js` er malingslerretet: pensel, tusj, viskelær, fyllbøtte, tøm og angre.
   - `regioner.js` deler strektegningen i felt for fyllbøtta.
   - `angrestakk.js`, `farger.js`, `lagring.js` (IndexedDB, med reserve når lagring er sperret) og `del.js` («lagre som bilde»).
+  - Feiringen: `feiring.js` (laget oppå arket, felles feiring, klipper ut delene), `animasjoner.js` (dataene for de 10 favorittene: deler, lag, effekter og lyder, forklart øverst i fila), `deler.js` (masker, utklipp og fylling av hullet etter en del), `bevegelse.js` (steg til keyframes) og `lyder.js` (alle lydene).
+    - En del er felt fra fyllbøttas regionkart pluss streken rundt. `streker: true` tar med alle streker inni området (spisse hjørner). Hullet fylles med fargen rett utenfor, eller med `fyll` (ett punkt eller soner med fra-rad).
+    - En del som skal ligge fast oppå en annen (robotkroppen over skulderen, havet over hvalen) er en egen del med et lag som ikke beveger seg. `forelder` lar et lag følge en annen dels bevegelse.
   - `katalog.js` har alle temaene og tegningene, og reglene for nye ark (`erTegning`, `nyttArkId`, `egneArk`). Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
   - `sw.js` gjør at appen virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers viser iPaden gammelt innhold. Fillisten `FILER` lages med `python fargelegg-utvikling/verktoy/oppdater_filer.py`.
 - `fargelegg-utvikling/`: tester og verktøy, som ikke brukes av appen.
   - `provepunkter.json` har prøvepunkter for hver tegning. Første punkt er i bakgrunnen, og alle punktene skal ligge i hvert sitt felt.
+  - `verktoy/animasjonsbilder.py <id> --tider 0,500,…` fargelegger prøvepunktene, trykker på stjerna og lager et rutenett med bilder av animasjonen på de tidene. Se på det etter hver endring i en animasjon. `e2e/test_feiring.py` har `DELPUNKTER` (punkter som skal og ikke skal være med i hver del).
   - `verktoy/kontaktark.html?tema=<tema>` viser tegningene ved siden av en automatisk fargelagt versjon, så du ser om fyllbøtta lekker. Ta bilde med `verktoy/skjermbilde.py`.
 - Tegningene lages med Python-skript i `PersonligeProsjekter\Fargelegg-arbeid\tegnekilder` (ett per tema, `<tema>2.py` for tilleggene i utgave 2, pluss `hjelp.py`). Skriptene skriver både svg-filen og prøvepunktene. Rett i skriptet og kjør det på nytt, ikke rett i svg-filen for hånd.
 - `Fargelegg-arbeid\sjekk.py <id-er eller prefiks->` sjekker prøvepunktene (på strek, utenfor arket, to punkter i samme felt) og foreslår nye punkter. Kjør den etter hvert tegneskript.
