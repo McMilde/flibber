@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M152 80 L170 80 M136.8 116.8 L149.5 129.5 M100 132 L100 150 M63.2 116.8 L50.5 129.5 M48 80 L30 80 M63.2 43.2 L50.5 30.5 M100 28 L100 10 M136.8 43.2 L149.5 30.5"/>
+    <circle cx="100" cy="80" r="38"/>
+    <circle cx="87.1" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="112.9" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M84.1 87.6 Q100 100.9 115.9 87.6"/>
+    <path transform="translate(300 90) scale(0.8)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <circle cx="650" cy="180" r="38"/>
+    <path fill="none" d="M650 142 Q618 180 650 218 M650 142 Q682 180 650 218"/>
+    <g transform="translate(420 290) rotate(-15)">
+      <path d="M-30 -58 Q-10 -120 40 -126 Q16 -96 30 -58 Z"/>
+      <path d="M30 26 Q50 80 16 104 Q10 70 -10 30 Z"/>
+      <path d="M-180 40 Q-230 10 -270 20 Q-236 40 -226 60 Q-246 90 -250 120 Q-210 86 -176 60 Z"/>
+      <path d="M-200 30 C-140 -40 -40 -70 60 -60 C120 -54 160 -30 180 -6 L232 -4 Q238 10 226 16 L176 18 C140 32 80 42 20 38 C-60 34 -140 44 -190 62 Z"/>
+      <circle cx="110" cy="-28" r="6" fill="#000" stroke-width="5"/>
+      <path fill="none" stroke-width="6" d="M150 4 Q170 14 196 8"/>
+    </g>
+    <path transform="translate(140 404) scale(0.8)" d="M0 -18 C10 -4 12 4 12 8 C12 15 6 20 0 20 C-6 20 -12 15 -12 8 C-12 4 -10 -4 0 -18 Z"/>
+    <path transform="translate(104 370) scale(0.7)" d="M0 -18 C10 -4 12 4 12 8 C12 15 6 20 0 20 C-6 20 -12 15 -12 8 C-12 4 -10 -4 0 -18 Z"/>
+    <path d="M-10 440 Q40.0 420 90 440 Q140.0 460 190 440 Q240.0 420 290 440 Q340.0 460 390 440 Q440.0 420 490 440 Q540.0 460 590 440 Q640.0 420 690 440 Q740.0 460 790 440 Q840.0 420 890 440 L810 610 L-10 610 Z"/>
+    <path fill="none" stroke-width="6" d="M80 510 q20 -14 40 0 M330 540 q20 -14 40 0 M560 500 q20 -14 40 0 M690 560 q20 -14 40 0"/>
+  </g>
+</svg>

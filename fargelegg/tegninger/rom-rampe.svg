@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff" stroke-width="6" d="M80 72 L84.8 83.4 L97.1 84.4 L87.7 92.5 L90.6 104.6 L80 98.1 L69.4 104.6 L72.3 92.5 L62.9 84.4 L75.2 83.4 Z"/>
+    <path fill="#fff" stroke-width="6" d="M220 184 L224.2 194.2 L235.2 195.1 L226.8 202.2 L229.4 212.9 L220 207.2 L210.6 212.9 L213.2 202.2 L204.8 195.1 L215.8 194.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M520 54 L524.2 64.2 L535.2 65.1 L526.8 72.2 L529.4 82.9 L520 77.2 L510.6 82.9 L513.2 72.2 L504.8 65.1 L515.8 64.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M720 312 L724.8 323.4 L737.1 324.4 L727.7 332.5 L730.6 344.6 L720 338.1 L709.4 344.6 L712.3 332.5 L702.9 324.4 L715.2 323.4 Z"/>
+    <path fill="#fff" stroke-width="6" d="M60 384 L64.2 394.2 L75.2 395.1 L66.8 402.2 L69.4 412.9 L60 407.2 L50.6 412.9 L53.2 402.2 L44.8 395.1 L55.8 394.2 Z"/>
+    <path d="M731.3 99.9 A60 60 0 1 0 786.5 180.6 A50 50 0 0 1 731.3 99.9 Z"/>
+    <path fill="none" d="M0 520 H800"/>
+    <rect x="210" y="480" width="340" height="40" rx="6"/>
+    <rect x="-4" y="-4" width="8" height="44" rx="4" transform="translate(610 110) rotate(180)"/>
+    <circle cx="610" cy="64" r="10"/>
+    <rect x="580" y="110" width="60" height="410"/>
+    <path fill="none" d="M580 170 H640 M580 230 H640 M580 290 H640 M580 350 H640 M580 410 H640 M580 470 H640"/>
+    <rect x="-8" y="-8" width="16" height="144" rx="8" transform="translate(452 250) rotate(-90)"/>
+    <g transform="translate(380 250) scale(0.85)">
+      <path d="M-50 150 Q-70 210 -26 220 Q-14 262 0 290 Q14 262 26 220 Q70 210 50 150 Z"/>
+      <path d="M-26 150 Q-32 186 0 212 Q32 186 26 150 Z"/>
+      <path d="M-60 40 L-120 140 L-110 160 L-58 120 Z"/>
+      <path d="M60 40 L120 140 L110 160 L58 120 Z"/>
+      <path d="M0 -230 C60 -170 70 -60 60 120 L-60 120 C-70 -60 -60 -170 0 -230 Z"/>
+      <path fill="none" d="M-51 -128 Q0 -108 51 -128 M-61 80 H61"/>
+      <circle cx="0" cy="-50" r="30"/>
+      <circle cx="0" cy="30" r="28"/>
+      <path d="M-40 120 L40 120 L52 150 L-52 150 Z"/>
+    </g>
+    <path transform="translate(140 520) scale(1.1)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path transform="translate(436 520) scale(1.0)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+  </g>
+</svg>

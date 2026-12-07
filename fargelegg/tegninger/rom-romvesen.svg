@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff" stroke-width="6" d="M60 42 L64.8 53.4 L77.1 54.4 L67.7 62.5 L70.6 74.6 L60 68.1 L49.4 74.6 L52.3 62.5 L42.9 54.4 L55.2 53.4 Z"/>
+    <path fill="#fff" stroke-width="6" d="M200 244 L204.2 254.2 L215.2 255.1 L206.8 262.2 L209.4 272.9 L200 267.2 L190.6 272.9 L193.2 262.2 L184.8 255.1 L195.8 254.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M470 44 L474.2 54.2 L485.2 55.1 L476.8 62.2 L479.4 72.9 L470 67.2 L460.6 72.9 L463.2 62.2 L454.8 55.1 L465.8 54.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M760 212 L764.8 223.4 L777.1 224.4 L767.7 232.5 L770.6 244.6 L760 238.1 L749.4 244.6 L752.3 232.5 L742.9 224.4 L755.2 223.4 Z"/>
+    <path fill="#fff" stroke-width="6" d="M480 186 L483.7 194.9 L493.3 195.7 L486 201.9 L488.2 211.3 L480 206.3 L471.8 211.3 L474 201.9 L466.7 195.7 L476.3 194.9 Z"/>
+    <g transform="translate(650 110) rotate(-15)">
+      <ellipse rx="84" ry="30"/>
+      <ellipse rx="46" ry="10"/>
+      <circle r="40"/>
+      <path d="M-84 0 A84 30 0 0 0 84 0 L46 0 A46 10 0 0 1 -46 0 Z"/>
+    </g>
+    <path d="M-10 450 Q200 420 400 450 Q600 480 810 440 L810 610 L-10 610 Z"/>
+    <ellipse cx="120" cy="520" rx="50" ry="14"/>
+    <ellipse cx="440" cy="540" rx="60" ry="16"/>
+    <ellipse cx="700" cy="560" rx="50" ry="14"/>
+    <rect x="-5" y="-5" width="10" height="106.8" rx="5" transform="translate(530 370) rotate(18.1)"/>
+    <rect x="-5" y="-5" width="10" height="106.8" rx="5" transform="translate(670 370) rotate(-18.1)"/>
+    <path d="M540 330 A60 54 0 0 1 660 330 Z"/>
+    <ellipse cx="600" cy="346" rx="130" ry="34"/>
+    <circle cx="530" cy="350" r="10"/>
+    <circle cx="570" cy="358" r="10"/>
+    <circle cx="630" cy="358" r="10"/>
+    <circle cx="670" cy="350" r="10"/>
+    <rect x="-4" y="-4" width="8" height="61.9" rx="4" transform="translate(270 150) rotate(158.2)"/>
+    <rect x="-4" y="-4" width="8" height="61.9" rx="4" transform="translate(330 150) rotate(-158.2)"/>
+    <circle cx="248" cy="94" r="14"/>
+    <circle cx="352" cy="94" r="14"/>
+    <rect x="-12" y="-12" width="24" height="75" rx="12" transform="translate(275 400) rotate(11.3)"/>
+    <rect x="-12" y="-12" width="24" height="75" rx="12" transform="translate(325 400) rotate(-11.3)"/>
+    <ellipse cx="258" cy="456" rx="24" ry="12"/>
+    <ellipse cx="342" cy="456" rx="24" ry="12"/>
+    <rect x="-11" y="-11" width="22" height="94.1" rx="11" transform="translate(250 320) rotate(33.7)"/>
+    <circle cx="206" cy="386" r="14"/>
+    <rect x="-11" y="-11" width="22" height="122" rx="11" transform="translate(350 310) rotate(-143.1)"/>
+    <circle cx="414" cy="224" r="16"/>
+    <path fill="none" stroke-width="6" d="M436 196 q10 -6 20 0 M444 230 q10 -2 18 4"/>
+    <ellipse cx="300" cy="350" rx="60" ry="70"/>
+    <ellipse cx="300" cy="365" rx="34" ry="40"/>
+    <ellipse cx="300" cy="200" rx="84" ry="66"/>
+    <ellipse cx="268" cy="196" rx="22" ry="28"/>
+    <ellipse cx="332" cy="196" rx="22" ry="28"/>
+    <circle cx="272" cy="204" r="10" fill="#000" stroke-width="5"/>
+    <circle cx="336" cy="204" r="10" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M270 236 Q300 258 330 236"/>
+  </g>
+</svg>
