@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  polygonMaske, velgEtiketter, strekMaske, lagDelmaske, fordel, klippUt, fyllHull,
+  polygonMaske, velgEtiketter, strekMaske, lagDelmaske, fordel, klippUt, fyllHull, fyllHullRundt,
 } from '../../fargelegg/deler.js';
 
 // 12×8 piksler: felt 1 til venstre (x 0–4), strek i x 5–6, felt 2 til høyre (x 7–11).
@@ -110,4 +110,33 @@ test('fyllHull maler hullet i fargen', () => {
   const rgba = new Uint8ClampedArray(2 * 4);
   fyllHull(rgba, new Uint8Array([0, 1]), [10, 20, 30]);
   assert.deepEqual([...rgba], [0, 0, 0, 0, 10, 20, 30, 255]);
+});
+
+// Piksler på én rad: [r, g, b] per piksel.
+const rad = (...farger) => new Uint8ClampedArray(farger.flatMap((f) => [...f, 255]));
+const piksel = (rgba, i) => [...rgba.slice(i * 4, i * 4 + 3)];
+const RØD = [230, 40, 40];
+const BLÅ = [40, 80, 230];
+const SVART = [0, 0, 0];
+const HVIT = [255, 255, 255];
+
+test('fyllHullRundt fyller hullet med fargen rett utenfor, fra hver side', () => {
+  const rgba = rad(RØD, HVIT, HVIT, HVIT, BLÅ);
+  fyllHullRundt(rgba, new Uint8Array([0, 1, 1, 1, 0]), 5, 1);
+  assert.deepEqual(piksel(rgba, 1), RØD);
+  assert.deepEqual(piksel(rgba, 3), BLÅ);
+  assert.ok([RØD, BLÅ].some((f) => String(f) === String(piksel(rgba, 2))));
+});
+
+test('fyllHullRundt henter ikke farge fra streker', () => {
+  const rgba = rad(SVART, HVIT, HVIT, BLÅ);
+  fyllHullRundt(rgba, new Uint8Array([0, 1, 1, 0]), 4, 1);
+  assert.deepEqual(piksel(rgba, 1), BLÅ);
+  assert.deepEqual(piksel(rgba, 2), BLÅ);
+});
+
+test('fyllHullRundt bruker hvitt når det bare er streker rundt', () => {
+  const rgba = rad(SVART, RØD, SVART);
+  fyllHullRundt(rgba, new Uint8Array([0, 1, 0]), 3, 1);
+  assert.deepEqual(piksel(rgba, 1), HVIT);
 });

@@ -1,6 +1,6 @@
 """Tar bilder av feiringen til en tegning på bestemte tidspunkter og setter dem sammen til ett ark.
 
-Bruk: python verktoy/animasjonsbilder.py <id> [--tider 0,300,600,...] [--ut fil.png]
+Bruk: python verktoy/animasjonsbilder.py <id> [--tider 0,300,600,...] [--ut fil.png] [--rute 400] [--kol 4]
 Tegningen fargelegges først: hvert prøvepunkt får en farge med fyllbøtta (slik et barn kunne gjort det).
 Tidene er millisekunder etter trykket på stjerneknappen.
 """
@@ -22,6 +22,8 @@ def main():
     a.add_argument("id")
     a.add_argument("--tider", default="0,150,300,450,600,800,1000,1200,1500,1800,2100,2400")
     a.add_argument("--ut", default=None)
+    a.add_argument("--rute", type=int, default=400)
+    a.add_argument("--kol", type=int, default=4)
     arg = a.parse_args()
     tider = [int(t) for t in arg.tider.split(",")]
     ut = arg.ut or f"animasjon-{arg.id}.png"
@@ -63,8 +65,8 @@ def main():
         b.close()
     server.shutdown()
 
-    bredde, hoyde = 400, 300
-    kol = 4
+    bredde, hoyde = arg.rute, arg.rute * 3 // 4
+    kol = arg.kol
     rad = (len(bilder) + kol - 1) // kol
     ark_ = Image.new("RGB", (kol * (bredde + 8) + 8, rad * (hoyde + 26) + 8), "#1D2B64")
     tegn = ImageDraw.Draw(ark_)

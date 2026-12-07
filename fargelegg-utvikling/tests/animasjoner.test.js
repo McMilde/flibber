@@ -37,7 +37,7 @@ for (const [id, a] of Object.entries(ANIMASJONER)) {
     for (const d of a.deler) assert.ok(d.punkter?.length || d.omrade?.length, `delen ${d.navn} velger ingen felt`);
     const sett = new Set();
     for (const l of a.lag) {
-      assert.ok(Boolean(l.del) !== Boolean(l.effekt), 'et lag er enten en del eller en effekt');
+      assert.equal([l.del, l.effekt, l.alt].filter(Boolean).length, 1, 'et lag er en del, en effekt eller alt');
       if (l.del) assert.ok(navn.includes(l.del), `ukjent del ${l.del}`);
       if (l.forelder) assert.ok(sett.has(l.forelder), `forelderen ${l.forelder} må komme før`);
       if (l.del) sett.add(l.del);

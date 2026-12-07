@@ -23,6 +23,45 @@ function steg(lengde, ...punkter) {
   return punkter.map(({ t, ...resten }) => ({ ved: Math.round((t / lengde) * 10000) / 10000, ...resten }));
 }
 
+// Mangekant som ligner en ellipse dreid rot grader (som rotate() i svg).
+export function ellipse(cx, cy, rx, ry, rot = 0, n = 28) {
+  const v = (rot * Math.PI) / 180;
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * 2 * Math.PI;
+    const [x, y] = [rx * Math.cos(a), ry * Math.sin(a)];
+    return [Math.round((cx + x * Math.cos(v) - y * Math.sin(v)) * 10) / 10,
+      Math.round((cy + x * Math.sin(v) + y * Math.cos(v)) * 10) / 10];
+  });
+}
+
+// Punkter langs en kvadratisk bezierkurve (som Q i svg).
+function kurve([x0, y0], [cx, cy], [x2, y2], n = 8) {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const s = i / n;
+    const [a, b, c] = [(1 - s) ** 2, 2 * (1 - s) * s, s ** 2];
+    return [Math.round((a * x0 + b * cx + c * x2) * 10) / 10, Math.round((a * y0 + b * cy + c * y2) * 10) / 10];
+  });
+}
+
+// Dreier punkter rundt et senter (grader, med klokka som i svg).
+function roter(punkter, [cx, cy], grader) {
+  const v = (grader * Math.PI) / 180;
+  return punkter.map(([x, y]) => [
+    Math.round((cx + (x - cx) * Math.cos(v) - (y - cy) * Math.sin(v)) * 10) / 10,
+    Math.round((cy + (x - cx) * Math.sin(v) + (y - cy) * Math.cos(v)) * 10) / 10,
+  ]);
+}
+
+const sti = (punkter) => `M${punkter.map(([x, y]) => `${x} ${y}`).join(' L')} Z`;
+
+// Små, raske rystelser (brøl, motor).
+function skjelv(lengde, antall, styrke) {
+  return steg(lengde, { t: 0 }, ...Array.from({ length: antall }, (_, i) => ({
+    t: Math.round(((i + 1) / (antall + 1)) * lengde),
+    x: (i % 2 ? -1 : 1) * styrke, y: (i % 3 === 0 ? -1 : 1) * styrke * 0.5, myk: 'linear',
+  })), { t: lengde });
+}
+
 const STREK = 'stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 
 // Gule stråler rundt et punkt (jubel).
@@ -74,4 +113,45 @@ export const ANIMASJONER = {
     ],
     lyder: [{ navn: 'spark', ved: 100 }, { navn: 'jubel', ved: 840 }],
   },
+
+  // Hodet løfter seg mot himmelen, munnen åpner seg og den brøler mens arket rister.
+  'dino-trex': (() => {
+    const munn = kurve([466, 254], [526, 284], [590, 244]);
+    const hengsel = [468, 256];
+    const hodet = ellipse(520, 226, 100, 68, -8);
+    return {
+      varighet: 2300,
+      deler: [
+        { navn: 'hode', omrade: hodet, klipp: [[400, 110], [640, 110], [640, 244], ...[...munn].reverse(), [466, 330], [400, 330]] },
+        { navn: 'kjeve', omrade: hodet, klipp: [...munn, [640, 244], [640, 330], [466, 330]] },
+      ],
+      lag: [
+        {
+          del: 'hode', senter: [448, 252],
+          steg: steg(2300, { t: 0 }, { t: 120, vri: 3, myk: 'ease-out' }, { t: 450, vri: -24, myk: 'ease-out' },
+            { t: 700, vri: -22 }, { t: 900, vri: -25 }, { t: 1100, vri: -22 }, { t: 1300, vri: -25 },
+            { t: 1500, vri: -23 }, { t: 1750, vri: -24 }, { t: 2200, vri: 0 }, { t: 2300 }),
+        },
+        {
+          effekt: `<path d="${sti([...munn, ...roter(munn, hengsel, 18).reverse()])}" fill="#7A1F3D" ${STREK}/>`,
+          forelder: 'hode', senter: hengsel,
+          steg: steg(2300, { t: 0, synlig: 0 }, { t: 440, synlig: 0 }, { t: 470, synlig: 1 },
+            { t: 1720, synlig: 1 }, { t: 1760, synlig: 0 }, { t: 2300, synlig: 0 }),
+        },
+        {
+          del: 'kjeve', forelder: 'hode', senter: hengsel,
+          steg: steg(2300, { t: 0 }, { t: 450 }, { t: 600, vri: 18, myk: 'ease-out' }, { t: 1600, vri: 18 },
+            { t: 1750 }, { t: 2300 }),
+        },
+        {
+          effekt: '<path fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" '
+            + 'd="M632 226 Q650 250 632 274 M654 210 Q680 250 654 290 M678 194 Q712 250 678 306"/>',
+          forelder: 'hode', senter: [620, 250], start: 520, lengde: 330, gjenta: 3,
+          steg: steg(330, { t: 0, skala: 0.7, synlig: 0 }, { t: 110, skala: 1, synlig: 1 }, { t: 330, skala: 1.2, synlig: 0 }),
+        },
+        { alt: true, senter: [400, 300], start: 480, lengde: 1100, steg: skjelv(1100, 20, 3) },
+      ],
+      lyder: [{ navn: 'brol', ved: 450 }],
+    };
+  })(),
 };

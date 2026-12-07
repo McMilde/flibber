@@ -6,7 +6,7 @@
 import { ANIMASJONER } from './animasjoner.js';
 import { tilKeyframes, opphav } from './bevegelse.js';
 import { settSammen } from './del.js';
-import { strekMaske, lagMasker, klippUt, fyllHull } from './deler.js';
+import { strekMaske, lagMasker, klippUt, fyllHull, fyllHullRundt } from './deler.js';
 import { spill, stoppAlle } from './lyder.js';
 
 export const FELLES_MS = 1300;
@@ -122,17 +122,19 @@ export function lagFeiring({ ark, tegneflate, strek }) {
     const masker = lagMasker(reg, strekMaske(lctx.getImageData(0, 0, B, H).data, B, H), anim.deler);
     const bunn = new ImageData(new Uint8ClampedArray(samlet.data), B, H);
     const deler = {};
+    const rundt = new Uint8Array(B * H); // hull som fylles med fargen rett utenfor
     anim.deler.forEach((d, i) => {
       const ut = klippUt(samlet.data, masker[i], B, H);
       if (!ut) return;
-      let farge = [255, 255, 255];
+      deler[d.navn] = ut;
       if (d.fyll) {
         const p = (Math.round(d.fyll[1] * 2) * B + Math.round(d.fyll[0] * 2)) * 4;
-        farge = [0, 1, 2].map((k) => Math.round(samlet.data[p + k] * (d.mork ?? 1)));
+        fyllHull(bunn.data, masker[i], [0, 1, 2].map((k) => Math.round(samlet.data[p + k] * (d.mork ?? 1))));
+      } else {
+        for (let q = 0; q < rundt.length; q++) if (masker[i][q]) rundt[q] = 1;
       }
-      fyllHull(bunn.data, masker[i], farge);
-      deler[d.navn] = ut;
     });
+    fyllHullRundt(bunn.data, rundt, B, H);
     return { bunn, deler };
   }
 
@@ -147,6 +149,15 @@ export function lagFeiring({ ark, tegneflate, strek }) {
     lag.append(bunnLag);
     const delLag = {};
     for (const l of anim.lag) {
+      if (l.alt) {
+        // Hele feiringslaget (bunn og deler) beveger seg, f.eks. rister. Gjennomsikten styres av den felles feiringen.
+        lag.style.transformOrigin = opphav(l.senter ?? [400, 300]);
+        const start = l.start ?? 0;
+        animer(lag, tilKeyframes(l.steg).map(({ opacity, ...k }) => k), {
+          delay: start, duration: l.lengde ?? anim.varighet - start, iterations: l.gjenta ?? 1,
+        });
+        continue;
+      }
       const el = document.createElement('div');
       el.className = 'lag';
       if (l.del) {

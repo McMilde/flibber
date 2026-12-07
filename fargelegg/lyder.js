@@ -78,6 +78,42 @@ const LYDFUNKSJONER = {
     tone(c, ut, { f: 783.99, t: t + 0.15, lengde: 0.14, type: 'triangle', volum: 0.4 });
     tone(c, ut, { f: 1046.5, t: t + 0.3, lengde: 0.45, type: 'triangle', volum: 0.45 });
   },
+  // Brøl: morsomt, ikke skummelt. En litt lys, vaklende «RAAAH» som stiger og faller.
+  brol(c, ut, t) {
+    const lengde = 1.25;
+    const filter = c.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(900, t);
+    filter.frequency.linearRampToValueAtTime(1600, t + 0.3);
+    filter.frequency.linearRampToValueAtTime(700, t + lengde);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.7, t + 0.08);
+    g.gain.setValueAtTime(0.7, t + 0.9);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + lengde);
+    filter.connect(g).connect(ut);
+    const vibrato = c.createOscillator();
+    const dybde = c.createGain();
+    vibrato.frequency.value = 17;
+    dybde.gain.value = 22;
+    vibrato.connect(dybde);
+    for (const [type, avvik] of [['sawtooth', 0], ['square', 7]]) {
+      const o = c.createOscillator();
+      o.type = type;
+      o.frequency.setValueAtTime(210 + avvik, t);
+      o.frequency.linearRampToValueAtTime(320 + avvik, t + 0.28);
+      o.frequency.exponentialRampToValueAtTime(160 + avvik, t + lengde);
+      dybde.connect(o.frequency);
+      const v = c.createGain();
+      v.gain.value = type === 'square' ? 0.25 : 0.5;
+      o.connect(v).connect(filter);
+      o.start(t);
+      o.stop(t + lengde + 0.05);
+    }
+    vibrato.start(t);
+    vibrato.stop(t + lengde + 0.05);
+    sus(c, ut, { t, lengde, f: 500, q: 0.9, kurve: [[0.1, 0.35], [0.9, 0.3]] });
+  },
   // Glad: en stigende durtreklang og litt glitter.
   glad(c, ut, t) {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>

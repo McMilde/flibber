@@ -178,3 +178,44 @@ export function fyllHull(rgba, maske, [r, g, b]) {
     rgba[p * 4 + 3] = 255;
   }
 }
+
+// Fyller hullet med fargen rett utenfor, fra nærmeste kant (himmel der det var himmel, kropp der
+// det var kropp). Streker (nesten svart) brukes ikke som kilde. Mørk maling som rødt eller blått
+// regnes ikke som strek her. Hull med bare streker rundt blir hvite.
+export function fyllHullRundt(rgba, maske, bredde, hoyde) {
+  const n = maske.length;
+  const svart = (q) => rgba[q * 4] < 70 && rgba[q * 4 + 1] < 70 && rgba[q * 4 + 2] < 70;
+  const kilde = new Int32Array(n).fill(-1);
+  const ko = new Int32Array(n);
+  let inn = 0;
+  const brukbar = (q) => !maske[q] && !svart(q);
+  for (let p = 0; p < n; p++) {
+    if (!maske[p]) continue;
+    const x = p % bredde;
+    const naboer = [x > 0 ? p - 1 : -1, x < bredde - 1 ? p + 1 : -1, p >= bredde ? p - bredde : -1, p < n - bredde ? p + bredde : -1];
+    for (const q of naboer) {
+      if (q >= 0 && brukbar(q)) {
+        kilde[p] = q;
+        ko[inn++] = p;
+        break;
+      }
+    }
+  }
+  for (let ut = 0; ut < inn; ut++) {
+    const p = ko[ut];
+    const x = p % bredde;
+    const naboer = [x > 0 ? p - 1 : -1, x < bredde - 1 ? p + 1 : -1, p >= bredde ? p - bredde : -1, p < n - bredde ? p + bredde : -1];
+    for (const q of naboer) {
+      if (q >= 0 && maske[q] && kilde[q] < 0) {
+        kilde[q] = kilde[p];
+        ko[inn++] = q;
+      }
+    }
+  }
+  for (let p = 0; p < n; p++) {
+    if (!maske[p]) continue;
+    const s = kilde[p];
+    for (let k = 0; k < 3; k++) rgba[p * 4 + k] = s >= 0 ? rgba[s * 4 + k] : 255;
+    rgba[p * 4 + 3] = 255;
+  }
+}
