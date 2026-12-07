@@ -2,6 +2,7 @@
 import { FARGESTIFTER, fargeIFlate, hexTilRgb } from './farger.js';
 import { tegningsfil } from './katalog.js';
 import { Tegneflate, BREDDE, HOYDE } from './tegneflate.js';
+import { settSammen, tilBlob, delBilde } from './del.js';
 
 const HOLD_TOM_MS = 800;
 
@@ -33,6 +34,8 @@ export function lagTegneskjerm(el, { onHjem }) {
   const angreKnapp = el.querySelector('#angre');
   const tomKnapp = el.querySelector('#tom');
   const tegneflate = new Tegneflate(el.querySelector('#maling'));
+  const lagreKnapp = el.querySelector('#lagre-bilde');
+  let aktivId = null;
 
   const tilstand = { verktoy: 'pensel', storrelse: 2, farge: FARGESTIFTER[0] };
   const lyttere = { verktoy: [], storrelse: [], farge: [] };
@@ -182,6 +185,25 @@ export function lagTegneskjerm(el, { onHjem }) {
   });
   for (const h of ['pointerup', 'pointerleave', 'pointercancel']) tomKnapp.addEventListener(h, avbrytTom);
 
+  // ---- lagre som bilde ----
+  let deler = false;
+  lagreKnapp.addEventListener('click', async () => {
+    if (deler || !aktivId) return;
+    deler = true;
+    try {
+      const blob = await tilBlob(settSammen(tegneflate.maling, strek, BREDDE, HOYDE));
+      const svar = await delBilde(blob, `fargelegg-${aktivId}.png`);
+      if (svar !== 'avbrutt') {
+        lagreKnapp.classList.add('lagret');
+        setTimeout(() => lagreKnapp.classList.remove('lagret'), 1500);
+      }
+    } catch {
+      // kunne ikke lage bildet: ingen hake
+    } finally {
+      deler = false;
+    }
+  });
+
   const endretLyttere = [];
   tegneflate.onendret = (boks) => {
     oppdaterAngre();
@@ -209,12 +231,15 @@ export function lagTegneskjerm(el, { onHjem }) {
   return {
     tilstand,
     tegneflate,
+    strek,
     settFarge,
     // Kalles etter hver endring av malingen (for lagring).
     nårEndret(f) { endretLyttere.push(f); },
     // Andre deler (tegneflaten) kan lytte på endringer i verktøy, tykkelse og farge.
     lytt(hva, f) { lyttere[hva].push(f); },
     apne(id, malingBlob) {
+      aktivId = id;
+      lagreKnapp.classList.remove('lagret');
       el.hidden = false;
       panel.hidden = true;
       avbrytTom();
@@ -224,6 +249,7 @@ export function lagTegneskjerm(el, { onHjem }) {
       return tegneflate.apne(tegningsfil(id), malingBlob);
     },
     lukk() {
+      aktivId = null;
       el.hidden = true;
     },
   };

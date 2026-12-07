@@ -39,6 +39,8 @@ export class Tegneflate {
     this.skyggeCtx = this.skygge.getContext('2d');
     this.angrestakk = new Angrestakk();
     this.regionerKlar = Promise.resolve(null);
+    this.lastet = Promise.resolve();
+    this.laster = false;
     this.aapning = 0;
     this.strek = null;
     this.onendret = null;
@@ -58,32 +60,46 @@ export class Tegneflate {
   get kanAngre() { return this.angrestakk.antall > 0; }
 
   // Åpner en tegning: tømmer lerretet, lager regionkartet og legger inn lagret maling.
-  async apne(svgUrl, malingBlob) {
+  // malingKilde kan være en Blob, et løfte om en Blob, eller ingenting.
+  // Fyllbøtta venter til både regionkartet og den lagrede malingen er på plass.
+  apne(svgUrl, malingKilde) {
     const nr = ++this.aapning;
     this.strek = null;
+    this.laster = true;
     this.ctx.clearRect(0, 0, BREDDE, HOYDE);
     this.skyggeCtx.clearRect(0, 0, BREDDE, HOYDE);
     this.angrestakk.tom();
-    this.regionerKlar = lagRegionkart(svgUrl).catch(() => null);
-    if (malingBlob) {
-      try {
-        const url = URL.createObjectURL(malingBlob);
-        const img = await lastBilde(url);
-        URL.revokeObjectURL(url);
-        if (nr !== this.aapning) return;
-        this.ctx.drawImage(img, 0, 0, BREDDE, HOYDE);
-        this.skyggeCtx.drawImage(img, 0, 0, BREDDE, HOYDE);
-      } catch {
-        // ødelagt lagret bilde: start med tomt ark
+    const lastet = (async () => {
+      let blob;
+      try { blob = await malingKilde; } catch { blob = undefined; }
+      if (blob && nr === this.aapning) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const img = await lastBilde(url);
+          URL.revokeObjectURL(url);
+          if (nr === this.aapning) {
+            this.ctx.drawImage(img, 0, 0, BREDDE, HOYDE);
+            this.skyggeCtx.drawImage(img, 0, 0, BREDDE, HOYDE);
+          }
+        } catch {
+          // ødelagt lagret bilde: start med tomt ark
+        }
       }
-    }
-    this.onendret?.(null);
+      if (nr === this.aapning) {
+        this.laster = false;
+        this.onendret?.(null);
+      }
+    })();
+    const kart = lagRegionkart(svgUrl).catch(() => null);
+    this.regionerKlar = Promise.all([kart, lastet]).then(([reg]) => reg);
+    this.lastet = lastet;
+    return lastet;
   }
 
   // ---------- streker ----------
 
   strekStart(x, y) {
-    if (this._verktoy === 'fyll') return;
+    if (this._verktoy === 'fyll' || this.laster) return;
     const r = STORRELSER[this._storrelse] / 2;
     this.strek = { x, y, minx: x - r, miny: y - r, maxx: x + r, maxy: y + r, rest: 0 };
     this._tegnSegment(x, y, x, y);
