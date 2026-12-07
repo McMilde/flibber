@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- bakken -->
+    <path fill="none" d="M0 470 C200 452 600 452 800 470"/>
+    <!-- sol med ansikt -->
+    <g fill="none">
+      <path d="M95 22 V8 M95 158 V172 M27 90 H13 M163 90 H177 M47 42 L37 32 M143 42 L153 32 M47 138 L37 148 M143 138 L153 148"/>
+    </g>
+    <circle cx="95" cy="90" r="48"/>
+    <circle cx="79" cy="80" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="111" cy="80" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M76 100 Q95 116 114 100"/>
+    <!-- sky -->
+    <path d="M290 120 A28 28 0 0 1 300 70 A38 38 0 0 1 368 52 A32 32 0 0 1 425 75 A24 24 0 0 1 430 120 Z"/>
+    <!-- mål med nett -->
+    <g fill="none" stroke-width="5">
+      <path d="M626 266 V462 M670 266 V460 M714 266 V461 M582 308 H758 M582 350 H758 M582 392 H758 M582 434 H758"/>
+    </g>
+    <path d="M556 474 L556 240 L784 240 L784 474 L758 474 L758 266 L582 266 L582 474 Z"/>
+    <!-- gutten: armene bak -->
+    <rect x="-15" y="0" width="30" height="72" rx="15" transform="translate(258 228) rotate(45)"/>
+    <circle cx="200" cy="284" r="15"/>
+    <rect x="-15" y="0" width="30" height="72" rx="15" transform="translate(344 228) rotate(-50)"/>
+    <circle cx="402" cy="280" r="15"/>
+    <!-- ermer -->
+    <rect x="-19" y="-6" width="38" height="40" rx="10" transform="translate(258 228) rotate(45)"/>
+    <rect x="-19" y="-6" width="38" height="40" rx="10" transform="translate(344 228) rotate(-50)"/>
+    <!-- standbeinet -->
+    <rect x="263" y="360" width="28" height="70" rx="8"/>
+    <rect x="260" y="420" width="34" height="36" rx="6"/>
+    <rect x="246" y="450" width="60" height="26" rx="13"/>
+    <!-- sparkebeinet -->
+    <rect x="-14" y="0" width="28" height="64" rx="8" transform="translate(328 362) rotate(-65)"/>
+    <rect x="-17" y="0" width="34" height="34" rx="6" transform="translate(381 386) rotate(-65)"/>
+    <rect x="-8" y="-13" width="58" height="26" rx="13" transform="translate(408 398) rotate(20)"/>
+    <!-- shorts -->
+    <path d="M254 316 L348 316 L356 372 L306 374 L300 352 L294 374 L246 372 Z"/>
+    <!-- drakt med stripe -->
+    <path d="M258 214 L342 214 Q354 262 350 322 L252 322 Q246 262 258 214 Z"/>
+    <path fill="none" d="M254 262 H348"/>
+    <path fill="none" d="M253 290 H350"/>
+    <!-- hode -->
+    <circle cx="252" cy="170" r="13"/>
+    <circle cx="348" cy="170" r="13"/>
+    <circle cx="300" cy="165" r="50"/>
+    <path d="M251 158 C248 100 352 98 350 156 C336 136 316 142 300 128 C284 142 264 136 251 158 Z"/>
+    <circle cx="283" cy="170" r="6" fill="#000" stroke-width="5"/>
+    <circle cx="318" cy="170" r="6" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M282 192 Q300 208 320 192"/>
+    <!-- fart-streker -->
+    <path fill="none" stroke-width="6" d="M440 336 H418 M444 360 H414 M440 384 H424"/>
+    <!-- ballen -->
+    <circle cx="490" cy="360" r="36"/>
+    <path fill="#fff" stroke-width="6" d="M490 347 L502.4 356 L497.6 370.5 L482.4 370.5 L477.6 356 Z"/>
+    <path fill="none" stroke-width="6" d="M490 347 V324 M502.4 356 L524.2 348.9 M497.6 370.5 L511.2 389.1 M482.4 370.5 L468.8 389.1 M477.6 356 L455.8 348.9"/>
+  </g>
+</svg>

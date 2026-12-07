@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Kontaktark – Fargelegg</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 12px; background: #eee; }
+  .rad { display: grid; grid-template-columns: 400px 400px; gap: 8px; margin-bottom: 14px; }
+  .rad h2 { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+  img, canvas { width: 400px; height: 300px; background: #fff; display: block; }
+  .info { grid-column: 1 / -1; color: #444; }
+  .feil { color: #b00; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="ark"></div>
+<script type="module">
+  // Bruk: kontaktark.html?tema=fotball  (eller ?ider=a,b)
+  // Viser hver tegning og regionkartet (hvert felt i sin farge, prøvepunktene som røde prikker).
+  import { TEGNINGER, tegningsfil } from '../../fargelegg/katalog.js';
+  import { lagRegioner } from '../../fargelegg/regioner.js';
+
+  const q = new URLSearchParams(location.search);
+  const ider = q.get('ider') ? q.get('ider').split(',')
+    : TEGNINGER.filter((t) => !q.get('tema') || t.tema === q.get('tema')).map((t) => t.id);
+  const prove = await (await fetch('../provepunkter.json')).json();
+  const ark = document.getElementById('ark');
+
+  function farge(e) {
+    const h = (e * 137.508) % 360;
+    return [h, 70, 78];
+  }
+  function hslRgb(h, s, l) {
+    s /= 100; l /= 100;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+    return [f(0), f(8), f(4)];
+  }
+
+  for (const id of ider) {
+    const rad = document.createElement('section');
+    rad.className = 'rad';
+    rad.innerHTML = `<h2>${id}</h2>`;
+    const img = new Image();
+    img.src = '../../fargelegg/' + tegningsfil(id);
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = 1600; c.height = 1200;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, 1600, 1200);
+    ctx.drawImage(img, 0, 0, 1600, 1200);
+    const data = ctx.getImageData(0, 0, 1600, 1200);
+    const reg = lagRegioner(data.data, 1600, 1200, 0);
+    const storrelse = new Int32Array(reg.antall + 1);
+    for (let p = 0; p < reg.etikett.length; p++) storrelse[reg.etikett[p]]++;
+    const farger = [];
+    for (let e = 1; e <= reg.antall; e++) farger[e] = hslRgb(...farge(e));
+    for (let p = 0; p < reg.etikett.length; p++) {
+      const e = reg.etikett[p];
+      if (!e) continue;
+      const [r, g, b] = farger[e];
+      data.data[p * 4] = r; data.data[p * 4 + 1] = g; data.data[p * 4 + 2] = b;
+    }
+    ctx.putImageData(data, 0, 0);
+    const punkter = prove[id] ?? [];
+    const sett = new Map();
+    punkter.forEach(([x, y], i) => {
+      const e = reg.etikett[Math.round(y * 2) * 1600 + Math.round(x * 2)];
+      ctx.fillStyle = '#f00';
+      ctx.beginPath(); ctx.arc(x * 2, y * 2, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#000'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(String(i), x * 2 + 12, y * 2 - 8);
+      sett.set(e, [...(sett.get(e) ?? []), i]);
+    });
+    const smaa = [...storrelse].filter((s, e) => e > 0 && s < 1600).length; // under ca. 20×20 enheter
+    const lekk = [...sett.entries()].filter(([e, l]) => e === 0 || l.length > 1)
+      .map(([e, l]) => e === 0 ? `på strek: ${l}` : `samme felt: ${l}`);
+    rad.append(img, c);
+    const info = document.createElement('p');
+    info.className = 'info';
+    info.innerHTML = `${reg.antall} felt, ${smaa} små felt. ` + (lekk.length ? `<span class="feil">${lekk.join('; ')}</span>` : 'ingen lekkasje');
+    rad.append(info);
+    ark.append(rad);
+  }
+  document.body.dataset.klar = 'ja';
+</script>
+</body>
+</html>
