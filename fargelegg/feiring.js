@@ -1,9 +1,17 @@
 // Feiringen når gutten trykker på stjerneknappen: arket hopper, stjerner drysser og en glad lyd spilles.
+// Favorittene (animasjoner.js) får først sin egen animasjon: deler av den ferdige tegningen
+// (maling + streker) klippes ut og beveger seg, mens hullene de etterlater fylles med fargen rundt.
 // Alt skjer i et eget lag (#feiring) oppå arket. Malingen hans røres aldri.
 // Et trykk på arket under feiringen hopper over resten.
+import { ANIMASJONER } from './animasjoner.js';
+import { tilKeyframes, opphav } from './bevegelse.js';
+import { settSammen } from './del.js';
+import { strekMaske, lagMasker, klippUt, fyllHull } from './deler.js';
 import { spill, stoppAlle } from './lyder.js';
 
 export const FELLES_MS = 1300;
+const B = 1600;
+const H = 1200;
 const UTTONING_MS = 250;
 const NS = 'http://www.w3.org/2000/svg';
 const STJERNEFARGER = ['#FFD21F', '#FF7AB6', '#5BC8F5', '#8BD346', '#FF9F1C'];
@@ -29,7 +37,15 @@ function stjernesti(r) {
 
 const rolig = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-export function lagFeiring({ ark }) {
+function lerretMed(bilde) {
+  const c = document.createElement('canvas');
+  c.width = bilde.width;
+  c.height = bilde.height;
+  c.getContext('2d').putImageData(bilde, 0, 0);
+  return c;
+}
+
+export function lagFeiring({ ark, tegneflate, strek }) {
   let lag = null;          // #feiring
   let animasjoner = [];
   let nr = 0;
@@ -90,6 +106,78 @@ export function lagFeiring({ ark }) {
     }
   }
 
+  // Klipper ut delene av den ferdige tegningen. Gir null hvis det ikke går (da blir det bare felles feiring).
+  async function byggDeler(anim) {
+    const reg = await tegneflate.regionerKlar; // venter også på den lagrede malingen
+    if (!reg) return null;
+    if (!strek.complete || !strek.naturalWidth) await strek.decode();
+    const samlet = settSammen(tegneflate.maling, strek, B, H).getContext('2d').getImageData(0, 0, B, H);
+    const linjer = document.createElement('canvas');
+    linjer.width = B;
+    linjer.height = H;
+    const lctx = linjer.getContext('2d');
+    lctx.fillStyle = '#fff';
+    lctx.fillRect(0, 0, B, H);
+    lctx.drawImage(strek, 0, 0, B, H);
+    const masker = lagMasker(reg, strekMaske(lctx.getImageData(0, 0, B, H).data, B, H), anim.deler);
+    const bunn = new ImageData(new Uint8ClampedArray(samlet.data), B, H);
+    const deler = {};
+    anim.deler.forEach((d, i) => {
+      const ut = klippUt(samlet.data, masker[i], B, H);
+      if (!ut) return;
+      let farge = [255, 255, 255];
+      if (d.fyll) {
+        const p = (Math.round(d.fyll[1] * 2) * B + Math.round(d.fyll[0] * 2)) * 4;
+        farge = [0, 1, 2].map((k) => Math.round(samlet.data[p + k] * (d.mork ?? 1)));
+      }
+      fyllHull(bunn.data, masker[i], farge);
+      deler[d.navn] = ut;
+    });
+    return { bunn, deler };
+  }
+
+  // Legger bunnen (tegningen med hull), delene og effektene i laget og starter bevegelsene.
+  function visDeler(anim, { bunn, deler }) {
+    const bunnLag = document.createElement('div');
+    bunnLag.className = 'lag';
+    bunnLag.dataset.lag = 'bunn';
+    const bunnLerret = lerretMed(bunn);
+    Object.assign(bunnLerret.style, { left: '0', top: '0', width: '100%', height: '100%' });
+    bunnLag.append(bunnLerret);
+    lag.append(bunnLag);
+    const delLag = {};
+    for (const l of anim.lag) {
+      const el = document.createElement('div');
+      el.className = 'lag';
+      if (l.del) {
+        const ut = deler[l.del];
+        if (!ut) continue;
+        el.dataset.del = l.del;
+        const c = lerretMed(new ImageData(ut.data, ut.b, ut.h));
+        Object.assign(c.style, {
+          left: `${(ut.x / B) * 100}%`, top: `${(ut.y / H) * 100}%`,
+          width: `${(ut.b / B) * 100}%`, height: `${(ut.h / H) * 100}%`,
+        });
+        el.append(c);
+        delLag[l.del] = el;
+      } else {
+        el.dataset.effekt = '';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 800 600');
+        Object.assign(svg.style, { left: '0', top: '0', width: '100%', height: '100%', overflow: 'visible' });
+        svg.innerHTML = l.effekt; // fast innhold fra animasjoner.js
+        el.append(svg);
+      }
+      el.style.transformOrigin = opphav(l.senter ?? [400, 300]);
+      ((l.forelder && delLag[l.forelder]) || lag).append(el);
+      const start = l.start ?? 0;
+      animer(el, tilKeyframes(l.steg), {
+        delay: start, duration: l.lengde ?? anim.varighet - start, iterations: l.gjenta ?? 1,
+      });
+    }
+    for (const { navn, ved } of anim.lyder) spill(navn, ved);
+  }
+
   // Den felles feiringen, som starter etter start ms. Gir løftet om at hele feiringen er ferdig.
   function felles(start, stille) {
     if (!stille) {
@@ -111,7 +199,7 @@ export function lagFeiring({ ark }) {
     ], { duration: slutt }).finished;
   }
 
-  async function start() {
+  async function start(id) {
     if (lag) return;
     const mitt = ++nr;
     lag = document.createElement('div');
@@ -122,8 +210,24 @@ export function lagFeiring({ ark }) {
       stopp();
     });
     ark.append(lag);
+    const stille = rolig();
+    const anim = stille ? null : ANIMASJONER[id];
+    let egen = 0;
+    if (anim) {
+      let bygget = null;
+      try {
+        bygget = await byggDeler(anim);
+      } catch {
+        bygget = null; // da blir det bare den felles feiringen
+      }
+      if (mitt !== nr) return; // stoppet mens delene ble laget
+      if (bygget) {
+        visDeler(anim, bygget);
+        egen = anim.varighet;
+      }
+    }
     try {
-      await felles(0, rolig());
+      await felles(egen, stille);
     } catch {
       return; // avbrutt
     }

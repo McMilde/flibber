@@ -29,7 +29,55 @@ function tone(c, ut, { f, t, lengde, type = 'sine', volum = 0.5, tilF = null, an
   o.stop(t + lengde + 0.05);
 }
 
+// Støy (fast frø, så lyden er lik hver gang) til sus, jubel, vann og ild.
+let stoy = null;
+function stoybuffer(c) {
+  if (stoy && stoy.sampleRate === c.sampleRate) return stoy;
+  const n = Math.floor(c.sampleRate * 2);
+  stoy = c.createBuffer(1, n, c.sampleRate);
+  const d = stoy.getChannelData(0);
+  let s = 12345;
+  for (let i = 0; i < n; i++) {
+    s = (s * 16807) % 2147483647;
+    d[i] = (s / 2147483647) * 2 - 1;
+  }
+  return stoy;
+}
+
+// Støy gjennom et filter. kurve: [[sekunder, volum], …]; tones ut til slutt.
+function sus(c, ut, { t, lengde, type = 'bandpass', f = 1000, tilF = null, q = 1, kurve }) {
+  const kilde = c.createBufferSource();
+  kilde.buffer = stoybuffer(c);
+  kilde.loop = true;
+  const filter = c.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(f, t);
+  filter.Q.value = q;
+  if (tilF) filter.frequency.exponentialRampToValueAtTime(tilF, t + lengde);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0, t);
+  for (const [s, v] of kurve) g.gain.linearRampToValueAtTime(v, t + s);
+  g.gain.linearRampToValueAtTime(0, t + lengde);
+  kilde.connect(filter).connect(g).connect(ut);
+  kilde.start(t);
+  kilde.stop(t + lengde + 0.05);
+}
+
 const LYDFUNKSJONER = {
+  // Spark: et dumpt dunk.
+  spark(c, ut, t) {
+    tone(c, ut, { f: 170, tilF: 45, t, lengde: 0.2, volum: 0.9, angrep: 0.004 });
+    sus(c, ut, { t, lengde: 0.06, type: 'highpass', f: 1800, kurve: [[0.004, 0.35]] });
+  },
+  // Jubel: publikum, to fløytestøt og en «ta-da».
+  jubel(c, ut, t) {
+    sus(c, ut, { t, lengde: 1.4, f: 700, q: 0.8, kurve: [[0.12, 0.55], [0.7, 0.6], [1.1, 0.3]] });
+    sus(c, ut, { t: t + 0.05, lengde: 1.3, f: 1500, q: 1.2, kurve: [[0.15, 0.3], [0.8, 0.3]] });
+    tone(c, ut, { f: 2600, t: t + 0.05, lengde: 0.16, volum: 0.22 });
+    tone(c, ut, { f: 2600, t: t + 0.28, lengde: 0.3, volum: 0.22 });
+    tone(c, ut, { f: 783.99, t: t + 0.15, lengde: 0.14, type: 'triangle', volum: 0.4 });
+    tone(c, ut, { f: 1046.5, t: t + 0.3, lengde: 0.45, type: 'triangle', volum: 0.45 });
+  },
   // Glad: en stigende durtreklang og litt glitter.
   glad(c, ut, t) {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>

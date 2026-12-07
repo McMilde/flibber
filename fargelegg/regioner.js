@@ -5,7 +5,7 @@
 
 const LINJEGRENSE = 128;
 
-function erStrek(rgba, i) {
+export function erStrek(rgba, i) {
   const a = rgba[i + 3] / 255;
   const lum = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
   return a * lum + (1 - a) * 255 < LINJEGRENSE;

@@ -1,11 +1,13 @@
 """Tester feiringen bak stjerneknappen. Kjør: cd fargelegg-utvikling && python -m pytest e2e/test_feiring.py -q"""
 import json
+import re
 from pathlib import Path
 
 import pytest
 from playwright.sync_api import expect
 
 from test_fargelegg import OPPSETT_JS, SKJERMER, apne, klar, piksel, trykk
+from test_tegninger import regionside  # noqa: F401 (fixture)
 
 PROVE = json.loads((Path(__file__).resolve().parents[1] / "provepunkter.json").read_text("utf-8"))
 VANLIG = "fotball-mal"  # et ark uten egen animasjon
@@ -125,3 +127,83 @@ def test_virker_uten_lyd(ny_side, base_url):
     side.locator("#ferdig").click()
     expect(side.locator("#feiring")).to_have_count(1)
     expect(side.locator("#feiring")).to_have_count(0, timeout=2500)
+
+
+# ---------- favorittene: deler av tegningen som beveger seg ----------
+
+# Punkter (tegningsenheter) som skal være med i delen, og punkter som ikke skal det.
+DELPUNKTER = {
+    "fotball-spiss": {
+        "ball": ([(490, 360), (510, 335), (470, 385), (490, 397)], [(490, 300), (430, 360), (440, 410), (545, 360)]),
+        "nett": ([(604, 287), (670, 330), (736, 445)], [(569, 350), (770, 250), (670, 230)]),
+    },
+}
+
+DELER_JS = """async ({ base, id, punkter }) => {
+  const { lagRegioner } = await import(base + 'regioner.js');
+  const { strekMaske, lagMasker } = await import(base + 'deler.js');
+  const { ANIMASJONER } = await import(base + 'animasjoner.js');
+  const img = new Image();
+  img.src = base + 'tegninger/' + id + '.svg';
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = 1600; c.height = 1200;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, 1600, 1200);
+  ctx.drawImage(img, 0, 0, 1600, 1200);
+  const rgba = ctx.getImageData(0, 0, 1600, 1200).data;
+  const deler = ANIMASJONER[id].deler;
+  const masker = lagMasker(lagRegioner(rgba, 1600, 1200), strekMaske(rgba, 1600, 1200), deler);
+  const ved = (m, [x, y]) => m[Math.round(y * 2) * 1600 + Math.round(x * 2)];
+  const svar = {};
+  deler.forEach((d, i) => {
+    const [inne, ute] = punkter[d.navn] || [[], []];
+    svar[d.navn] = { inne: inne.map((p) => ved(masker[i], p)), ute: ute.map((p) => ved(masker[i], p)) };
+  });
+  return svar;
+}"""
+
+
+@pytest.mark.parametrize("id_", sorted(DELPUNKTER))
+def test_delene_treffer_riktig(regionside, base_url, id_):
+    punkter = {navn: [list(map(list, inne)), list(map(list, ute))] for navn, (inne, ute) in DELPUNKTER[id_].items()}
+    svar = regionside.evaluate(DELER_JS, {"base": base_url, "id": id_, "punkter": punkter})
+    assert set(svar) == set(DELPUNKTER[id_]), "hver del trenger prøvepunkter"
+    for navn, (inne, ute) in DELPUNKTER[id_].items():
+        for p, v in zip(inne, svar[navn]["inne"]):
+            assert v == 1, f"{navn}: {p} burde vært med"
+        for p, v in zip(ute, svar[navn]["ute"]):
+            assert v == 0, f"{navn}: {p} burde ikke vært med"
+
+
+@pytest.mark.parametrize("id_", sorted(DELPUNKTER))
+def test_favoritt_kjorer_og_tegningen_er_uendret(ny_side, base_url, id_):
+    side = tegning(ny_side, base_url, id_)
+    fargelegg(side, id_, antall=len(PROVE[id_]))
+    for_ = side.evaluate(SUM_JS)
+    side.locator("#ferdig").click()
+    antall = side.evaluate(
+        "async (id) => (await import('./animasjoner.js')).ANIMASJONER[id].lag.filter((l) => l.del).length", id_)
+    expect(side.locator("#feiring .lag[data-del]")).to_have_count(antall)
+    slutt = side.evaluate("() => Math.max(...document.getAnimations().map((a) => a.effect.getComputedTiming().endTime))")
+    assert slutt <= 4000
+    side.evaluate("() => document.getAnimations().forEach((a) => a.finish())")
+    expect(side.locator("#feiring")).to_have_count(0)
+    assert side.evaluate(SUM_JS) == for_
+
+
+def test_feiring_rett_etter_apning(ny_side, base_url):
+    side = apne(ny_side, base_url, "#fotball-spiss")
+    side.locator("#ferdig").click()
+    expect(side.locator("#feiring .lag[data-del=ball]")).to_have_count(1)
+
+
+def test_nytt_ark_stopper_feiringen(ny_side, base_url):
+    side = tegning(ny_side, base_url, "fotball-spiss")
+    side.locator("#ferdig").click()
+    expect(side.locator("#feiring .lag[data-del]").first).to_be_attached()
+    side.evaluate("location.hash = '#fotball-mal'")
+    expect(side.locator("img#strek")).to_have_attribute("src", re.compile("fotball-mal"))
+    expect(side.locator("#feiring")).to_have_count(0)
+    assert ark_animasjoner(side) == 0
