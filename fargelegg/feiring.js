@@ -6,7 +6,7 @@
 import { ANIMASJONER } from './animasjoner.js';
 import { tilKeyframes, opphav } from './bevegelse.js';
 import { settSammen } from './del.js';
-import { strekMaske, lagMasker, klippUt, fyllHull, fyllHullRundt } from './deler.js';
+import { strekMaske, blekkMaske, lagMasker, klippUt, fyllHull, fyllHullRundt } from './deler.js';
 import { spill, stoppAlle } from './lyder.js';
 
 export const FELLES_MS = 1300;
@@ -119,7 +119,8 @@ export function lagFeiring({ ark, tegneflate, strek }) {
     lctx.fillStyle = '#fff';
     lctx.fillRect(0, 0, B, H);
     lctx.drawImage(strek, 0, 0, B, H);
-    const masker = lagMasker(reg, strekMaske(lctx.getImageData(0, 0, B, H).data, B, H), anim.deler);
+    const linjeData = lctx.getImageData(0, 0, B, H).data;
+    const masker = lagMasker(reg, strekMaske(linjeData, B, H), anim.deler);
     const bunn = new ImageData(new Uint8ClampedArray(samlet.data), B, H);
     const deler = {};
     const rundt = new Uint8Array(B * H); // hull som fylles med fargen rett utenfor
@@ -134,7 +135,7 @@ export function lagFeiring({ ark, tegneflate, strek }) {
         for (let q = 0; q < rundt.length; q++) if (masker[i][q]) rundt[q] = 1;
       }
     });
-    fyllHullRundt(bunn.data, rundt, B, H);
+    fyllHullRundt(bunn.data, rundt, B, H, blekkMaske(linjeData, B, H));
     return { bunn, deler };
   }
 

@@ -52,6 +52,28 @@ function roter(punkter, [cx, cy], grader) {
   ]);
 }
 
+// Punkter fra en svg-gruppe med transform="translate(tx ty) rotate(rot)" til tegningsenheter.
+function iGruppe(punkter, [tx, ty], rot = 0) {
+  return roter(punkter, [0, 0], rot).map(([x, y]) => [Math.round((x + tx) * 10) / 10, Math.round((y + ty) * 10) / 10]);
+}
+
+// Små stjerner (glitter) som blinker.
+function glitter(punkter, r = 9, farge = '#FFD21F') {
+  return punkter.map(([x, y]) => {
+    const p = [];
+    for (let k = 0; k < 8; k++) {
+      const v = (k * Math.PI) / 4 - Math.PI / 2;
+      const rr = k % 2 ? r * 0.4 : r;
+      p.push(`${(x + rr * Math.cos(v)).toFixed(1)} ${(y + rr * Math.sin(v)).toFixed(1)}`);
+    }
+    return `<path d="M${p.join(' L')} Z" fill="${farge}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;
+  }).join('');
+}
+
+// Runde røykdotter.
+const roykdotter = (punkter) => punkter.map(([x, y, r]) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="#F2F2F2" stroke="#000" stroke-width="5"/>`).join('');
+
 const sti = (punkter) => `M${punkter.map(([x, y]) => `${x} ${y}`).join(' L')} Z`;
 
 // Små, raske rystelser (brøl, motor).
@@ -154,4 +176,65 @@ export const ANIMASJONER = {
       lyder: [{ navn: 'brol', ved: 450 }],
     };
   })(),
+
+  // Flammen blafrer og raketten rister, så skytes den opp og ut av arket og lander igjen.
+  'rom-rakett': (() => {
+    const gruppe = [[400, 300], 20];
+    const omriss = iGruppe([[0, -250], [50, -200], [75, -100], [75, 40], [135, 140], [130, 170], [60, 165], [65, 215],
+      [35, 240], [0, 305], [-35, 240], [-65, 215], [-60, 165], [-130, 170], [-135, 140], [-75, 40], [-75, -100], [-50, -200]], ...gruppe);
+    const ut = [246, -677]; // langs raketten, 720 enheter
+    const rist = Array.from({ length: 10 }, (_, i) => ({ t: 60 + i * 60, x: i % 2 ? -3 : 3, y: i % 2 ? 1 : -1, myk: 'linear' }));
+    const flamme = '<g transform="translate(400 300) rotate(20)">'
+      + `<path d="M-26 238 Q-44 300 0 405 Q44 300 26 238 Q0 256 -26 238 Z" fill="#FF8A00" ${STREK}/>`
+      + `<path d="M-12 252 Q-20 300 0 360 Q20 300 12 252 Q0 262 -12 252 Z" fill="#FFD21F" ${STREK}/></g>`;
+    return {
+      varighet: 2500,
+      deler: [{ navn: 'rakett', omrade: omriss, streker: true }],
+      lag: [
+        {
+          effekt: roykdotter([[250, 560, 26], [300, 585, 32], [360, 575, 28], [205, 585, 22], [410, 595, 22]]),
+          senter: [300, 580], start: 500, lengde: 1000,
+          steg: steg(1000, { t: 0, skala: 0.3, synlig: 0 }, { t: 250, skala: 1, synlig: 1, myk: 'ease-out' },
+            { t: 700, skala: 1.25, synlig: 1 }, { t: 1000, skala: 1.4, synlig: 0 }),
+        },
+        {
+          del: 'rakett', senter: [400, 300],
+          steg: steg(2500, { t: 0 }, ...rist, { t: 700, myk: 'ease-in' }, { t: 1450, x: ut[0], y: ut[1] },
+            { t: 1600, x: ut[0], y: ut[1], myk: 'ease-out' }, { t: 2400 }, { t: 2500 }),
+        },
+        {
+          effekt: flamme, forelder: 'rakett', senter: [314.5, 534.9], lengde: 125, gjenta: 19,
+          steg: steg(125, { t: 0, sx: 0.9, sy: 0.75 }, { t: 60, sx: 1.1, sy: 1.25 }, { t: 125, sx: 0.9, sy: 0.75 }),
+        },
+      ],
+      lyder: [{ navn: 'rakett', ved: 0 }],
+    };
+  })(),
+
+  // Sleden letter, flyr ut til høyre, kommer inn fra venstre over himmelen forbi månen og lander.
+  'jul-slede': {
+    varighet: 2600,
+    deler: [{
+      navn: 'slede', streker: true,
+      omrade: [[160, 282], [200, 177], [228, 177], [232, 176.6], [268, 176.6], [272, 177], [316, 177], [316, 138],
+        [436, 138], [436, 188], [530, 188], [585, 222], [625, 228], [670, 380], [670, 482], [160, 482]],
+    }],
+    lag: [
+      {
+        del: 'slede', senter: [400, 400],
+        steg: steg(2600, { t: 0 }, { t: 300, y: -30, vri: -6, myk: 'ease-in' },
+          { t: 1050, x: 700, y: -330, vri: -10, myk: 'step-end' },
+          { t: 1150, x: -700, y: -230, vri: -4, myk: 'ease-out' },
+          { t: 1800, x: -160, y: -210, vri: 0, myk: 'ease-in-out' },
+          { t: 2400, x: 0, y: -12, vri: 4, myk: 'ease-in-out' },
+          { t: 2520 }, { t: 2600 }),
+      },
+      {
+        effekt: glitter([[140, 300], [100, 345], [70, 280], [115, 390], [40, 330], [150, 245]]),
+        forelder: 'slede', senter: [110, 320], start: 250, lengde: 200, gjenta: 10,
+        steg: steg(200, { t: 0, skala: 0.6, synlig: 0 }, { t: 100, skala: 1.15, synlig: 1 }, { t: 200, skala: 0.6, synlig: 0 }),
+      },
+    ],
+    lyder: [{ navn: 'bjeller', ved: 50 }],
+  },
 };

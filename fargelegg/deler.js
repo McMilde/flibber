@@ -62,12 +62,20 @@ export function strekMaske(rgba, bredde, hoyde) {
   return m;
 }
 
+// 1 der strektegningen (på hvitt) ikke er helt hvit: strekene og de myke kantene deres.
+export function blekkMaske(rgba, bredde, hoyde) {
+  const m = new Uint8Array(bredde * hoyde);
+  for (let p = 0; p < m.length; p++) m[p] = rgba[p * 4] < 250 || rgba[p * 4 + 1] < 250 || rgba[p * 4 + 2] < 250 ? 1 : 0;
+  return m;
+}
+
 // Masken til en del: de valgte feltene, så streken rundt (vekst runder, bare i strekpiksler),
-// så ett piksel til for de myke kantene. Alt holdes innenfor grensen (hvis den finnes).
-export function lagDelmaske(reg, strek, valgte, grense = null, vekst = 18) {
+// så to piksler til for de myke kantene. Alt holdes innenfor grensen (hvis den finnes).
+// alleStreker: ta også med alle streker inni grensen, også løse streker uten felt (meien på sleden).
+export function lagDelmaske(reg, strek, valgte, grense = null, vekst = 18, alleStreker = false) {
   const { bredde, hoyde, etikett } = reg;
   const m = new Uint8Array(bredde * hoyde);
-  if (!valgte.size) return m;
+  if (!valgte.size && !(alleStreker && grense)) return m;
   const valgt = new Uint8Array(reg.antall + 1);
   for (const L of valgte) if (L > 0 && L <= reg.antall) valgt[L] = 1;
   let x0 = bredde;
@@ -75,7 +83,8 @@ export function lagDelmaske(reg, strek, valgte, grense = null, vekst = 18) {
   let x1 = -1;
   let y1 = -1;
   for (let p = 0; p < etikett.length; p++) {
-    if (!valgt[etikett[p]] || (grense && !grense[p])) continue;
+    const med = valgt[etikett[p]] || (alleStreker && grense && strek[p]);
+    if (!med || (grense && !grense[p])) continue;
     m[p] = 1;
     const x = p % bredde;
     const y = (p - x) / bredde;
@@ -85,7 +94,7 @@ export function lagDelmaske(reg, strek, valgte, grense = null, vekst = 18) {
     if (y > y1) y1 = y;
   }
   if (x1 < 0) return m;
-  const r = vekst + 1;
+  const r = vekst + 2; // vekst runder i streken + to frie runder
   x0 = Math.max(0, x0 - r);
   y0 = Math.max(0, y0 - r);
   x1 = Math.min(bredde - 1, x1 + r);
@@ -104,6 +113,7 @@ export function lagDelmaske(reg, strek, valgte, grense = null, vekst = 18) {
     for (const p of nye) m[p] = 1;
   };
   for (let i = 0; i < vekst; i++) runde(true);
+  runde(false);
   runde(false);
   return m;
 }
@@ -124,14 +134,15 @@ export function fordel(masker) {
 }
 
 // Maskene til alle delene i en animasjon, fordelt.
-// deler: [{ punkter?, omrade?, klipp? }] — omrade velger felt helt inni, klipp skjærer feltene.
+// deler: [{ punkter?, omrade?, klipp?, streker? }] — omrade velger felt helt inni, klipp skjærer
+// feltene, streker tar med alle streker inni grensen.
 export function lagMasker(reg, strek, deler) {
   const { bredde, hoyde } = reg;
   return fordel(deler.map((d) => {
     const omrade = d.omrade ? polygonMaske(d.omrade, bredde, hoyde) : null;
     const klipp = d.klipp ? polygonMaske(d.klipp, bredde, hoyde) : null;
     const valgte = velgEtiketter(reg, { punkter: d.punkter, innenfor: omrade });
-    return lagDelmaske(reg, strek, valgte, klipp ?? omrade);
+    return lagDelmaske(reg, strek, valgte, klipp ?? omrade, 18, Boolean(d.streker));
   }));
 }
 
@@ -182,13 +193,15 @@ export function fyllHull(rgba, maske, [r, g, b]) {
 // Fyller hullet med fargen rett utenfor, fra nærmeste kant (himmel der det var himmel, kropp der
 // det var kropp). Streker (nesten svart) brukes ikke som kilde. Mørk maling som rødt eller blått
 // regnes ikke som strek her. Hull med bare streker rundt blir hvite.
-export function fyllHullRundt(rgba, maske, bredde, hoyde) {
+// blekk (valgfri): 1 der strektegningen har det minste grann blekk, også de myke kantene. Da hentes
+// farge bare fra ren maling, så grå strekkanter ikke smøres utover hullet.
+export function fyllHullRundt(rgba, maske, bredde, hoyde, blekk = null) {
   const n = maske.length;
   const svart = (q) => rgba[q * 4] < 70 && rgba[q * 4 + 1] < 70 && rgba[q * 4 + 2] < 70;
   const kilde = new Int32Array(n).fill(-1);
   const ko = new Int32Array(n);
   let inn = 0;
-  const brukbar = (q) => !maske[q] && !svart(q);
+  const brukbar = (q) => !maske[q] && (blekk ? !blekk[q] : !svart(q));
   for (let p = 0; p < n; p++) {
     if (!maske[p]) continue;
     const x = p % bredde;

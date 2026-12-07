@@ -58,14 +58,14 @@ test('strekMaske finner de mørke pikslene', () => {
   assert.deepEqual([...strekMaske(rgba, 3, 1)], [1, 0, 0]);
 });
 
-test('delmasken vokser inn i streken og ett piksel til', () => {
+test('delmasken vokser inn i streken og to piksler til', () => {
   const { reg, strek } = tospalte();
-  assert.deepEqual(kolonner(lagDelmaske(reg, strek, new Set([1]), null, 1), 12), [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(kolonner(lagDelmaske(reg, strek, new Set([1]), null, 1), 12), [0, 1, 2, 3, 4, 5, 6, 7]);
 });
 
 test('delmasken stopper ved felt som ikke er strek', () => {
   const { reg, strek } = tospalte();
-  assert.deepEqual(kolonner(lagDelmaske(reg, strek, new Set([1]), null, 5), 12), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(kolonner(lagDelmaske(reg, strek, new Set([1]), null, 5), 12), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
 });
 
 test('delmasken holder seg innenfor grensen', () => {
@@ -139,4 +139,34 @@ test('fyllHullRundt bruker hvitt når det bare er streker rundt', () => {
   const rgba = rad(SVART, RØD, SVART);
   fyllHullRundt(rgba, new Uint8Array([0, 1, 0]), 3, 1);
   assert.deepEqual(piksel(rgba, 1), HVIT);
+});
+
+test('alleStreker tar med løse streker inni grensen (meien på sleden)', () => {
+  const { reg, strek } = tospalte();
+  // en løs strek i felt 2 (x 9–10, y 2) som ikke henger sammen med felt 1
+  const rgbaStrek = new Uint8Array(strek);
+  rgbaStrek[2 * 12 + 9] = 1;
+  rgbaStrek[2 * 12 + 10] = 1;
+  const grense = polygonMaske([[0, 0], [11, 0], [11, 8], [0, 8]], 12, 8, 1);
+  const uten = lagDelmaske(reg, rgbaStrek, new Set([1]), grense, 2);
+  assert.equal(uten[2 * 12 + 9], 0);
+  const med = lagDelmaske(reg, rgbaStrek, new Set([1]), grense, 2, true);
+  assert.equal(med[2 * 12 + 9], 1);
+  assert.equal(med[2 * 12 + 10], 1);
+  assert.equal(med[2 * 12 + 11], 0, 'utenfor grensen');
+});
+
+test('alleStreker uten grense tar fortsatt med feltene', () => {
+  const { reg, strek } = tospalte();
+  const m = lagDelmaske(reg, strek, new Set([1]), null, 1, true);
+  assert.deepEqual(kolonner(m, 12), [0, 1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('fyllHullRundt med blekk: henter bare farge der strektegningen er helt hvit', () => {
+  // piksel 0 er grå kant av en strek (ikke svart, men har blekk), piksel 3 er ren maling
+  const GRÅ = [71, 71, 71];
+  const rgba = rad(GRÅ, HVIT, HVIT, BLÅ);
+  fyllHullRundt(rgba, new Uint8Array([0, 1, 1, 0]), 4, 1, new Uint8Array([1, 0, 0, 0]));
+  assert.deepEqual(piksel(rgba, 1), BLÅ);
+  assert.deepEqual(piksel(rgba, 2), BLÅ);
 });

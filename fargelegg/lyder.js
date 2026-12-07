@@ -114,6 +114,26 @@ const LYDFUNKSJONER = {
     vibrato.stop(t + lengde + 0.05);
     sus(c, ut, { t, lengde, f: 500, q: 0.9, kurve: [[0.1, 0.35], [0.9, 0.3]] });
   },
+  // Rakett: dyp rumling mens den rister, et sus som stiger når den skytes opp, og et mykere sus ned igjen.
+  rakett(c, ut, t) {
+    sus(c, ut, { t, lengde: 0.8, type: 'lowpass', f: 180, q: 0.7, kurve: [[0.1, 0.9], [0.7, 0.9]] });
+    tone(c, ut, { f: 55, tilF: 70, t, lengde: 0.75, type: 'sawtooth', volum: 0.25 });
+    sus(c, ut, { t: t + 0.65, lengde: 0.95, f: 400, tilF: 3200, q: 1.2, kurve: [[0.15, 0.9], [0.6, 0.5]] });
+    sus(c, ut, { t: t + 1.6, lengde: 0.85, f: 2200, tilF: 500, q: 1, kurve: [[0.3, 0.35], [0.7, 0.25]] });
+    tone(c, ut, { f: 120, tilF: 50, t: t + 2.38, lengde: 0.18, volum: 0.6, angrep: 0.005 });
+  },
+  // Bjeller: dingle-dingle gjennom hele turen.
+  bjeller(c, ut, t) {
+    let s = 3;
+    const tilf = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < 20; i++) {
+      const start = t + i * 0.12 + tilf() * 0.03;
+      const grunn = 2300 + tilf() * 500;
+      for (const [gang, volum] of [[1, 0.18], [1.47, 0.1], [2.09, 0.06]]) {
+        tone(c, ut, { f: grunn * gang, t: start, lengde: 0.22, volum, angrep: 0.003 });
+      }
+    }
+  },
   // Glad: en stigende durtreklang og litt glitter.
   glad(c, ut, t) {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
