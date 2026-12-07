@@ -19,6 +19,15 @@ export function sirkel(cx, cy, r, n = 24) {
   });
 }
 
+// Rektangel med runde hjørner (radius r) som mangekant.
+function avrundet(x0, y0, x1, y1, r, n = 6) {
+  const hjorner = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
+  return hjorner.flatMap(([cx, cy, a0]) => Array.from({ length: n + 1 }, (_, i) => {
+    const a = ((a0 + (i / n) * 90) * Math.PI) / 180;
+    return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
+  }));
+}
+
 // Steg skrevet med tid i ms (t) blir til steg med ved (andel av lengden).
 function steg(lengde, ...punkter) {
   return punkter.map(({ t, ...resten }) => ({ ved: Math.round((t / lengde) * 10000) / 10000, ...resten }));
@@ -303,6 +312,102 @@ export const ANIMASJONER = {
       ],
       lyder: [{ navn: 'motor', ved: 0 }, { navn: 'sprett', ved: 800 }, { navn: 'motor', ved: 1150 },
         { navn: 'sprett', ved: 1880 }],
+    };
+  })(),
+
+  // Stigen løfter seg rundt festet og vannet spruter fra tuppen, mens det blå lyset blinker og sirenen går.
+  'maskin-brannbil': (() => {
+    const hengsel = [504, 300]; // nederste høyre hjørne av plattformen: stige og plattform vipper opp som en dreieskive
+    const tupp = [168, 157]; // enden av stigen i tegningen
+    const straale = 'M168 157 Q80 110 40 290';
+    const vann = `<path d="${straale}" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round"/>`
+      + `<path d="${straale}" fill="none" stroke="#8FD8FF" stroke-width="14" stroke-linecap="round"/>`
+      + '<circle cx="34" cy="314" r="8" fill="#8FD8FF" stroke="#000" stroke-width="4"/>'
+      + '<circle cx="58" cy="322" r="6" fill="#8FD8FF" stroke="#000" stroke-width="4"/>'
+      + '<circle cx="16" cy="300" r="6" fill="#8FD8FF" stroke="#000" stroke-width="4"/>';
+    const lys = '<circle cx="586" cy="221" r="46" fill="#5BC8F5" opacity="0.45"/>'
+      + straler(586, 221, 42, 64, 10, 6, '#5BC8F5')
+      + `<rect x="556" y="204" width="60" height="34" rx="8" fill="#2F7CF6" ${STREK}/>`;
+    return {
+      varighet: 2600,
+      deler: [
+        {
+          navn: 'stige', streker: true,
+          omrade: iGruppe([[-336, -36], [16, -36], [16, 16], [-336, 16]], [470, 290], 22),
+        },
+        // plattformen vipper med stigen (den skjuler enden av stigen); hullet blir himmel over taket og bil under
+        {
+          navn: 'plattform', omrade: [[426, 262], [506, 262], [506, 304], [426, 304]], streker: true,
+          fyll: [[400, 200], [390, 450, 300]],
+        },
+      ],
+      lag: [
+        {
+          // takkanten under plattformen (plattformens bunn var takkanten i tegningen)
+          effekt: '<path d="M424 300 H508" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>',
+          steg: [{ ved: 0 }, { ved: 1 }],
+        },
+        {
+          del: 'stige', senter: hengsel,
+          steg: steg(2600, { t: 0 }, { t: 700, vri: 18 }, { t: 2100, vri: 18 }, { t: 2550 }, { t: 2600 }),
+        },
+        {
+          effekt: vann, forelder: 'stige', senter: tupp, start: 650, lengde: 1450,
+          steg: steg(1450, { t: 0, skala: 0, synlig: 0 }, { t: 60, skala: 0.1, synlig: 1, myk: 'ease-out' },
+            { t: 300, skala: 1 }, { t: 550, sx: 1.03, sy: 0.96 }, { t: 800, sx: 0.97, sy: 1.04 },
+            { t: 1050, sx: 1.03, sy: 0.96 }, { t: 1300, synlig: 1 }, { t: 1450, skala: 0.9, synlig: 0 }),
+        },
+        { del: 'plattform', forelder: 'stige', steg: [{ ved: 0 }, { ved: 1 }] },
+        {
+          effekt: lys, senter: [586, 221], lengde: 400, gjenta: 6,
+          steg: steg(400, { t: 0, synlig: 1, myk: 'step-end' }, { t: 200, synlig: 0, myk: 'step-end' }, { t: 400, synlig: 0 }),
+        },
+      ],
+      lyder: [{ navn: 'sirene', ved: 0 }],
+    };
+  })(),
+
+  // Roboten vinker med armen den holder opp, blunker to ganger og antennen blinker.
+  'robot-kjempe': (() => {
+    const oye = (navn, cx) => ({
+      navn, omrade: sirkel(cx, 140, 26.5, 36), streker: true, fyll: [400, 140], // hullet får ansiktsfargen
+    });
+    const blunk = (del, cx) => ({
+      del, senter: [cx, 140],
+      steg: steg(2400, { t: 0 }, { t: 680 }, { t: 760, sy: 0.1 }, { t: 840 }, { t: 1680 }, { t: 1760, sy: 0.1 },
+        { t: 1840 }, { t: 2400 }),
+    });
+    return {
+      varighet: 2400,
+      deler: [
+        // armen, også biten som stikker fram ved det runde hjørnet på kroppen
+        {
+          navn: 'arm', punkter: [[260, 195], [214, 140]], streker: true,
+          omrade: [[300, 196], [312, 206], [318, 214], [324, 226], [318, 246], [300, 268], [262, 262], [206, 178],
+            [180, 156], [182, 124], [210, 104], [232, 108]],
+        },
+        // kroppen ligger fast oppå skulderen; runde hjørner som i tegningen, og den vinner strekene den deler med armen
+        { navn: 'kropp', omrade: avrundet(296, 212, 504, 390, 24), streker: true },
+        oye('ojeV', 370),
+        oye('ojeH', 430),
+      ],
+      lag: [
+        {
+          del: 'arm', senter: [300, 240],
+          steg: steg(2400, { t: 0 }, { t: 300, vri: 16 }, { t: 600, vri: -12 }, { t: 900, vri: 16 }, { t: 1200, vri: -12 },
+            { t: 1500, vri: 16 }, { t: 1800, vri: -12 }, { t: 2150 }, { t: 2400 }),
+        },
+        { del: 'kropp', steg: [{ ved: 0 }, { ved: 1 }] },
+        blunk('ojeV', 370),
+        blunk('ojeH', 430),
+        {
+          effekt: straler(400, 54, 22, 38, 8) + `<circle cx="400" cy="54" r="14" fill="#FFD21F" ${STREK}/>`,
+          senter: [400, 54], lengde: 300, gjenta: 8,
+          steg: steg(300, { t: 0, synlig: 1, skala: 1, myk: 'step-end' }, { t: 150, synlig: 0, myk: 'step-end' },
+            { t: 300, synlig: 0 }),
+        },
+      ],
+      lyder: [{ navn: 'robot', ved: 0 }],
     };
   })(),
 

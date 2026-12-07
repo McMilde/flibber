@@ -165,6 +165,22 @@ const LYDFUNKSJONER = {
     sus(c, ut, { t, lengde: 0.25, type: 'lowpass', f: 400, q: 0.7, kurve: [[0.01, 0.8], [0.08, 0.3]] });
     tone(c, ut, { f: 260, tilF: 520, t: t + 0.04, lengde: 0.28, volum: 0.25 });
   },
+  // Sirene: «ba-bu, ba-bu» med to toner.
+  sirene(c, ut, t) {
+    for (let i = 0; i < 6; i++) {
+      const f = i % 2 ? 587 : 440;
+      for (const [type, volum] of [['triangle', 0.45], ['square', 0.07]]) {
+        tone(c, ut, { f, t: t + i * 0.36, lengde: 0.34, type, volum, angrep: 0.02 });
+      }
+    }
+  },
+  // Robot: bip-bop-pip og en liten servosurr når armen vinker.
+  robot(c, ut, t) {
+    [880, 660, 1175, 784, 1319, 988, 1568, 740].forEach((f, i) =>
+      tone(c, ut, { f, t: t + i * 0.13, lengde: 0.1, type: 'square', volum: 0.16, angrep: 0.005 }));
+    tone(c, ut, { f: 300, tilF: 900, t: t + 1.15, lengde: 0.35, type: 'sawtooth', volum: 0.12 });
+    tone(c, ut, { f: 900, tilF: 300, t: t + 1.55, lengde: 0.35, type: 'sawtooth', volum: 0.12 });
+  },
   // Bjeller: dingle-dingle gjennom hele turen.
   bjeller(c, ut, t) {
     let s = 3;
