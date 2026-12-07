@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M641.3 49.9 A60 60 0 1 0 696.5 130.6 A50 50 0 0 1 641.3 49.9 Z"/>
+    <path fill="#fff" stroke-width="6" d="M200 90 L205.3 102.7 L219 103.8 L208.6 112.8 L211.8 126.2 L200 119 L188.2 126.2 L191.4 112.8 L181 103.8 L194.7 102.7 Z"/>
+    <path fill="#fff" stroke-width="6" d="M260 44 L264.2 54.2 L275.2 55.1 L266.8 62.2 L269.4 72.9 L260 67.2 L250.6 72.9 L253.2 62.2 L244.8 55.1 L255.8 54.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M500 54 L504.2 64.2 L515.2 65.1 L506.8 72.2 L509.4 82.9 L500 77.2 L490.6 82.9 L493.2 72.2 L484.8 65.1 L495.8 64.2 Z"/>
+    <path fill="#fff" stroke-width="6" d="M740 230 L745.3 242.7 L759 243.8 L748.6 252.8 L751.8 266.2 L740 259 L728.2 266.2 L731.4 252.8 L721 243.8 L734.7 242.7 Z"/>
+    <path d="M30 610 L50 -10 L130 -10 L120 610 Z"/>
+    <path d="M110 440 Q400 420 700 450 L700 480 Q400 456 110 478 Z"/>
+    <ellipse cx="720" cy="452" rx="36" ry="16" transform="rotate(-20 720 452)"/>
+    <ellipse cx="690" cy="500" rx="36" ry="16" transform="rotate(30 690 500)"/>
+    <path d="M310 190 L300 120 L360 170 Z"/>
+    <path d="M490 190 L500 120 L440 170 Z"/>
+    <ellipse cx="400" cy="310" rx="130" ry="140"/>
+    <ellipse cx="302" cy="350" rx="30" ry="75" transform="rotate(12 302 350)"/>
+    <ellipse cx="498" cy="350" rx="30" ry="75" transform="rotate(-12 498 350)"/>
+    <ellipse cx="400" cy="370" rx="72" ry="72"/>
+    <path fill="none" stroke-width="6" d="M366 344 q10 10 20 0 M414 344 q10 10 20 0 M390 374 q10 10 20 0 M366 404 q10 10 20 0 M414 404 q10 10 20 0"/>
+    <circle cx="346" cy="250" r="52"/>
+    <circle cx="454" cy="250" r="52"/>
+    <circle cx="346" cy="250" r="32"/>
+    <circle cx="454" cy="250" r="32"/>
+    <circle cx="350" cy="254" r="11" fill="#000"/>
+    <circle cx="458" cy="254" r="11" fill="#000"/>
+    <path d="M384 296 L416 296 L400 326 Z"/>
+    <ellipse cx="372" cy="446" rx="20" ry="10"/>
+    <ellipse cx="428" cy="446" rx="20" ry="10"/>
+  </g>
+</svg>

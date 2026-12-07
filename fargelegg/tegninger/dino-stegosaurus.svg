@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M752 80 L770 80 M736.8 116.8 L749.5 129.5 M700 132 L700 150 M663.2 116.8 L650.5 129.5 M648 80 L630 80 M663.2 43.2 L650.5 30.5 M700 28 L700 10 M736.8 43.2 L749.5 30.5"/>
+    <circle cx="700" cy="80" r="38"/>
+    <circle cx="687.1" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="712.9" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M684.1 87.6 Q700 100.9 715.9 87.6"/>
+    <path transform="translate(80 110) scale(0.8)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 520 C200 508 600 508 800 520"/>
+    <path d="M719 525 Q729 387.5 721 250 L749 250 Q755 387.5 753 525 Z"/>
+    <ellipse cx="686.1" cy="263.8" rx="56" ry="18" transform="rotate(160 686.1 263.8)"/>
+    <ellipse cx="692.4" cy="216.2" rx="56" ry="18" transform="rotate(215 692.4 216.2)"/>
+    <ellipse cx="777.6" cy="216.2" rx="56" ry="18" transform="rotate(325 777.6 216.2)"/>
+    <ellipse cx="783.9" cy="263.8" rx="56" ry="18" transform="rotate(20 783.9 263.8)"/>
+    <path d="M40 525 Q50 490 80 488 Q110 490 120 525 Z"/>
+    <path d="M150 352 L120 300 L170 340 Z"/>
+    <path d="M180 366 L160 312 L204 356 Z"/>
+    <path d="M290 370 C230 380 170 370 110 330 C150 400 230 420 300 410 Z"/>
+    <rect x="300" y="400" width="54" height="110" rx="18"/>
+    <rect x="370" y="410" width="54" height="100" rx="18"/>
+    <rect x="460" y="410" width="54" height="100" rx="18"/>
+    <rect x="530" y="400" width="54" height="110" rx="18"/>
+    <path d="M299.2 308.9 L305.6 265.7 L320 246.5 L334.4 265.7 L340.8 308.9 Z"/><path d="M344 291.1 L352 241.1 L370 217.1 L388 241.1 L396 291.1 Z"/><path d="M390.1 286 L399.3 230.9 L420 203.3 L440.7 230.9 L449.9 286 Z"/><path d="M444 291.1 L452 241.1 L470 217.1 L488 241.1 L496 291.1 Z"/><path d="M499.2 308.9 L505.6 265.7 L520 246.5 L534.4 265.7 L540.8 308.9 Z"/>
+    <ellipse cx="420" cy="360" rx="150" ry="90"/>
+    <circle cx="370" cy="372" r="20"/><circle cx="460" cy="390" r="16"/><circle cx="520" cy="350" r="14"/>
+    <ellipse cx="618" cy="350" rx="56" ry="38"/>
+    <circle cx="630" cy="338" r="6" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M636 362 Q652 368 664 356"/>
+  </g>
+</svg>

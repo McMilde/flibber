@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M152 90 L170 90 M136.8 126.8 L149.5 139.5 M100 142 L100 160 M63.2 126.8 L50.5 139.5 M48 90 L30 90 M63.2 53.2 L50.5 40.5 M100 38 L100 20 M136.8 53.2 L149.5 40.5"/>
+    <circle cx="100" cy="90" r="38"/>
+    <circle cx="87.1" cy="82.4" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="112.9" cy="82.4" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M84.1 97.6 Q100 110.9 115.9 97.6"/>
+    <path transform="translate(560 80) scale(0.7)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 420 H800"/>
+    <path fill="none" stroke-width="6" d="M260 470 q20 -14 40 0 M420 520 q20 -14 40 0 M300 570 q20 -14 40 0 M500 470 q20 -14 40 0"/>
+    <path d="M10 452 Q110 380 220 452 Z"/>
+    <path d="M94 440 Q104 385 96 330 L124 330 Q130 385 128 440 Z"/>
+    <ellipse cx="61.1" cy="343.8" rx="56" ry="18" transform="rotate(160 61.1 343.8)"/>
+    <ellipse cx="67.4" cy="296.2" rx="56" ry="18" transform="rotate(215 67.4 296.2)"/>
+    <ellipse cx="152.6" cy="296.2" rx="56" ry="18" transform="rotate(325 152.6 296.2)"/>
+    <ellipse cx="158.9" cy="343.8" rx="56" ry="18" transform="rotate(20 158.9 343.8)"/>
+    <path d="M600 610 L610 400 L650 360 L700 380 L760 330 L810 340 L810 610 Z"/>
+    <ellipse cx="686" cy="366" rx="12" ry="16"/>
+    <ellipse cx="712" cy="366" rx="12" ry="16"/>
+    <ellipse cx="700" cy="382" rx="44" ry="14"/>
+    <path d="M380 262 L110 170 Q150 250 190 262 Q230 250 260 296 Q300 276 350 300 Z"/>
+    <path d="M420 262 L690 170 Q650 250 610 262 Q570 250 540 296 Q500 276 450 300 Z"/>
+    <rect x="-6" y="-6" width="12" height="43" rx="6" transform="translate(388 326) rotate(14.9)"/>
+    <rect x="-6" y="-6" width="12" height="43" rx="6" transform="translate(412 326) rotate(-14.9)"/>
+    <ellipse cx="400" cy="280" rx="42" ry="52"/>
+    <path d="M400 212 L320 150 L420 190 Z"/>
+    <path d="M444 200 L550 230 L446 244 Z"/>
+    <ellipse cx="420" cy="216" rx="34" ry="26"/>
+    <circle cx="426" cy="210" r="6" fill="#000" stroke-width="5"/>
+  </g>
+</svg>
