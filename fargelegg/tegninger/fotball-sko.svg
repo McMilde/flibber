@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M154 90 L172 90 M138.2 128.2 L150.9 140.9 M100 144 L100 162 M61.8 128.2 L49.1 140.9 M46 90 L28 90 M61.8 51.8 L49.1 39.1 M100 36 L100 18 M138.2 51.8 L150.9 39.1"/>
+    <circle cx="100" cy="90" r="40"/>
+    <circle cx="86.4" cy="82" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="113.6" cy="82" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M83.4 98 Q100 112 116.6 98"/>
+    <path fill="#fff" d="M520 86 L529 107.6 L552.3 109.5 L534.6 124.7 L540 147.5 L520 135.3 L500 147.5 L505.4 124.7 L487.7 109.5 L511 107.6 Z"/>
+    <path fill="#fff" d="M670 204 L676.9 220.5 L694.7 222 L681.1 233.6 L685.3 251 L670 241.7 L654.7 251 L658.9 233.6 L645.3 222 L663.1 220.5 Z"/>
+    <path transform="translate(250 130) scale(0.7)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 530 C200 516 600 516 800 530"/>
+    <path d="M204 472 L210 494 H230 L236 472 Z"/>
+    <path d="M284 472 L290 494 H310 L316 472 Z"/>
+    <path d="M404 472 L410 494 H430 L436 472 Z"/>
+    <path d="M504 472 L510 494 H530 L536 472 Z"/>
+    <path d="M594 472 L600 494 H620 L626 472 Z"/>
+    <rect x="-11" y="-11" width="22" height="512" rx="11" transform="translate(170 462) rotate(-90)"/>
+    <path d="M170 250 L330 240 Q340 300 380 326 Q470 346 570 356 Q650 366 664 410 Q668 446 632 452 L196 452 Q164 452 164 420 Z"/>
+    <ellipse cx="250" cy="246" rx="82" ry="20"/>
+    <path fill="none" stroke-width="6" d="M345 280 L388 262 M360 305 L404 288 M382 328 L424 308"/>
+    <path fill="#fff" d="M470 374 L477.9 393.1 L498.5 394.7 L482.8 408.2 L487.6 428.3 L470 417.5 L452.4 428.3 L457.2 408.2 L441.5 394.7 L462.1 393.1 Z"/>
+    <g transform="translate(712 470) scale(1.2)">
+      <circle r="36"/>
+      <path stroke-width="6" d="M0 -13 L12.4 -4 L7.6 10.5 L-7.6 10.5 L-12.4 -4 Z"/>
+      <path fill="none" stroke-width="6" d="M0 -13 V-36 M12.4 -4 L34.2 -11.1 M7.6 10.5 L21.2 29.1 M-7.6 10.5 L-21.2 29.1 M-12.4 -4 L-34.2 -11.1"/>
+    </g>
+  </g>
+</svg>

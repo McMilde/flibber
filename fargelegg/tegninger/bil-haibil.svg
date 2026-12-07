@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M152 80 L170 80 M136.8 116.8 L149.5 129.5 M100 132 L100 150 M63.2 116.8 L50.5 129.5 M48 80 L30 80 M63.2 43.2 L50.5 30.5 M100 28 L100 10 M136.8 43.2 L149.5 30.5"/>
+    <circle cx="100" cy="80" r="38"/>
+    <circle cx="87.1" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="112.9" cy="72.4" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M84.1 87.6 Q100 100.9 115.9 87.6"/>
+    <path fill="none" stroke-width="6" d="M560 80 Q575 66 590 80 Q605 66 620 80 M640 130 Q652 118 664 130 Q676 118 688 130"/>
+    <path fill="none" d="M0 260 H800 M0 478 H800"/>
+    <path fill="none" stroke-width="6" d="M60 300 Q80 288 100 300 M300 290 Q320 278 340 290 M600 300 Q620 288 640 300 M700 240 Q720 228 740 240"/>
+    <path d="M140 362 L70 290 Q64 280 78 282 L150 320 Z"/>
+    <path d="M140 392 L72 432 Q66 440 76 444 L150 420 Z"/>
+    <path d="M330 312 L380 214 Q394 206 404 222 L436 306 Z"/>
+    <path d="M120 420 L120 380 Q140 330 200 318 L560 300 Q680 300 720 370 Q730 400 700 420 Z"/>
+    <path fill="none" d="M120 400 Q420 380 720 398"/>
+    <path d="M444 312 L512 308 L522 350 L452 352 Z"/>
+    <path fill="none" stroke-width="6" d="M560 326 Q550 346 560 366 M584 324 Q574 344 584 364"/>
+    <circle cx="630" cy="340" r="20"/>
+    <circle cx="636" cy="344" r="7" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M650 376 Q684 392 712 374"/>
+    <circle cx="240" cy="430" r="48"/>
+    <circle cx="240" cy="430" r="27.8"/>
+    <path fill="none" stroke-width="6" d="M240 420.4 L240 402.2 M249.1 427 L266.5 421.4 M245.6 437.8 L256.4 452.5 M234.4 437.8 L223.6 452.5 M230.9 427 L213.5 421.4"/>
+    <circle cx="240" cy="430" r="9.6"/>
+    <circle cx="600" cy="430" r="48"/>
+    <circle cx="600" cy="430" r="27.8"/>
+    <path fill="none" stroke-width="6" d="M600 420.4 L600 402.2 M609.1 427 L626.5 421.4 M605.6 437.8 L616.4 452.5 M594.4 437.8 L583.6 452.5 M590.9 427 L573.5 421.4"/>
+    <circle cx="600" cy="430" r="9.6"/>
+  </g>
+</svg>
