@@ -329,6 +329,18 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
 }
 
 .rund:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.rund svg { position: relative; }
+
+/* tøm: en rød sirkel vokser mens knappen holdes inne */
+#tom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #FF8A80;
+  transform: scale(0);
+}
+#tom.holder::before { transform: scale(1); transition: transform .8s linear; }
 .rund[aria-disabled="true"] { opacity: .45; }
 
 #lagre-bilde .hake { display: none; }

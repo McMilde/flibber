@@ -1,6 +1,9 @@
 // Tegneskjermen: verktøy, tykkelser, fargestifter, regnbuepanelet og arket.
 import { FARGESTIFTER, fargeIFlate, hexTilRgb } from './farger.js';
 import { tegningsfil } from './katalog.js';
+import { Tegneflate, BREDDE, HOYDE } from './tegneflate.js';
+
+const HOLD_TOM_MS = 800;
 
 function stiftSvg(farge) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -26,7 +29,10 @@ export function lagTegneskjerm(el, { onHjem }) {
   const stifter = el.querySelector('#stifter');
   const regnbue = el.querySelector('#regnbue');
   const panel = el.querySelector('#regnbuepanel');
-  const flate = el.querySelector('#fargeflate');
+  const fargeflate = el.querySelector('#fargeflate');
+  const angreKnapp = el.querySelector('#angre');
+  const tomKnapp = el.querySelector('#tom');
+  const tegneflate = new Tegneflate(el.querySelector('#maling'));
 
   const tilstand = { verktoy: 'pensel', storrelse: 2, farge: FARGESTIFTER[0] };
   const lyttere = { verktoy: [], storrelse: [], farge: [] };
@@ -85,8 +91,8 @@ export function lagTegneskjerm(el, { onHjem }) {
   // ---- regnbuepanelet ----
   let flateTegnet = false;
   function tegnFlate() {
-    const ctx = flate.getContext('2d');
-    const { width: b, height: h } = flate;
+    const ctx = fargeflate.getContext('2d');
+    const { width: b, height: h } = fargeflate;
     const bilde = ctx.createImageData(b, h);
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < b; x++) {
@@ -106,27 +112,116 @@ export function lagTegneskjerm(el, { onHjem }) {
   el.querySelector('#lukk-regnbue').addEventListener('click', () => { panel.hidden = true; });
   panel.addEventListener('click', (e) => { if (e.target === panel) panel.hidden = true; });
 
+  // Trykk i fargeflaten: velg nøyaktig fargen på pikselen som vises der.
+  fargeflate.addEventListener('click', (e) => {
+    const r = fargeflate.getBoundingClientRect();
+    const px = Math.min(fargeflate.width - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * fargeflate.width)));
+    const py = Math.min(fargeflate.height - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * fargeflate.height)));
+    settFarge(fargeIFlate((px + 0.5) / fargeflate.width, (py + 0.5) / fargeflate.height), true);
+    panel.hidden = true;
+  });
+
   el.querySelector('#hjem').addEventListener('click', () => onHjem());
+
+  // ---- tegning med fingeren: bare den første fingeren tegner ----
+  function tilLerret(e) {
+    const r = ark.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * BREDDE, y: ((e.clientY - r.top) / r.height) * HOYDE };
+  }
+
+  let aktivPeker = null;
+  ark.addEventListener('pointerdown', (e) => {
+    if (aktivPeker !== null) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    const p = tilLerret(e);
+    if (tilstand.verktoy === 'fyll') {
+      tegneflate.fyllVed(p.x, p.y);
+      return;
+    }
+    aktivPeker = e.pointerId;
+    try { ark.setPointerCapture(e.pointerId); } catch { /* syntetiske hendelser */ }
+    tegneflate.strekStart(p.x, p.y);
+  });
+  ark.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== aktivPeker) return;
+    const samlet = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const h of samlet.length ? samlet : [e]) {
+      const p = tilLerret(h);
+      tegneflate.strekFortsett(p.x, p.y);
+    }
+  });
+  const slutt = (e) => {
+    if (e.pointerId !== aktivPeker) return;
+    aktivPeker = null;
+    tegneflate.strekSlutt();
+  };
+  ark.addEventListener('pointerup', slutt);
+  ark.addEventListener('pointercancel', slutt);
+
+  // ---- angre og tøm ----
+  function oppdaterAngre() {
+    angreKnapp.setAttribute('aria-disabled', String(!tegneflate.kanAngre));
+  }
+  angreKnapp.addEventListener('click', () => tegneflate.angre());
+
+  let tomTimer = null;
+  const avbrytTom = () => {
+    clearTimeout(tomTimer);
+    tomTimer = null;
+    tomKnapp.classList.remove('holder');
+  };
+  tomKnapp.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    avbrytTom();
+    tomKnapp.classList.add('holder');
+    tomTimer = setTimeout(() => {
+      avbrytTom();
+      tegneflate.tom();
+    }, HOLD_TOM_MS);
+  });
+  for (const h of ['pointerup', 'pointerleave', 'pointercancel']) tomKnapp.addEventListener(h, avbrytTom);
+
+  const endretLyttere = [];
+  tegneflate.onendret = (boks) => {
+    oppdaterAngre();
+    endretLyttere.forEach((f) => f(boks));
+  };
+
+  lyttere.verktoy.push((v) => { tegneflate.verktoy = v; });
+  lyttere.storrelse.push((s) => { tegneflate.storrelse = s; });
+  lyttere.farge.push((f) => { tegneflate.farge = f; });
 
   settFarge(tilstand.farge);
   settStorrelse(tilstand.storrelse);
   settVerktoy(tilstand.verktoy);
 
+  // Krok for de automatiske testene.
+  window.__fargelegg = {
+    venteRegioner: () => tegneflate.regionerKlar.then(() => undefined),
+    piksel: (x, y) => Array.from(tegneflate.ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data),
+    tilSkjerm: (x, y) => {
+      const r = ark.getBoundingClientRect();
+      return { x: r.left + (x / BREDDE) * r.width, y: r.top + (y / HOYDE) * r.height };
+    },
+  };
+
   return {
     tilstand,
-    el,
-    ark,
-    strek,
-    flate,
-    panel,
+    tegneflate,
     settFarge,
+    // Kalles etter hver endring av malingen (for lagring).
+    nårEndret(f) { endretLyttere.push(f); },
     // Andre deler (tegneflaten) kan lytte på endringer i verktøy, tykkelse og farge.
     lytt(hva, f) { lyttere[hva].push(f); },
-    apne(id) {
+    apne(id, malingBlob) {
       el.hidden = false;
       panel.hidden = true;
+      avbrytTom();
+      aktivPeker = null;
       strek.src = tegningsfil(id);
       tilpassArk();
+      return tegneflate.apne(tegningsfil(id), malingBlob);
     },
     lukk() {
       el.hidden = true;
