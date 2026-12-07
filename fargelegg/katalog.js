@@ -20,6 +20,17 @@ export const TEGNINGER = [
   { id: 'fotball-stadion', tema: 'fotball' },
   { id: 'fotball-drakt', tema: 'fotball' },
   { id: 'fotball-dino', tema: 'fotball' },
+  { id: 'bil-racer', tema: 'biler' },
+  { id: 'bil-monstertruck', tema: 'biler' },
+  { id: 'bil-loop', tema: 'biler' },
+  { id: 'bil-rally', tema: 'biler' },
+  { id: 'bil-haihopp', tema: 'biler' },
+  { id: 'bil-dragracer', tema: 'biler' },
+  { id: 'maskin-brannbil', tema: 'maskiner' },
+  { id: 'maskin-politibil', tema: 'maskiner' },
+  { id: 'maskin-ambulanse', tema: 'maskiner' },
+  { id: 'maskin-gravemaskin', tema: 'maskiner' },
+  { id: 'maskin-traktor', tema: 'maskiner' },
   { id: 'blank', tema: 'tegn-selv' },
 ];
 

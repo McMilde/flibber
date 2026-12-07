@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M754 90 L772 90 M738.2 128.2 L750.9 140.9 M700 144 L700 162 M661.8 128.2 L649.1 140.9 M646 90 L628 90 M661.8 51.8 L649.1 39.1 M700 36 L700 18 M738.2 51.8 L750.9 39.1"/>
+    <circle cx="700" cy="90" r="40"/>
+    <circle cx="686.4" cy="82" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="713.6" cy="82" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M683.4 98 Q700 112 716.6 98"/>
+    <path transform="translate(80 150) scale(0.9)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 482 H800"/>
+    <rect x="20" y="524" width="100" height="24" rx="8"/>
+    <rect x="180" y="524" width="100" height="24" rx="8"/>
+    <rect x="340" y="524" width="100" height="24" rx="8"/>
+    <rect x="500" y="524" width="100" height="24" rx="8"/>
+    <rect x="660" y="524" width="100" height="24" rx="8"/>
+    <path fill="none" stroke-width="6" d="M24 360 H76 M12 396 H70 M26 432 H82"/>
+    <rect x="132" y="330" width="14" height="44"/>
+    <rect x="92" y="312" width="96" height="22" rx="8"/>
+    <path d="M120 440 L120 395 Q122 372 150 368 L300 352 C330 306 380 296 430 296 L510 298 C548 302 572 326 596 344 L676 362 Q704 370 704 400 L704 440 Z"/>
+    <path d="M332 350 C352 318 392 310 432 310 L488 312 C516 314 536 330 552 346 Z"/>
+    <path fill="none" d="M446 311 V349"/>
+    <circle cx="340" cy="398" r="28"/>
+    <path fill="#fff" stroke-width="6" d="M340 381 L344.8 392.4 L357.1 393.4 L347.7 401.5 L350.6 413.6 L340 407.1 L329.4 413.6 L332.3 401.5 L322.9 393.4 L335.2 392.4 Z"/>
+    <path d="M604 392 C564 372 524 380 484 362 C504 380 484 386 454 380 C474 396 454 402 414 398 C444 410 434 420 404 426 C454 432 524 430 564 420 C584 414 600 404 604 392 Z"/>
+    <path d="M588 398 C560 390 528 394 504 386 C516 398 498 404 474 402 C504 412 534 414 564 410 Z"/>
+    <ellipse cx="692" cy="390" rx="9" ry="12"/>
+    <circle cx="220" cy="444" r="56"/>
+    <circle cx="220" cy="444" r="32.5"/>
+    <path fill="none" stroke-width="6" d="M220 432.8 L220 411.5 M230.7 440.5 L250.9 434 M226.6 453.1 L239.1 470.3 M213.4 453.1 L200.9 470.3 M209.3 440.5 L189.1 434"/>
+    <circle cx="220" cy="444" r="11.2"/>
+    <circle cx="604" cy="448" r="48"/>
+    <circle cx="604" cy="448" r="27.8"/>
+    <path fill="none" stroke-width="6" d="M604 438.4 L604 420.2 M613.1 445 L630.5 439.4 M609.6 455.8 L620.4 470.5 M598.4 455.8 L587.6 470.5 M594.9 445 L577.5 439.4"/>
+    <circle cx="604" cy="448" r="9.6"/>
+  </g>
+</svg>

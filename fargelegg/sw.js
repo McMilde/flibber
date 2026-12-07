@@ -24,6 +24,12 @@ const FILER = [
   'regioner.js',
   'tegneflate.js',
   'tegneskjerm.js',
+  'tegninger/bil-dragracer.svg',
+  'tegninger/bil-haihopp.svg',
+  'tegninger/bil-loop.svg',
+  'tegninger/bil-monstertruck.svg',
+  'tegninger/bil-racer.svg',
+  'tegninger/bil-rally.svg',
   'tegninger/blank.svg',
   'tegninger/fotball-dino.svg',
   'tegninger/fotball-drakt.svg',
@@ -32,6 +38,11 @@ const FILER = [
   'tegninger/fotball-pokal.svg',
   'tegninger/fotball-spiss.svg',
   'tegninger/fotball-stadion.svg',
+  'tegninger/maskin-ambulanse.svg',
+  'tegninger/maskin-brannbil.svg',
+  'tegninger/maskin-gravemaskin.svg',
+  'tegninger/maskin-politibil.svg',
+  'tegninger/maskin-traktor.svg',
 ];
 
 self.addEventListener('install', (hendelse) => {
