@@ -122,6 +122,49 @@ const LYDFUNKSJONER = {
     sus(c, ut, { t: t + 1.6, lengde: 0.85, f: 2200, tilF: 500, q: 1, kurve: [[0.3, 0.35], [0.7, 0.25]] });
     tone(c, ut, { f: 120, tilF: 50, t: t + 2.38, lengde: 0.18, volum: 0.6, angrep: 0.005 });
   },
+  // Motor: en brummende motor som turtes opp og forsvinner (vroom!).
+  motor(c, ut, t) {
+    const lengde = 1.2;
+    const filter = c.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(500, t);
+    filter.frequency.linearRampToValueAtTime(1500, t + 0.6);
+    filter.frequency.linearRampToValueAtTime(600, t + lengde);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 0.06);
+    g.gain.linearRampToValueAtTime(0.75, t + 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + lengde);
+    filter.connect(g).connect(ut);
+    const brum = c.createOscillator();
+    const dybde = c.createGain();
+    brum.frequency.setValueAtTime(18, t);
+    brum.frequency.linearRampToValueAtTime(40, t + 0.6);
+    dybde.gain.value = 12;
+    brum.connect(dybde);
+    for (const [type, gang, volum] of [['sawtooth', 1, 0.5], ['square', 2.01, 0.18]]) {
+      const o = c.createOscillator();
+      o.type = type;
+      o.frequency.setValueAtTime(62 * gang, t);
+      o.frequency.linearRampToValueAtTime(80 * gang, t + 0.25);
+      o.frequency.exponentialRampToValueAtTime(190 * gang, t + 0.75);
+      o.frequency.exponentialRampToValueAtTime(150 * gang, t + lengde);
+      dybde.connect(o.frequency);
+      const v = c.createGain();
+      v.gain.value = volum;
+      o.connect(v).connect(filter);
+      o.start(t);
+      o.stop(t + lengde + 0.05);
+    }
+    brum.start(t);
+    brum.stop(t + lengde + 0.05);
+  },
+  // Sprett: et tungt dunk i bakken og en liten «boing».
+  sprett(c, ut, t) {
+    tone(c, ut, { f: 110, tilF: 38, t, lengde: 0.3, volum: 0.9, angrep: 0.004 });
+    sus(c, ut, { t, lengde: 0.25, type: 'lowpass', f: 400, q: 0.7, kurve: [[0.01, 0.8], [0.08, 0.3]] });
+    tone(c, ut, { f: 260, tilF: 520, t: t + 0.04, lengde: 0.28, volum: 0.25 });
+  },
   // Bjeller: dingle-dingle gjennom hele turen.
   bjeller(c, ut, t) {
     let s = 3;

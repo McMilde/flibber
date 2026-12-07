@@ -112,6 +112,15 @@ test('fyllHull maler hullet i fargen', () => {
   assert.deepEqual([...rgba], [0, 0, 0, 0, 10, 20, 30, 255]);
 });
 
+test('fyllHull fra en rad: bare pikslene fra og med den raden (veien under bilen)', () => {
+  // 2×3 piksler, alt i masken; fra rad 1 (indeks 2) og ned
+  const rgba = new Uint8ClampedArray(2 * 3 * 4);
+  fyllHull(rgba, new Uint8Array([1, 1, 1, 1, 1, 1]), [10, 20, 30], 2);
+  assert.deepEqual([...rgba.slice(0, 8)], [0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual([...rgba.slice(8, 12)], [10, 20, 30, 255]);
+  assert.deepEqual([...rgba.slice(20, 24)], [10, 20, 30, 255]);
+});
+
 // Piksler på én rad: [r, g, b] per piksel.
 const rad = (...farger) => new Uint8ClampedArray(farger.flatMap((f) => [...f, 255]));
 const piksel = (rgba, i) => [...rgba.slice(i * 4, i * 4 + 3)];

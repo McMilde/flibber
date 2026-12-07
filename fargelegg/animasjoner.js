@@ -2,8 +2,9 @@
 //   varighet: hvor lenge den egne animasjonen varer (den felles feiringen kommer etterpå)
 //   deler:    hva som kan bevege seg. omrade = mangekant der alle felt helt inni blir med,
 //             punkter = feltene under punktene, klipp = skjærer feltene, fyll = punktet som gir
-//             fargen hullet etter delen fylles med (ellers hvitt), mork = gjør den fargen mørkere
-//             (0.55 = skygge). Siste del vinner delte piksler.
+//             fargen hullet etter delen fylles med (ellers fargen rett utenfor), eller soner
+//             [[x, y, fraY], …] der hver sone fyller fra raden fraY og ned. mork = gjør fargen mørkere
+//             (0.55 = skygge). streker = ta med alle streker inni området. Siste del vinner delte piksler.
 //   lag:      tegnes nedenfra og opp. Enten en del eller en effekt (svg i tegningsenheter).
 //             senter = punktet laget dreier og skalerer rundt. start/lengde i ms, gjenta = antall ganger.
 //             forelder = laget følger en annen dels bevegelse (hjul på bil).
@@ -208,6 +209,100 @@ export const ANIMASJONER = {
         },
       ],
       lyder: [{ navn: 'rakett', ved: 0 }],
+    };
+  })(),
+
+  // Racerbilen turtes opp og vipper bakover, raser ut til høyre og kommer inn igjen fra venstre.
+  // Hjulene er egne deler som følger bilen og snurrer.
+  'bil-racer': (() => {
+    const bakgrunn = [[400, 200], [400, 515, 482]]; // himmel over veistreken, vei under
+    const hjul = (navn, cx, cy, gang) => ({
+      del: navn, forelder: 'bil', senter: [cx, cy],
+      steg: steg(2500, { t: 0 }, { t: 500, vri: 120 * gang, myk: 'ease-in' }, { t: 1200, vri: 900 * gang, myk: 'linear' },
+        { t: 1260, vri: 960 * gang, myk: 'ease-out' }, { t: 2100, vri: 1700 * gang }, { t: 2500, vri: 1700 * gang }),
+    });
+    return {
+      varighet: 2500,
+      deler: [
+        {
+          // stripa mellom hjulene under bilen følger med, så bilen ser lik ut når den kjører
+          navn: 'bil', streker: true, punkter: [[400, 462]], fyll: bakgrunn,
+          omrade: [[86, 304], [192, 304], [192, 352], [296, 338], [324, 292], [430, 282], [514, 284], [606, 328],
+            [684, 348], [714, 372], [712, 448], [560, 448], [560, 477.6], [270, 477.6], [270, 448], [112, 448],
+            [112, 364], [124, 340], [86, 340]],
+        },
+        { navn: 'bakhjul', omrade: sirkel(220, 444, 60.6, 48), fyll: bakgrunn },
+        { navn: 'forhjul', omrade: sirkel(604, 448, 52.6, 48), fyll: bakgrunn },
+      ],
+      lag: [
+        {
+          // veistreken der hjulene sto (hjulene dekket den i tegningen)
+          effekt: '<path d="M150 482 H670" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>',
+          steg: [{ ved: 0 }, { ved: 1 }],
+        },
+        {
+          effekt: roykdotter([[70, 420, 24], [36, 396, 18], [96, 452, 18], [30, 440, 14]]),
+          senter: [70, 430], start: 420, lengde: 900,
+          steg: steg(900, { t: 0, skala: 0.3, synlig: 0 }, { t: 200, skala: 1, synlig: 1, myk: 'ease-out' },
+            { t: 600, skala: 1.3, synlig: 1 }, { t: 900, skala: 1.5, synlig: 0 }),
+        },
+        {
+          del: 'bil', senter: [220, 444],
+          steg: steg(2500, { t: 0 }, { t: 80, y: -3, myk: 'linear' }, { t: 160, y: 1, myk: 'linear' },
+            { t: 240, y: -3, myk: 'linear' }, { t: 320, y: 1, myk: 'linear' }, { t: 400, y: -2 },
+            { t: 520, x: -6, vri: -3, myk: 'ease-in' }, { t: 1200, x: 760, myk: 'step-end' },
+            { t: 1260, x: -760, myk: 'ease-out' }, { t: 2100 }, { t: 2230, vri: 2, myk: 'ease-out' },
+            { t: 2370, vri: -1 }, { t: 2500 }),
+        },
+        hjul('bakhjul', 220, 444, 1),
+        hjul('forhjul', 604, 448, 1.17),
+      ],
+      lyder: [{ navn: 'motor', ved: 0 }, { navn: 'motor', ved: 1250 }],
+    };
+  })(),
+
+  // Monstertrucken hopper to ganger og blir klemt flat når den lander. Hjulene henger litt ned i lufta.
+  'bil-monstertruck': (() => {
+    const hjul = (navn, cx) => ({
+      del: navn, forelder: 'truck', senter: [cx, 384],
+      steg: steg(2600, { t: 0 }, { t: 150, vri: 20 }, { t: 500, y: 14, vri: 160, myk: 'ease-in' }, { t: 800, vri: 300 },
+        { t: 1200, vri: 420 }, { t: 1550, y: 14, vri: 600, myk: 'ease-in' }, { t: 1880, vri: 760, myk: 'ease-out' },
+        { t: 2600, vri: 840 }),
+    });
+    const stov = (start) => ({
+      effekt: roykdotter([[230, 470, 20], [270, 480, 16], [585, 470, 20], [545, 480, 16], [410, 486, 14]]),
+      senter: [410, 478], start, lengde: 500,
+      steg: steg(500, { t: 0, skala: 0.4, synlig: 0 }, { t: 80, skala: 1, synlig: 1, myk: 'ease-out' },
+        { t: 500, skala: 1.35, synlig: 0 }),
+    });
+    return {
+      varighet: 2600,
+      deler: [
+        {
+          navn: 'truck', streker: true,
+          omrade: [[244, 236], [376, 236], [406, 168], [530, 168], [556, 236], [586, 238], [612, 256], [612, 320],
+            [506, 320], [506, 340], [314, 340], [314, 320], [244, 320]],
+        },
+        { navn: 'bakhjul', omrade: sirkel(300, 384, 74.4, 48) },
+        { navn: 'forhjul', omrade: sirkel(520, 384, 74.4, 48) },
+      ],
+      lag: [
+        stov(800),
+        stov(1880),
+        {
+          del: 'truck', senter: [410, 458],
+          steg: steg(2600, { t: 0 }, { t: 150, sx: 1.06, sy: 0.9, myk: 'ease-out' },
+            { t: 500, y: -130, vri: -6, sx: 0.96, sy: 1.06, myk: 'ease-in' }, { t: 800, myk: 'ease-out' },
+            { t: 880, sx: 1.12, sy: 0.82, myk: 'ease-out' }, { t: 1000, y: -40, myk: 'ease-in' }, { t: 1120 },
+            { t: 1200, sx: 1.06, sy: 0.9, myk: 'ease-out' }, { t: 1550, y: -150, vri: 6, sx: 0.96, sy: 1.06, myk: 'ease-in' },
+            { t: 1880, myk: 'ease-out' }, { t: 1960, sx: 1.14, sy: 0.8, myk: 'ease-out' }, { t: 2100, y: -30, myk: 'ease-in' },
+            { t: 2220 }, { t: 2300, sx: 1.04, sy: 0.95 }, { t: 2450 }, { t: 2600 }),
+        },
+        hjul('bakhjul', 300),
+        hjul('forhjul', 520),
+      ],
+      lyder: [{ navn: 'motor', ved: 0 }, { navn: 'sprett', ved: 800 }, { navn: 'motor', ved: 1150 },
+        { navn: 'sprett', ved: 1880 }],
     };
   })(),
 

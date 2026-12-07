@@ -129,8 +129,13 @@ export function lagFeiring({ ark, tegneflate, strek }) {
       if (!ut) return;
       deler[d.navn] = ut;
       if (d.fyll) {
-        const p = (Math.round(d.fyll[1] * 2) * B + Math.round(d.fyll[0] * 2)) * 4;
-        fyllHull(bunn.data, masker[i], [0, 1, 2].map((k) => Math.round(samlet.data[p + k] * (d.mork ?? 1))));
+        // Én farge, eller flere soner [x, y, fraY]: hver sone fyller fra sin rad og ned (himmel over veien, vei under).
+        const soner = Array.isArray(d.fyll[0]) ? d.fyll : [d.fyll];
+        for (const [x, y, fraY = 0] of soner) {
+          const p = (Math.round(y * 2) * B + Math.round(x * 2)) * 4;
+          const farge = [0, 1, 2].map((k) => Math.round(samlet.data[p + k] * (d.mork ?? 1)));
+          fyllHull(bunn.data, masker[i], farge, Math.round(fraY * 2) * B);
+        }
       } else {
         for (let q = 0; q < rundt.length; q++) if (masker[i][q]) rundt[q] = 1;
       }

@@ -180,8 +180,9 @@ export function klippUt(rgba, maske, bredde, hoyde) {
 }
 
 // Fyller hullet der en del lå med en farge (f.eks. gresset rundt ballen).
-export function fyllHull(rgba, maske, [r, g, b]) {
-  for (let p = 0; p < maske.length; p++) {
+// fra: første piksel (indeks) som fylles, så en farge kan gjelde fra en rad og ned (veien under bilen).
+export function fyllHull(rgba, maske, [r, g, b], fra = 0) {
+  for (let p = fra; p < maske.length; p++) {
     if (!maske[p]) continue;
     rgba[p * 4] = r;
     rgba[p * 4 + 1] = g;
