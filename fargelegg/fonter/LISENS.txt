@@ -1,0 +1,3 @@
+Skriften i denne mappen er lastet ned fra Fontsource (Google Fonts) og er lisensiert under
+SIL Open Font License 1.1 (https://openfontlicense.org):
+- Bagel Fat One (Kim Jung-hoon / Google)

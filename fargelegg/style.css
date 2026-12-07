@@ -1,0 +1,443 @@
+/* Fargelegg – en fargeleggingsbok for iPad.
+   Designidé: et tegnebord om kvelden (tavleblått), hvitt papir og ekte fargestifter.
+   Barnet ser bare ting, ikke ord: hver knapp er et bilde av det den gjør,
+   og den valgte fargen viser seg i penselen, tusjen, bøtta og prikkene. */
+
+@font-face {
+  font-family: 'Bagel Fat One';
+  src: url('fonter/bagel-fat-one-400.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --natt: #1D2B64;
+  --pennal: #2A3C85;
+  --pennal-lys: #3A4FA0;
+  --soem: #8798E6;
+  --sol: #FFD21F;
+  --blekk: #1D2B64;
+  --farge: #E53935;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .07) 0 1.5px, transparent 2px) 0 0 / 90px 90px,
+    radial-gradient(circle at 62% 58%, rgba(255, 255, 255, .05) 0 1.2px, transparent 1.7px) 0 0 / 130px 130px,
+    radial-gradient(ellipse at 50% 30%, #26377A 0%, var(--natt) 70%);
+  background-color: var(--natt);
+  color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
+
+.ikoner { position: absolute; }
+
+/* ---------- forsiden ---------- */
+
+#forside {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 48px max(20px, env(safe-area-inset-left));
+}
+
+.tittel {
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: 'Bagel Fat One', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(46px, 7.4vw, 82px);
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.tittel-strek {
+  display: block;
+  width: min(300px, 60vw);
+  height: 22px;
+  margin: 2px auto 0;
+}
+
+.temaer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 16px;
+  max-width: 1000px;
+  margin: 18px auto 30px;
+}
+
+.tema {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  line-height: 1;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .28);
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.tema[aria-pressed="true"] {
+  background: var(--sol);
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 0 0 5px #fff, 0 8px 0 rgba(0, 0, 0, .28);
+}
+
+.flisene {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 38px 30px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 6px 20px;
+}
+
+.flis {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 12px 22px rgba(5, 10, 40, .45);
+  transform: rotate(var(--vri, 0deg));
+  transition: transform .15s ease;
+}
+
+.flis:active { transform: rotate(var(--vri, 0deg)) scale(.96); }
+
+.flis img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.flis .tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 88px;
+  height: 27px;
+  transform: translateX(-50%) rotate(var(--tapevri, -3deg));
+  background: rgba(255, 238, 168, .86);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+
+.tomt {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(320px, 80vw);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+  border: 4px dashed var(--soem);
+  border-radius: 18px;
+}
+
+/* ---------- tegneskjermen ---------- */
+
+#tegneskjerm {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 96px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "verktoy ark handlinger"
+    "farger farger farger";
+  gap: 10px 14px;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  --farge: #E53935;
+}
+
+.knapp {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.knapp svg {
+  width: 44px;
+  height: 44px;
+  fill: var(--farge);
+  stroke: var(--blekk);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* pennalet med verktøy */
+.verktoy {
+  grid-area: verktoy;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 8px;
+  background: var(--pennal);
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 5px var(--pennal), inset 0 0 0 7px var(--soem);
+}
+
+.gruppe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.valgt-farge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--farge);
+  box-shadow: 0 0 0 4px #fff, 0 4px 0 4px rgba(0, 0, 0, .25);
+  flex: none;
+}
+
+.verktoyknapp {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .82);
+  transition: transform .15s ease, background-color .15s ease;
+}
+
+.verktoyknapp svg { width: 48px; height: 48px; }
+
+.verktoyknapp[aria-pressed="true"] {
+  background: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--sol), 0 5px 0 4px rgba(0, 0, 0, .25);
+}
+
+.storrelse {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+}
+
+.storrelse span {
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--farge);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9);
+}
+
+.storrelse[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--sol);
+}
+
+.storrelse[aria-pressed="true"] span { box-shadow: none; }
+
+/* arket */
+.arkplass {
+  grid-area: ark;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+#ark {
+  position: relative;
+  width: 100px;
+  height: 75px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  box-shadow: 0 16px 34px rgba(5, 10, 40, .55);
+}
+
+#maling, #strek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#strek {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* handlinger */
+.handlinger {
+  grid-area: handlinger;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.handlinger .gruppe { gap: 14px; }
+
+.rund {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .3);
+  position: relative;
+}
+
+.rund:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.rund[aria-disabled="true"] { opacity: .45; }
+
+#lagre-bilde .hake { display: none; }
+#lagre-bilde.lagret { background: #8BD346; }
+#lagre-bilde.lagret .vanlig { display: none; }
+#lagre-bilde.lagret .hake { display: block; }
+
+/* fargestiftene */
+.farger {
+  grid-area: farger;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 14px 4px;
+  background: var(--pennal);
+  border-radius: 26px 26px 18px 18px;
+  box-shadow: inset 0 0 0 5px var(--pennal), inset 0 0 0 7px var(--soem);
+}
+
+.stifter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px 4px;
+}
+
+.fargestift {
+  width: 52px;
+  height: 88px;
+  display: grid;
+  place-items: end center;
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.fargestift svg { width: 40px; height: 86px; pointer-events: none; overflow: visible; }
+
+.fargestift[aria-pressed="true"] { transform: translateY(-14px); }
+
+.regnbueknapp {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: conic-gradient(#E53935, #FF7F27, #FFD21F, #8BD346, #5BC8F5, #1F5FD6, #7B3FC6, #FF6FB5, #E53935);
+  box-shadow: 0 0 0 4px #fff, 0 5px 0 4px rgba(0, 0, 0, .25);
+}
+
+.regnbueknapp[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--sol), 0 5px 0 4px rgba(0, 0, 0, .25); }
+
+/* regnbuepanelet */
+#regnbuepanel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 18, 50, .72);
+}
+
+.regnbuekort {
+  position: relative;
+  padding: 18px;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+}
+
+#fargeflate {
+  display: block;
+  width: min(680px, 84vw);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: 16px;
+  touch-action: none;
+}
+
+#lukk-regnbue {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  background: var(--sol);
+}
+
+/* stående iPad: alt under arket */
+@media (orientation: portrait) {
+  #tegneskjerm {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "handlinger" "ark" "verktoy" "farger";
+  }
+
+  .handlinger { flex-direction: row; padding: 0 4px; }
+  .handlinger .gruppe { flex-direction: row; }
+
+  .verktoy {
+    flex-direction: row;
+    padding: 10px 18px;
+    gap: 22px;
+    justify-self: center;
+  }
+
+  .verktoy .gruppe { flex-direction: row; }
+
+  .farger { padding-top: 20px; }
+  .stifter { max-width: 560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

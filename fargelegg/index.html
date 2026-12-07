@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Fargelegg</title>
+  <meta name="description" content="Fargeleggingsark med fotball, kule biler, dinosaurer og mye mer. Mal med pensel, tusj og fyllbøtte.">
+  <meta name="theme-color" content="#1D2B64">
+  <link rel="preload" href="fonter/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="ikoner" aria-hidden="true" focusable="false">
+    <symbol id="i-hjem" viewBox="0 0 48 48">
+      <path d="M13 21 V39 H35 V21" fill="#fff"/>
+      <path d="M7 24 L24 9 L41 24" fill="none" stroke-width="4"/>
+      <rect x="20.5" y="28" width="7" height="11" rx="1.5" fill="#FFD21F"/>
+    </symbol>
+    <symbol id="i-pensel" viewBox="0 0 48 48">
+      <g transform="rotate(40 24 24)">
+        <rect x="21" y="25" width="6" height="20" rx="3" fill="#C98A4B"/>
+        <rect x="19" y="18" width="10" height="8" rx="1.5" fill="#CDD3E0"/>
+        <path class="tupp" d="M19 18.5 C19 10 24 3 24 3 C24 3 29 10 29 18.5 Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-tusj" viewBox="0 0 48 48">
+      <g transform="rotate(40 24 24)">
+        <rect x="17.5" y="15" width="13" height="30" rx="3.5" fill="#fff"/>
+        <rect class="tupp" x="17.5" y="34" width="13" height="7"/>
+        <path class="tupp" d="M20 15 L22 5 H26 L28 15 Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-fyll" viewBox="0 0 48 48">
+      <path class="tupp" d="M31 13 C38 13 42 19 42 26 C42 31 38 32 37 28 C36 24 36 21 32 20 Z"/>
+      <circle class="tupp" cx="39" cy="38" r="3.5"/>
+      <path d="M10 18 L31 13 L34 35 Q34.5 40 30 40.5 L18 42 Q13.5 42.5 13 38 Z" fill="#fff"/>
+      <path d="M10 18 L31 13" fill="none"/>
+    </symbol>
+    <symbol id="i-visk" viewBox="0 0 48 48">
+      <g transform="rotate(-35 24 24)">
+        <rect x="7" y="16" width="34" height="17" rx="4" fill="#FF9EC0"/>
+        <path d="M25 16 H37 A4 4 0 0 1 41 20 V29 A4 4 0 0 1 37 33 H25 Z" fill="#5BC8F5"/>
+      </g>
+    </symbol>
+    <symbol id="i-angre" viewBox="0 0 48 48">
+      <path d="M18 12 L9 20 L18 28" fill="none" stroke-width="4"/>
+      <path d="M10 20 H28 C34.5 20 39 24.5 39 30 C39 35.5 34.5 40 28 40 H19" fill="none" stroke-width="4"/>
+    </symbol>
+    <symbol id="i-tom" viewBox="0 0 48 48">
+      <path d="M13 16 L15.5 41 H32.5 L35 16 Z" fill="#fff"/>
+      <path d="M10 15 H38 M19 15 V10 H29 V15 M20 22 L21 35 M28 22 L27 35" fill="none"/>
+    </symbol>
+    <symbol id="i-lagre" viewBox="0 0 48 48">
+      <path d="M17 17 L20 11 H28 L31 17" fill="#fff"/>
+      <rect x="7" y="16" width="34" height="24" rx="5" fill="#fff"/>
+      <circle cx="24" cy="28" r="7.5" fill="#5BC8F5"/>
+      <circle cx="35" cy="21.5" r="1.8" fill="#1D2B64" stroke="none"/>
+    </symbol>
+    <symbol id="i-hake" viewBox="0 0 48 48">
+      <path d="M11 25 L20 34 L38 14" fill="none" stroke-width="6"/>
+    </symbol>
+    <symbol id="i-lukk" viewBox="0 0 48 48">
+      <path d="M14 14 L34 34 M34 14 L14 34" fill="none" stroke-width="5"/>
+    </symbol>
+  </svg>
+
+  <section id="forside" hidden></section>
+
+  <section id="tegneskjerm" hidden>
+    <div class="verktoy" role="toolbar" aria-label="Verktøy">
+      <div id="valgt-farge" class="valgt-farge" data-farge="#E53935" role="img" aria-label="Valgt farge"></div>
+      <div class="gruppe">
+        <button type="button" class="knapp verktoyknapp" data-verktoy="pensel" aria-label="Pensel" aria-pressed="true"><svg><use href="#i-pensel"/></svg></button>
+        <button type="button" class="knapp verktoyknapp" data-verktoy="tusj" aria-label="Tusj" aria-pressed="false"><svg><use href="#i-tusj"/></svg></button>
+        <button type="button" class="knapp verktoyknapp" data-verktoy="fyll" aria-label="Fyllbøtte" aria-pressed="false"><svg><use href="#i-fyll"/></svg></button>
+        <button type="button" class="knapp verktoyknapp" data-verktoy="visk" aria-label="Viskelær" aria-pressed="false"><svg><use href="#i-visk"/></svg></button>
+      </div>
+      <div class="gruppe storrelser">
+        <button type="button" class="knapp storrelse" data-storrelse="0" aria-label="Tynn" aria-pressed="false"><span style="--d: 8px"></span></button>
+        <button type="button" class="knapp storrelse" data-storrelse="1" aria-label="Middels" aria-pressed="false"><span style="--d: 15px"></span></button>
+        <button type="button" class="knapp storrelse" data-storrelse="2" aria-label="Tykk" aria-pressed="true"><span style="--d: 24px"></span></button>
+        <button type="button" class="knapp storrelse" data-storrelse="3" aria-label="Veldig tykk" aria-pressed="false"><span style="--d: 36px"></span></button>
+      </div>
+    </div>
+
+    <div class="arkplass">
+      <div id="ark">
+        <canvas id="maling" width="1600" height="1200"></canvas>
+        <img id="strek" alt="" draggable="false">
+      </div>
+    </div>
+
+    <div class="handlinger" role="toolbar" aria-label="Handlinger">
+      <button type="button" class="knapp rund" id="hjem" aria-label="Til forsiden"><svg><use href="#i-hjem"/></svg></button>
+      <div class="gruppe">
+        <button type="button" class="knapp rund" id="angre" aria-label="Angre" aria-disabled="true"><svg><use href="#i-angre"/></svg></button>
+        <button type="button" class="knapp rund" id="tom" aria-label="Tøm arket (hold inne)"><svg><use href="#i-tom"/></svg></button>
+        <button type="button" class="knapp rund" id="lagre-bilde" aria-label="Lagre som bilde"><svg class="vanlig"><use href="#i-lagre"/></svg><svg class="hake"><use href="#i-hake"/></svg></button>
+      </div>
+    </div>
+
+    <div class="farger" role="toolbar" aria-label="Farger">
+      <div class="stifter" id="stifter"></div>
+      <button type="button" class="knapp regnbueknapp" id="regnbue" aria-label="Alle farger"></button>
+    </div>
+
+    <div id="regnbuepanel" hidden role="dialog" aria-label="Alle farger">
+      <div class="regnbuekort">
+        <canvas id="fargeflate" width="340" height="170"></canvas>
+        <button type="button" class="knapp rund" id="lukk-regnbue" aria-label="Lukk"><svg><use href="#i-lukk"/></svg></button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
