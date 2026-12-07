@@ -16,7 +16,7 @@ test('alle animasjoner hører til en tegning som finnes', () => {
   for (const id of Object.keys(ANIMASJONER)) assert.ok(ider.has(id), id);
 });
 
-test('alle 10 favorittene har animasjon', { todo: 'kommer i oppgave 7' }, () => {
+test('alle 10 favorittene har animasjon', () => {
   assert.deepEqual(Object.keys(ANIMASJONER).sort(), [...FAVORITTER].sort());
 });
 

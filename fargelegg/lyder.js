@@ -181,6 +181,24 @@ const LYDFUNKSJONER = {
     tone(c, ut, { f: 300, tilF: 900, t: t + 1.15, lengde: 0.35, type: 'sawtooth', volum: 0.12 });
     tone(c, ut, { f: 900, tilF: 300, t: t + 1.55, lengde: 0.35, type: 'sawtooth', volum: 0.12 });
   },
+  // Ild: et stort «fwoosh» med knitring.
+  ild(c, ut, t) {
+    sus(c, ut, { t, lengde: 1.3, f: 300, tilF: 1400, q: 0.8, kurve: [[0.12, 0.9], [0.9, 0.7]] });
+    sus(c, ut, { t, lengde: 1.3, type: 'lowpass', f: 160, q: 0.7, kurve: [[0.1, 0.6], [1, 0.4]] });
+    let s = 9;
+    const tilf = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < 12; i++) {
+      sus(c, ut, { t: t + 0.1 + tilf() * 1.1, lengde: 0.03, type: 'highpass', f: 3000, kurve: [[0.003, 0.5]] });
+    }
+  },
+  // Vannsprut: sprut fra blåsehullet i støt, og små bobleplopp.
+  vannsprut(c, ut, t) {
+    for (const s of [0, 0.3, 0.6]) {
+      sus(c, ut, { t: t + s, lengde: 0.35, type: 'highpass', f: 1800, tilF: 900, kurve: [[0.02, 0.7], [0.15, 0.4]] });
+    }
+    [0.2, 0.45, 0.7, 0.95, 1.2].forEach((s, i) =>
+      tone(c, ut, { f: 500 + i * 90, tilF: 1100 + i * 120, t: t + s, lengde: 0.08, volum: 0.3, angrep: 0.005 }));
+  },
   // Bjeller: dingle-dingle gjennom hele turen.
   bjeller(c, ut, t) {
     let s = 3;

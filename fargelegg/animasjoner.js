@@ -411,6 +411,107 @@ export const ANIMASJONER = {
     };
   })(),
 
+  // Dragen bøyer hodet bakover, kaster det fram og sprur ild mens vingen flakser.
+  'ridder-drage': (() => {
+    const bue = (cx, cy, rx, ry, fra, til, n) => Array.from({ length: n + 1 }, (_, i) => {
+      const a = ((fra + ((til - fra) * i) / n) * Math.PI) / 180;
+      return [Math.round((cx + rx * Math.cos(a)) * 10) / 10, Math.round((cy + ry * Math.sin(a)) * 10) / 10];
+    });
+    // Hodet: tett langs hodets kant der halsen går inn, romslig ellers (horn, snute, øye)
+    const hode = [...bue(540, 190, 77.4, 63.4, 64, 165, 10), [455, 176], [458, 68], [508, 104], [524, 112],
+      [550, 54], [568, 58], [600, 148], [640, 168], [668, 192], [668, 236], ...bue(610, 215, 55.4, 41.4, 30, 130, 7)]; // de to buene møtes under snuten
+    const ild = '<path d="M652 212 Q710 168 792 186 Q768 214 796 244 Q722 266 652 234 Z" fill="#FF6A00" '
+      + 'stroke="#000" stroke-width="6" stroke-linejoin="round"/>'
+      + '<path d="M656 218 Q706 196 760 204 Q744 220 762 234 Q708 244 656 230 Z" fill="#FFD21F" '
+      + 'stroke="#000" stroke-width="4" stroke-linejoin="round"/>';
+    const flakk = Array.from({ length: 8 }, (_, i) => ({ t: 260 + i * 110, sx: 1, sy: i % 2 ? 1.12 : 0.86 }));
+    return {
+      varighet: 2500,
+      deler: [
+        {
+          navn: 'vinge', streker: true,
+          omrade: [[296, 320], [172, 104], [236, 112], [254, 160], [284, 140], [304, 186], [340, 176], [352, 226],
+            [392, 232], [392, 312]],
+        },
+        // kroppen ligger fast oppå vingeroten
+        { navn: 'kropp', omrade: ellipse(360, 380, 134.5, 104.5, 0, 48), streker: true },
+        { navn: 'hode', omrade: hode, streker: true }, // spisse horn: ta med alle streker inni
+      ],
+      lag: [
+        {
+          del: 'vinge', senter: [343, 300], lengde: 500, gjenta: 5,
+          steg: steg(500, { t: 0 }, { t: 125, vri: 10 }, { t: 375, vri: -10 }, { t: 500 }),
+        },
+        { del: 'kropp', steg: [{ ved: 0 }, { ved: 1 }] },
+        {
+          del: 'hode', senter: [560, 245], // dreier rundt der snuten møter halsen, så skjøten der holder seg dekket
+          steg: steg(2500, { t: 0 }, { t: 450, vri: -16, myk: 'ease-in' }, { t: 650, vri: 4 }, { t: 1100, vri: 2 },
+            { t: 1500, vri: 5 }, { t: 1900, vri: 3 }, { t: 2300 }, { t: 2500 }),
+        },
+        {
+          effekt: ild, forelder: 'hode', senter: [654, 223], start: 600, lengde: 1350,
+          steg: steg(1350, { t: 0, sx: 0, sy: 0.5, synlig: 0 }, { t: 60, sx: 0.2, sy: 0.7, synlig: 1, myk: 'ease-out' },
+            { t: 200, sx: 1, sy: 1 }, ...flakk, { t: 1200, synlig: 1 }, { t: 1350, sx: 0.4, sy: 0.6, synlig: 0 }),
+        },
+      ],
+      lyder: [{ navn: 'ild', ved: 600 }],
+    };
+  })(),
+
+  // Hvalen vugger på bølgene, og vannsøylen fra blåsehullet pumper mens dråper faller.
+  'hav-hval': (() => {
+    // Bølgekanten litt over streken: havet ligger fast oppå hvalen
+    const bolger = [];
+    for (let k = 0; k < 9; k++) {
+      const x = -10 + k * 100;
+      bolger.push(...kurve([x, 370], [x + 50, k % 2 ? 390 : 350], [x + 100, 370], 6).slice(k ? 1 : 0));
+    }
+    const havkant = [...bolger.map(([x, y]) => [x, Math.round((y - 5) * 10) / 10]), [890, 610], [-10, 610]];
+    const drape = ([x, y]) => `<path transform="translate(${x} ${y}) scale(0.6)" `
+      + 'd="M0 -18 C10 -4 12 4 12 8 C12 15 6 20 0 20 C-6 20 -12 15 -12 8 C-12 4 -10 -4 0 -18 Z" '
+      + 'fill="#8FD8FF" stroke="#000" stroke-width="7"/>';
+    const fall = (punkter, dx) => ({
+      effekt: punkter.map(drape).join(''), forelder: 'hval', senter: [468, 150], start: 150, lengde: 700, gjenta: 3,
+      steg: steg(700, { t: 0, synlig: 0 }, { t: 100, x: dx * 0.15, y: -10, synlig: 1, myk: 'ease-in' },
+        { t: 700, x: dx, y: 150, synlig: 0 }),
+    });
+    return {
+      varighet: 2400,
+      deler: [
+        {
+          // hullet: himmel øverst, hvalens egen farge nederst (der hvalen synker ned i havet)
+          navn: 'hval', streker: true, punkter: [[420, 300], [165, 300], [128, 250], [198, 244]],
+          fyll: [[300, 150], [420, 300, 340]],
+          omrade: [[76, 226], [110, 212], [160, 222], [200, 212], [240, 226], [300, 202], [420, 200], [520, 202],
+            [590, 232], [640, 280], [662, 330], [664, 396], [180, 396], [150, 380]],
+        },
+        {
+          navn: 'fontene', streker: true,
+          omrade: [[384, 100], [530, 100], [530, 172], [562, 172], [562, 212], [536, 214], [480, 232], [456, 232],
+            [378, 214]],
+        },
+        { navn: 'hav', omrade: havkant, streker: true },
+      ],
+      lag: [
+        {
+          del: 'hval', senter: [420, 380],
+          steg: steg(2400, { t: 0 }, { t: 400, y: 6, vri: -3 }, { t: 800, y: 6, vri: 3 }, { t: 1200, y: 6, vri: -3 },
+            { t: 1600, y: 6, vri: 3 }, { t: 2000, y: 3, vri: -1 }, { t: 2400 }),
+        },
+        {
+          del: 'fontene', forelder: 'hval', senter: [468, 214],
+          steg: steg(2400, { t: 0 }, { t: 300, sx: 1.1, sy: 1.35, myk: 'ease-out' }, { t: 600, sy: 0.9 },
+            { t: 900, sx: 1.08, sy: 1.3, myk: 'ease-out' }, { t: 1200, sy: 0.95 }, { t: 1500, sx: 1.05, sy: 1.2 },
+            { t: 1900 }, { t: 2400 }),
+        },
+        fall([[400, 150], [384, 172], [420, 128]], -70),
+        fall([[520, 150], [540, 128], [506, 172]], 70),
+        { del: 'hav', steg: [{ ved: 0 }, { ved: 1 }] },
+      ],
+      lyder: [{ navn: 'vannsprut', ved: 100 }],
+    };
+  })(),
+
   // Sleden letter, flyr ut til høyre, kommer inn fra venstre over himmelen forbi månen og lander.
   'jul-slede': {
     varighet: 2600,
