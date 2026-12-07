@@ -21,7 +21,8 @@
   import { lagRegioner } from '../../fargelegg/regioner.js';
 
   const q = new URLSearchParams(location.search);
-  const ider = q.get('ider') ? q.get('ider').split(',')
+  const kjente = new Set(TEGNINGER.map((t) => t.id));
+  const ider = q.get('ider') ? q.get('ider').split(',').filter((id) => kjente.has(id))
     : TEGNINGER.filter((t) => !q.get('tema') || t.tema === q.get('tema')).map((t) => t.id);
   const prove = await (await fetch('../provepunkter.json')).json();
   const ark = document.getElementById('ark');
@@ -40,7 +41,9 @@
   for (const id of ider) {
     const rad = document.createElement('section');
     rad.className = 'rad';
-    rad.innerHTML = `<h2>${id}</h2>`;
+    const overskrift = document.createElement('h2');
+    overskrift.textContent = id;
+    rad.append(overskrift);
     const img = new Image();
     img.src = '../../fargelegg/' + tegningsfil(id);
     await img.decode();
@@ -78,7 +81,11 @@
     rad.append(img, c);
     const info = document.createElement('p');
     info.className = 'info';
-    info.innerHTML = `${reg.antall} felt, ${smaa} små felt. ` + (lekk.length ? `<span class="feil">${lekk.join('; ')}</span>` : 'ingen lekkasje');
+    info.textContent = `${reg.antall} felt, ${smaa} små felt. `;
+    const status = document.createElement('span');
+    status.textContent = lekk.length ? lekk.join('; ') : 'ingen lekkasje';
+    if (lekk.length) status.className = 'feil';
+    info.append(status);
     rad.append(info);
     ark.append(rad);
   }
