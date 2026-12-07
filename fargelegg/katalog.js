@@ -160,6 +160,22 @@ export const TEGNINGER = [
   { id: 'blank', tema: 'tegn-selv' },
 ];
 
+// «Nytt ark» i Tegn selv: hvert nye ark får id blank-<tidspunkt> og bruker det blanke arket.
+const EGET_ARK = /^blank-[1-9][0-9]*$/;
+
 export function tegningsfil(id) {
-  return `tegninger/${id}.svg`;
+  return EGET_ARK.test(id) ? 'tegninger/blank.svg' : `tegninger/${id}.svg`;
+}
+
+export function nyttArkId(na = Date.now()) {
+  return `blank-${na}`;
+}
+
+export function erTegning(id) {
+  return EGET_ARK.test(id) || TEGNINGER.some((t) => t.id === id);
+}
+
+// De nye arkene blant id-ene (f.eks. alt som er lagret), nyeste først.
+export function egneArk(ider) {
+  return [...ider].filter((id) => EGET_ARK.test(id)).sort((a, b) => Number(b.slice(6)) - Number(a.slice(6)));
 }

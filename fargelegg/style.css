@@ -157,6 +157,14 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
   clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
 }
 
+.nytt-ark svg {
+  display: block;
+  width: 46%;
+  height: 100%;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
 .tomt {
   grid-column: 1 / -1;
   justify-self: center;

@@ -1,6 +1,6 @@
 // Starter appen, bytter mellom forsiden og tegneskjermen ut fra #id i adressen,
 // og husker tegningene på iPaden.
-import { TEGNINGER } from './katalog.js';
+import { erTegning } from './katalog.js';
 import { lagForside } from './forside.js';
 import { lagTegneskjerm } from './tegneskjerm.js';
 import { apneLager } from './lagring.js';
@@ -105,7 +105,7 @@ function vis() {
   const id = gjeldendeId();
   if (id === aktivId) return;
   lagreNa();
-  if (TEGNINGER.some((t) => t.id === id)) {
+  if (erTegning(id)) {
     aktivId = id;
     ulagret = false;
     forside.skjul();
