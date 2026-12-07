@@ -114,6 +114,12 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
   box-shadow: 0 0 0 5px #fff, 0 8px 0 rgba(0, 0, 0, .28);
 }
 
+/* stående iPad: litt mindre temaknapper, så alle ni får plass på én rad */
+@media (max-width: 860px) {
+  .temaer { gap: 12px 14px; }
+  .tema { width: 66px; height: 66px; font-size: 33px; }
+}
+
 .flisene {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

@@ -98,12 +98,27 @@ Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins søn
 - Det skal ikke være merkenavn eller kjente figurer (Hot Wheels, Marvel, klubbmerker). Alt er egne tegninger, og de er glade og ikke skumle.
 - Spec, plan og byggelogg ligger i `PersonligeProsjekter\Fargelegg-arbeid`, utenfor repoet, fordi repoet er offentlig.
 
+## Utseende
+- Designidéen er et tegnebord om kvelden: tavleblå bakgrunn (`#1D2B64`), hvitt papir med tape, og ekte fargestifter i et pennal nederst.
+- Tittelen bruker skriften Bagel Fat One (`fonter/`). Ellers er det bare ikoner, ingen ord barnet må lese.
+- Den valgte fargen vises i penselen, tusjen, bøtta og tykkelsesprikkene, så barnet ser hva som er valgt.
+- Liggende iPad: verktøy til venstre, arket i midten, handlinger til høyre og fargestifter under. Stående iPad: alt under arket.
+
 ## Filer
 - `fargelegg/`: alt som publiseres.
+  - `app.js` starter appen og bytter mellom forsiden og tegneskjermen ut fra `#id` i adressen.
+  - `forside.js` lager temaknappene og tegningene som løse ark med tape.
+  - `tegneskjerm.js` styrer verktøy, tykkelser, fargestifter, regnbuepanelet og arket.
+  - `tegneflate.js` er malingslerretet: pensel, tusj, viskelær, fyllbøtte, tøm og angre.
   - `regioner.js` deler strektegningen i felt for fyllbøtta.
-  - Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
-  - `sw.js` gjør at appen virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers viser iPaden gammelt innhold.
+  - `angrestakk.js`, `farger.js`, `lagring.js` (IndexedDB, med reserve når lagring er sperret) og `del.js` («lagre som bilde»).
+  - `katalog.js` har alle temaene og tegningene. Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
+  - `sw.js` gjør at appen virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers viser iPaden gammelt innhold. Fillisten `FILER` lages med `python fargelegg-utvikling/verktoy/oppdater_filer.py`.
 - `fargelegg-utvikling/`: tester og verktøy, som ikke brukes av appen.
+  - `provepunkter.json` har prøvepunkter for hver tegning. Første punkt er i bakgrunnen, og alle punktene skal ligge i hvert sitt felt.
+  - `verktoy/kontaktark.html?tema=<tema>` viser tegningene ved siden av en automatisk fargelagt versjon, så du ser om fyllbøtta lekker. Ta bilde med `verktoy/skjermbilde.py`.
+- Tegningene lages med Python-skript i `PersonligeProsjekter\Fargelegg-arbeid\tegnekilder` (ett per tema pluss `hjelp.py`). Skriptene skriver både svg-filen og prøvepunktene. Rett i skriptet og kjør det på nytt, ikke rett i svg-filen for hånd.
+- Regler for nye tegninger: tykkelse på strek minst 5, de fleste felt minst ca. 32×32, ingen tynne kiler der to streker nesten møtes, og hvit fylling skjuler streker bak andre former, så rekkefølgen i filen betyr noe.
 - `.gitignore` utelater mapper som heter `data/`. Ikke bruk det mappenavnet i `fargelegg/`.
 
 ## Testing

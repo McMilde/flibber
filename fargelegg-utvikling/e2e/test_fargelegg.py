@@ -30,6 +30,14 @@ def test_forside_viser_9_temaknapper_og_flisene_til_valgt_tema(ny_side, base_url
     expect(side.locator("button.flis[data-id=blank]")).to_be_visible()
 
 
+@pytest.mark.parametrize("bredde,hoyde", [(820, 1180), (768, 1024)])
+def test_temaknappene_star_pa_en_rad_ogsa_staende(ny_side, base_url, bredde, hoyde):
+    side = apne(ny_side, base_url, "", bredde, hoyde)
+    expect(side.locator(".tema")).to_have_count(9)
+    topper = side.eval_on_selector_all(".tema", "els => els.map((e) => e.offsetTop)")
+    assert len(set(topper)) == 1, topper
+
+
 def test_valgt_tema_huskes(ny_side, base_url):
     side = apne(ny_side, base_url)
     side.locator("button.tema[data-tema=tegn-selv]").click()
