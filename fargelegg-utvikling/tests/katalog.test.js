@@ -51,7 +51,7 @@ for (const { id } of TEGNINGER.filter((t) => t.id !== 'blank')) {
   });
 }
 
-test('katalogen er komplett', { todo: 'fylles opp i oppgave 2–8' }, () => {
+test('katalogen er komplett', () => {
   assert.equal(TEGNINGER.length, 141);
   const perTema = {};
   for (const t of TEGNINGER) perTema[t.tema] = (perTema[t.tema] || 0) + 1;
@@ -59,4 +59,19 @@ test('katalogen er komplett', { todo: 'fylles opp i oppgave 2–8' }, () => {
     fotball: 15, biler: 14, sport: 10, maskiner: 13, fly: 10, dyr: 10, dinoer: 12,
     hav: 12, rom: 12, roboter: 10, ridder: 11, jul: 11, 'tegn-selv': 1,
   });
+});
+
+test('de 40 gamle tegningene finnes fortsatt', () => {
+  const gamle = [
+    'fotball-spiss', 'fotball-keeper', 'fotball-mal', 'fotball-pokal', 'fotball-stadion', 'fotball-drakt',
+    'fotball-dino', 'bil-racer', 'bil-monstertruck', 'bil-loop', 'bil-rally', 'bil-haihopp', 'bil-dragracer',
+    'maskin-brannbil', 'maskin-politibil', 'maskin-ambulanse', 'maskin-gravemaskin', 'maskin-traktor',
+    'dino-trex', 'dino-triceratops', 'dino-langhals', 'dino-egg', 'dino-skateboard', 'rom-rakett',
+    'rom-astronaut', 'rom-ufo', 'rom-robot', 'rom-planeter', 'hav-hai', 'hav-blekksprut', 'hav-sjorover',
+    'hav-ubat', 'ridder-drage', 'ridder-ridder', 'ridder-borg', 'ridder-superhelt', 'jul-nisse',
+    'jul-juletre', 'jul-pepperkakehus', 'jul-snomann',
+  ];
+  assert.equal(gamle.length, 40);
+  const ider = new Set(TEGNINGER.map((t) => t.id));
+  for (const id of gamle) assert.ok(ider.has(id), `${id} mangler`);
 });

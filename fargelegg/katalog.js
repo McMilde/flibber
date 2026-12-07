@@ -150,6 +150,13 @@ export const TEGNINGER = [
   { id: 'jul-juletre', tema: 'jul' },
   { id: 'jul-pepperkakehus', tema: 'jul' },
   { id: 'jul-snomann', tema: 'jul' },
+  { id: 'jul-reinsdyr', tema: 'jul' },
+  { id: 'jul-slede', tema: 'jul' },
+  { id: 'jul-pipe', tema: 'jul' },
+  { id: 'jul-strompe', tema: 'jul' },
+  { id: 'jul-snokule', tema: 'jul' },
+  { id: 'jul-julekuler', tema: 'jul' },
+  { id: 'jul-pepperkakemenn', tema: 'jul' },
   { id: 'blank', tema: 'tegn-selv' },
 ];
 
