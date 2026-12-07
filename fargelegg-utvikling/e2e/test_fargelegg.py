@@ -19,10 +19,10 @@ def antall_i_tema(side, tema):
 
 # ---------- forsiden ----------
 
-def test_forside_viser_9_temaknapper_og_flisene_til_valgt_tema(ny_side, base_url):
+def test_forside_viser_13_temaknapper_og_flisene_til_valgt_tema(ny_side, base_url):
     side = apne(ny_side, base_url)
     expect(side.locator("#forside")).to_be_visible()
-    expect(side.locator("button.tema")).to_have_count(9)
+    expect(side.locator("button.tema")).to_have_count(13)
     side.locator("button.tema[data-tema=fotball]").click()
     expect(side.locator("button.tema[data-tema=fotball]")).to_have_attribute("aria-pressed", "true")
     expect(side.locator("#forside button.flis")).to_have_count(antall_i_tema(side, "fotball"))
@@ -30,12 +30,13 @@ def test_forside_viser_9_temaknapper_og_flisene_til_valgt_tema(ny_side, base_url
     expect(side.locator("button.flis[data-id=blank]")).to_be_visible()
 
 
-@pytest.mark.parametrize("bredde,hoyde", [(820, 1180), (768, 1024)])
-def test_temaknappene_star_pa_en_rad_ogsa_staende(ny_side, base_url, bredde, hoyde):
+@pytest.mark.parametrize("bredde,hoyde", SKJERMER)
+def test_temaknappene_star_i_to_rader_7_og_6(ny_side, base_url, bredde, hoyde):
     side = apne(ny_side, base_url, "", bredde, hoyde)
-    expect(side.locator(".tema")).to_have_count(9)
+    expect(side.locator(".tema")).to_have_count(13)
     topper = side.eval_on_selector_all(".tema", "els => els.map((e) => e.offsetTop)")
-    assert len(set(topper)) == 1, topper
+    assert len(set(topper[:7])) == 1 and len(set(topper[7:])) == 1, topper
+    assert topper[7] > topper[0], topper
 
 
 def test_valgt_tema_huskes(ny_side, base_url):

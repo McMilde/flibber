@@ -90,8 +90,9 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px 16px;
-  max-width: 1000px;
+  gap: 16px 16px;
+  /* plass til nøyaktig 7 knapper (7 × 78 + 6 × 16 = 642), så de 13 legger seg i to rader: 7 + 6 */
+  max-width: 700px;
   margin: 18px auto 30px;
 }
 
@@ -112,12 +113,6 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
   background: var(--sol);
   transform: scale(1.12) rotate(-6deg);
   box-shadow: 0 0 0 5px #fff, 0 8px 0 rgba(0, 0, 0, .28);
-}
-
-/* stående iPad: litt mindre temaknapper, så alle ni får plass på én rad */
-@media (max-width: 860px) {
-  .temaer { gap: 12px 14px; }
-  .tema { width: 66px; height: 66px; font-size: 33px; }
 }
 
 .flisene {

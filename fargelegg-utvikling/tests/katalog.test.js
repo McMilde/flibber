@@ -9,9 +9,9 @@ const MAPPE = fileURLToPath(new URL('../../fargelegg/', import.meta.url));
 const PROVE = JSON.parse(readFileSync(new URL('../provepunkter.json', import.meta.url), 'utf8'));
 const LOVLIGE_FARGER = new Set(['none', '#000', '#fff', '#000000', '#ffffff', 'black', 'white']);
 
-test('temaene er de 9 i riktig rekkefølge', () => {
+test('temaene er de 13 i riktig rekkefølge', () => {
   assert.deepEqual(TEMAER.map((t) => t.id),
-    ['fotball', 'biler', 'maskiner', 'dinoer', 'rom', 'hav', 'ridder', 'jul', 'tegn-selv']);
+    ['fotball', 'biler', 'sport', 'maskiner', 'fly', 'dyr', 'dinoer', 'hav', 'rom', 'roboter', 'ridder', 'jul', 'tegn-selv']);
   for (const t of TEMAER) assert.ok(t.ikon && t.navn, t.id);
 });
 
@@ -51,11 +51,12 @@ for (const { id } of TEGNINGER.filter((t) => t.id !== 'blank')) {
   });
 }
 
-test('katalogen er komplett', () => {
-  assert.equal(TEGNINGER.length, 41);
+test('katalogen er komplett', { todo: 'fylles opp i oppgave 2–8' }, () => {
+  assert.equal(TEGNINGER.length, 141);
   const perTema = {};
   for (const t of TEGNINGER) perTema[t.tema] = (perTema[t.tema] || 0) + 1;
   assert.deepEqual(perTema, {
-    fotball: 7, biler: 6, maskiner: 5, dinoer: 5, rom: 5, hav: 4, ridder: 4, jul: 4, 'tegn-selv': 1,
+    fotball: 15, biler: 14, sport: 10, maskiner: 13, fly: 10, dyr: 10, dinoer: 12,
+    hav: 12, rom: 12, roboter: 10, ridder: 11, jul: 11, 'tegn-selv': 1,
   });
 });
