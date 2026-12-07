@@ -1,0 +1,10 @@
+{
+  "name": "fargelegg-utvikling",
+  "private": true,
+  "type": "module",
+  "description": "Tester og verktøy for Fargelegg (flibber.no/fargelegg)",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

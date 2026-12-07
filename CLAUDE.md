@@ -82,3 +82,37 @@ Et privat familieprosjekt, ikke Mack. Det ligger på samme domene og i samme rep
 - Ta med alle tilstander: velkomst, strek med og uten tegning, ukjent delt lenke, at alle strekene er vist, at lagring er blokkert, og kopiert lenke.
 - Ved større endringer: test i Playwright på mobil (390×780 og 390×540) og PC (1366×768), se på skjermbildene og rett feil før du sier at noe er ferdig.
 - Skill tydelig mellom hva som er bygget og hva som faktisk er testet når du rapporterer.
+
+---
+
+# Fargelegg (flibber.no/fargelegg)
+
+Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins sønn på 5 år, laget for iPad og lagt på hjemskjermen. Den har 40 egne tegninger og én blank side, og verktøyene er pensel, tusj, fyllbøtte og viskelær. Tegningene huskes på iPaden og kan lagres som bilde. Den ligger i samme repo som Pipeslipp og Rampenissen, men har ingenting med dem å gjøre.
+
+## Hva som er bestemt (2026-12-07)
+- Han fargelegger med pensel og fyllbøtte.
+- Tegningene huskes på iPaden (IndexedDB), og knappen «lagre som bilde» åpner delemenyen.
+- Det er 8 temaer pluss «Tegn selv»: fotball, kule biler, utrykning og maskiner, dinosaurer, verdensrommet, havet, drager og riddere, og jul.
+- Det skal ikke være tekst barnet må lese. Alt styres med store ikoner, og knappene er minst 52×52 CSS-px.
+- Det skal ikke være lyd, innlogging, server, database, sporing eller reklame. Forslag til ekstra funksjoner står i spec-en og bygges ikke uten at Eivin ber om det.
+- Det skal ikke være merkenavn eller kjente figurer (Hot Wheels, Marvel, klubbmerker). Alt er egne tegninger, og de er glade og ikke skumle.
+- Spec, plan og byggelogg ligger i `PersonligeProsjekter\Fargelegg-arbeid`, utenfor repoet, fordi repoet er offentlig.
+
+## Filer
+- `fargelegg/`: alt som publiseres.
+  - `regioner.js` deler strektegningen i felt for fyllbøtta.
+  - Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
+  - `sw.js` gjør at appen virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers viser iPaden gammelt innhold.
+- `fargelegg-utvikling/`: tester og verktøy, som ikke brukes av appen.
+- `.gitignore` utelater mapper som heter `data/`. Ikke bruk det mappenavnet i `fargelegg/`.
+
+## Testing
+- `cd fargelegg-utvikling && npm test` kjører logikktestene.
+- `cd fargelegg-utvikling && python -m pytest e2e -q` kjører nettlesertestene i Chromium. Safari finnes ikke på PC-en, så delemenyen og hjemskjermappen må prøves på iPaden.
+
+## Designarbeidsflyt
+- Bruk `frontend-design`-skillen ved større endringer i utseendet. Si fra hvis den ikke er tilgjengelig.
+- Appen er laget for en femåring på iPad. Den skal være leken og fargesterk, med store, runde knapper.
+- Ta med alle tilstander: lasting, tom tegning, aktivt verktøy og valgt farge, at lagring er sperret, og hake når bildet er lagret.
+- Ved større endringer: test i Playwright på iPad liggende (1180×820) og stående (820×1180), gammel iPad (1024×768) og PC (1366×768). Se på skjermbildene og rett feil før du sier at noe er ferdig.
+- Skill tydelig mellom hva som er bygget og hva som faktisk er testet når du rapporterer.
