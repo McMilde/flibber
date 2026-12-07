@@ -352,6 +352,27 @@ button:focus-visible { outline: 4px solid var(--sol); outline-offset: 3px; }
 #tom.holder::before { transform: scale(1); transition: transform .8s linear; }
 .rund[aria-disabled="true"] { opacity: .45; }
 
+/* stjerneknappen: «Ferdig!» starter feiringen */
+#ferdig {
+  width: 80px;
+  height: 80px;
+  background: var(--sol);
+  box-shadow: 0 5px 0 #C99A00, 0 0 0 5px rgba(255, 210, 31, .25);
+}
+#ferdig svg { width: 54px; height: 54px; }
+#ferdig:active { box-shadow: 0 2px 0 #C99A00, 0 0 0 5px rgba(255, 210, 31, .25); }
+
+/* feiringen ligger oppå arket; et trykk på den hopper over resten */
+#feiring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+}
+#feiring .lag { position: absolute; inset: 0; pointer-events: none; }
+#feiring .lag > canvas, #feiring .lag > svg { position: absolute; display: block; }
+#feiring .stjerne { position: absolute; overflow: visible; pointer-events: none; }
+
 #lagre-bilde .hake { display: none; }
 #lagre-bilde.lagret { background: #8BD346; }
 #lagre-bilde.lagret .vanlig { display: none; }

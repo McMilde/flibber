@@ -3,6 +3,8 @@ import { FARGESTIFTER, fargeIFlate, hexTilRgb } from './farger.js';
 import { tegningsfil } from './katalog.js';
 import { Tegneflate, BREDDE, HOYDE } from './tegneflate.js';
 import { settSammen, tilBlob, delBilde } from './del.js';
+import { lagFeiring } from './feiring.js';
+import { lasOpp } from './lyder.js';
 
 const HOLD_TOM_MS = 800;
 
@@ -35,7 +37,15 @@ export function lagTegneskjerm(el, { onHjem }) {
   const tomKnapp = el.querySelector('#tom');
   const tegneflate = new Tegneflate(el.querySelector('#maling'));
   const lagreKnapp = el.querySelector('#lagre-bilde');
+  const feiring = lagFeiring({ ark, tegneflate, strek });
   let aktivId = null;
+
+  // ---- stjerneknappen: feiring når tegningen er ferdig ----
+  el.querySelector('#ferdig').addEventListener('click', () => {
+    if (!aktivId || feiring.aktiv) return;
+    lasOpp(); // må skje direkte i trykket, ellers spiller ikke iPaden lyd
+    feiring.start(aktivId);
+  });
 
   const tilstand = { verktoy: 'pensel', storrelse: 2, farge: FARGESTIFTER[0] };
   const lyttere = { verktoy: [], storrelse: [], farge: [] };
@@ -238,6 +248,7 @@ export function lagTegneskjerm(el, { onHjem }) {
     // Andre deler (tegneflaten) kan lytte på endringer i verktøy, tykkelse og farge.
     lytt(hva, f) { lyttere[hva].push(f); },
     apne(id, malingBlob) {
+      feiring.stopp();
       aktivId = id;
       lagreKnapp.classList.remove('lagret');
       el.hidden = false;
@@ -249,6 +260,7 @@ export function lagTegneskjerm(el, { onHjem }) {
       return tegneflate.apne(tegningsfil(id), malingBlob);
     },
     lukk() {
+      feiring.stopp();
       aktivId = null;
       el.hidden = true;
     },
