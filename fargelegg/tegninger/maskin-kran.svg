@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M138 250 L156 250 M123.9 283.9 L136.7 296.7 M90 298 L90 316 M56.1 283.9 L43.3 296.7 M42 250 L24 250 M56.1 216.1 L43.3 203.3 M90 202 L90 184 M123.9 216.1 L136.7 203.3"/>
+    <circle cx="90" cy="250" r="34"/>
+    <circle cx="78.4" cy="243.2" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="101.6" cy="243.2" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M75.4 256.8 Q90 268.7 104.6 256.8"/>
+    <path fill="none" d="M0 520 H800"/>
+    <g transform="translate(720 520) scale(0.8)">
+      <rect x="-13" y="-70" width="26" height="70"/>
+      <path d="M-30 -66 C-80 -66 -84 -126 -48 -136 C-52 -176 4 -192 22 -164 C56 -184 92 -146 70 -116 C96 -96 70 -60 36 -66 Z"/>
+    </g>
+    <rect x="60" y="330" width="220" height="190"/>
+    <rect x="90" y="360" width="50" height="40"/>
+    <rect x="90" y="430" width="50" height="40"/>
+    <rect x="200" y="360" width="50" height="40"/>
+    <rect x="200" y="430" width="50" height="40"/>
+    <path fill="none" d="M360 30 L140 90 M360 30 L700 90"/>
+    <path d="M330 90 L360 30 L390 90 Z"/>
+    <rect x="330" y="130" width="60" height="390"/>
+    <path fill="none" d="M330 130 L390 180 L330 230 L390 280 L330 330 L390 380 L330 430 L390 480 L330 520"/>
+    <rect x="120" y="90" width="600" height="50"/>
+    <path fill="none" d="M120 140 L150 90 L180 140 L210 90 L240 140 L270 90 L300 140 L330 90 L360 140 L390 90 L420 140 L450 90 L480 140 L510 90 L540 140 L570 90 L600 140 L630 90 L660 140 L690 90 L720 140"/>
+    <rect x="130" y="140" width="90" height="60"/>
+    <rect x="390" y="140" width="70" height="60" rx="6"/>
+    <rect x="404" y="152" width="42" height="30" rx="4"/>
+    <rect x="585" y="140" width="50" height="16" rx="4"/>
+    <path fill="none" stroke-width="6" d="M610 156 V330 M610 330 L570 360 M610 330 L650 360"/>
+    <rect x="560" y="360" width="100" height="70"/>
+    <path fill="none" stroke-width="6" d="M560 360 L660 430 M660 360 L560 430"/>
+  </g>
+</svg>

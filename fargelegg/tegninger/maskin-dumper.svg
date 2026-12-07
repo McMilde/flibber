@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M518 70 L536 70 M503.9 103.9 L516.7 116.7 M470 118 L470 136 M436.1 103.9 L423.3 116.7 M422 70 L404 70 M436.1 36.1 L423.3 23.3 M470 22 L470 4 M503.9 36.1 L516.7 23.3"/>
+    <circle cx="470" cy="70" r="34"/>
+    <circle cx="458.4" cy="63.2" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="481.6" cy="63.2" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M455.4 76.8 Q470 88.7 484.6 76.8"/>
+    <path transform="translate(620 120) scale(0.8)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <path fill="none" d="M0 520 H800"/>
+    <path d="M-10 520 Q60 440 170 520 Z"/>
+    <rect x="-10" y="-10" width="20" height="158.9" rx="10" transform="translate(400 410) rotate(149.7)"/>
+    <g transform="translate(130 410) rotate(-25)">
+      <path d="M0 0 L380 0 L400 -110 L-10 -110 Z"/>
+      <path fill="none" d="M120 0 L124 -110 M250 0 L258 -110"/>
+    </g>
+    <circle cx="86" cy="446" r="22"/><circle cx="54" cy="488" r="20"/><circle cx="112" cy="494" r="18"/><circle cx="40" cy="410" r="18"/>
+    <rect x="110" y="410" width="470" height="40" rx="8"/>
+    <g transform="translate(20 0)"><path d="M520 470 L520 250 Q520 236 536 236 L630 236 Q648 236 656 252 L700 340 L724 350 Q736 356 736 372 L736 470 Z"/><path d="M548 256 L626 256 Q636 256 640 266 L672 336 L548 336 Z"/><ellipse cx="726" cy="390" rx="8" ry="12"/></g>
+    <circle cx="200" cy="470" r="46"/>
+    <circle cx="200" cy="470" r="26.7"/>
+    <path fill="none" stroke-width="6" d="M200 460.8 L200 443.3 M208.7 467.2 L225.4 461.8 M205.4 477.4 L215.7 491.6 M194.6 477.4 L184.3 491.6 M191.3 467.2 L174.6 461.8"/>
+    <circle cx="200" cy="470" r="9.2"/>
+    <circle cx="330" cy="470" r="46"/>
+    <circle cx="330" cy="470" r="26.7"/>
+    <path fill="none" stroke-width="6" d="M330 460.8 L330 443.3 M338.7 467.2 L355.4 461.8 M335.4 477.4 L345.7 491.6 M324.6 477.4 L314.3 491.6 M321.3 467.2 L304.6 461.8"/>
+    <circle cx="330" cy="470" r="9.2"/>
+    <circle cx="650" cy="470" r="46"/>
+    <circle cx="650" cy="470" r="26.7"/>
+    <path fill="none" stroke-width="6" d="M650 460.8 L650 443.3 M658.7 467.2 L675.4 461.8 M655.4 477.4 L665.7 491.6 M644.6 477.4 L634.3 491.6 M641.3 467.2 L624.6 461.8"/>
+    <circle cx="650" cy="470" r="9.2"/>
+  </g>
+</svg>
