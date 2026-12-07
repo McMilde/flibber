@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M380 52 C380 26 420 26 420 44 C420 56 404 58 400 66 M330 82 L400 58 L470 82"/>
+    <path d="M300 90 L360 70 Q400 100 440 70 L500 90 L580 150 L545 215 L505 195 L505 400 L295 400 L295 195 L255 215 L220 150 Z"/>
+    <path fill="none" d="M360 70 Q400 140 440 70"/>
+    <path fill="none" d="M562.4 136.8 L527.4 201.8 M237.6 136.8 L272.6 201.8"/>
+    <path d="M344 216 L384 184 L402 184 L402 330 L368 330 L368 228 L344 240 Z"/>
+    <ellipse cx="452" cy="257" rx="40" ry="73"/>
+    <ellipse cx="452" cy="257" rx="16" ry="44"/>
+    <path d="M120 440 L300 440 L310 560 L225 562 L210 500 L195 562 L110 560 Z"/>
+    <path fill="none" d="M117 466 H303"/>
+    <path d="M560 430 L610 430 L610 520 Q610 562 570 562 L520 562 Q496 562 496 540 Q496 518 530 518 L560 518 Z"/>
+    <path d="M650 430 L700 430 L700 520 Q700 562 660 562 L610 562 Q586 562 586 540 Q586 518 620 518 L650 518 Z"/>
+    <path fill="none" stroke-width="6" d="M560 452 H610 M560 474 H610 M650 452 H700 M650 474 H700"/>
+    <g transform="translate(400 520) scale(1.1)">
+      <circle r="36"/>
+      <path stroke-width="6" d="M0 -13 L12.4 -4 L7.6 10.5 L-7.6 10.5 L-12.4 -4 Z"/>
+      <path fill="none" stroke-width="6" d="M0 -13 V-36 M12.4 -4 L34.2 -11.1 M7.6 10.5 L21.2 29.1 M-7.6 10.5 L-21.2 29.1 M-12.4 -4 L-34.2 -11.1"/>
+    </g>
+  </g>
+</svg>

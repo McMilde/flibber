@@ -25,7 +25,13 @@ const FILER = [
   'tegneflate.js',
   'tegneskjerm.js',
   'tegninger/blank.svg',
+  'tegninger/fotball-dino.svg',
+  'tegninger/fotball-drakt.svg',
+  'tegninger/fotball-keeper.svg',
+  'tegninger/fotball-mal.svg',
+  'tegninger/fotball-pokal.svg',
   'tegninger/fotball-spiss.svg',
+  'tegninger/fotball-stadion.svg',
 ];
 
 self.addEventListener('install', (hendelse) => {

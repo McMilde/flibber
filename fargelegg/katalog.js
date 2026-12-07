@@ -14,6 +14,12 @@ export const TEMAER = [
 
 export const TEGNINGER = [
   { id: 'fotball-spiss', tema: 'fotball' },
+  { id: 'fotball-keeper', tema: 'fotball' },
+  { id: 'fotball-mal', tema: 'fotball' },
+  { id: 'fotball-pokal', tema: 'fotball' },
+  { id: 'fotball-stadion', tema: 'fotball' },
+  { id: 'fotball-drakt', tema: 'fotball' },
+  { id: 'fotball-dino', tema: 'fotball' },
   { id: 'blank', tema: 'tegn-selv' },
 ];
 
