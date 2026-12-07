@@ -87,12 +87,14 @@ Et privat familieprosjekt, ikke Mack. Det ligger på samme domene og i samme rep
 
 # Fargelegg (flibber.no/fargelegg)
 
-Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins sønn på 5 år, laget for iPad og lagt på hjemskjermen. Den har 40 egne tegninger og én blank side, og verktøyene er pensel, tusj, fyllbøtte og viskelær. Tegningene huskes på iPaden og kan lagres som bilde. Den ligger i samme repo som Pipeslipp og Rampenissen, men har ingenting med dem å gjøre.
+Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins sønn på 5 år, laget for iPad og lagt på hjemskjermen. Den har 140 egne tegninger i 12 temaer pluss «Tegn selv» (blanke ark), og verktøyene er pensel, tusj, fyllbøtte og viskelær. Tegningene huskes på iPaden og kan lagres som bilde. Den ligger i samme repo som Pipeslipp og Rampenissen, men har ingenting med dem å gjøre.
 
 ## Hva som er bestemt (2026-12-07)
 - Han fargelegger med pensel og fyllbøtte.
 - Tegningene huskes på iPaden (IndexedDB), og knappen «lagre som bilde» åpner delemenyen.
-- Det er 8 temaer pluss «Tegn selv»: fotball, kule biler, utrykning og maskiner, dinosaurer, verdensrommet, havet, drager og riddere, og jul.
+- Det er 12 temaer pluss «Tegn selv»: fotball, kule biler, sport og triks, utrykning og maskiner, fly/tog/båter, dyr, dinosaurer, havet, verdensrommet, roboter og monstre, drager og riddere, og jul. Temaknappene står i to rader (7 + 6).
+- (2026-12-07, utgave 2) 100 nye tegninger kom til. De 40 gamle id-ene er uendret, så fargelagte tegninger på iPaden er beholdt.
+- «Tegn selv»: først ligger et ark med gult pluss som åpner et nytt, blankt ark (id `blank-<tidspunkt>`, bruker `tegninger/blank.svg`). Ark det er tegnet på blir liggende, nyeste først. Ark som aldri tegnes på, eller som tømmes med søppelbøtta, forsvinner av seg selv. Det opprinnelige `blank` står alltid.
 - Det skal ikke være tekst barnet må lese. Alt styres med store ikoner, og knappene er minst 52×52 CSS-px.
 - Det skal ikke være lyd, innlogging, server, database, sporing eller reklame. Forslag til ekstra funksjoner står i spec-en og bygges ikke uten at Eivin ber om det.
 - Det skal ikke være merkenavn eller kjente figurer (Hot Wheels, Marvel, klubbmerker). Alt er egne tegninger, og de er glade og ikke skumle.
@@ -107,18 +109,19 @@ Et privat familieprosjekt, ikke Mack. Det er en fargeleggingsapp for Eivins søn
 ## Filer
 - `fargelegg/`: alt som publiseres.
   - `app.js` starter appen og bytter mellom forsiden og tegneskjermen ut fra `#id` i adressen.
-  - `forside.js` lager temaknappene og tegningene som løse ark med tape.
+  - `forside.js` lager temaknappene og tegningene som løse ark med tape, og pluss-arket i «Tegn selv».
   - `tegneskjerm.js` styrer verktøy, tykkelser, fargestifter, regnbuepanelet og arket.
   - `tegneflate.js` er malingslerretet: pensel, tusj, viskelær, fyllbøtte, tøm og angre.
   - `regioner.js` deler strektegningen i felt for fyllbøtta.
   - `angrestakk.js`, `farger.js`, `lagring.js` (IndexedDB, med reserve når lagring er sperret) og `del.js` («lagre som bilde»).
-  - `katalog.js` har alle temaene og tegningene. Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
+  - `katalog.js` har alle temaene og tegningene, og reglene for nye ark (`erTegning`, `nyttArkId`, `egneArk`). Tegningene ligger i `tegninger/<id>.svg` med `viewBox 0 0 800 600` og bare svart og hvit.
   - `sw.js` gjør at appen virker uten nett. **Øk `VERSJON` i `sw.js` ved hver endring som publiseres**, ellers viser iPaden gammelt innhold. Fillisten `FILER` lages med `python fargelegg-utvikling/verktoy/oppdater_filer.py`.
 - `fargelegg-utvikling/`: tester og verktøy, som ikke brukes av appen.
   - `provepunkter.json` har prøvepunkter for hver tegning. Første punkt er i bakgrunnen, og alle punktene skal ligge i hvert sitt felt.
   - `verktoy/kontaktark.html?tema=<tema>` viser tegningene ved siden av en automatisk fargelagt versjon, så du ser om fyllbøtta lekker. Ta bilde med `verktoy/skjermbilde.py`.
-- Tegningene lages med Python-skript i `PersonligeProsjekter\Fargelegg-arbeid\tegnekilder` (ett per tema pluss `hjelp.py`). Skriptene skriver både svg-filen og prøvepunktene. Rett i skriptet og kjør det på nytt, ikke rett i svg-filen for hånd.
-- Regler for nye tegninger: tykkelse på strek minst 5, de fleste felt minst ca. 32×32, ingen tynne kiler der to streker nesten møtes, og hvit fylling skjuler streker bak andre former, så rekkefølgen i filen betyr noe.
+- Tegningene lages med Python-skript i `PersonligeProsjekter\Fargelegg-arbeid\tegnekilder` (ett per tema, `<tema>2.py` for tilleggene i utgave 2, pluss `hjelp.py`). Skriptene skriver både svg-filen og prøvepunktene. Rett i skriptet og kjør det på nytt, ikke rett i svg-filen for hånd.
+- `Fargelegg-arbeid\sjekk.py <id-er eller prefiks->` sjekker prøvepunktene (på strek, utenfor arket, to punkter i samme felt) og foreslår nye punkter. Kjør den etter hvert tegneskript.
+- Regler for nye tegninger: tykkelse på strek minst 5 (bruk ikke `scale()` større enn 1 på en form med strek, da blir streken feil; skaler punktene i stedet), de fleste felt minst ca. 32×32, ingen tynne kiler der to streker nesten møtes, og hvit fylling skjuler streker bak andre former, så rekkefølgen i filen betyr noe.
 - `.gitignore` utelater mapper som heter `data/`. Ikke bruk det mappenavnet i `fargelegg/`.
 
 ## Testing
