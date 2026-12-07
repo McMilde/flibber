@@ -41,6 +41,18 @@ export const TEGNINGER = [
   { id: 'rom-ufo', tema: 'rom' },
   { id: 'rom-robot', tema: 'rom' },
   { id: 'rom-planeter', tema: 'rom' },
+  { id: 'hav-hai', tema: 'hav' },
+  { id: 'hav-blekksprut', tema: 'hav' },
+  { id: 'hav-sjorover', tema: 'hav' },
+  { id: 'hav-ubat', tema: 'hav' },
+  { id: 'ridder-drage', tema: 'ridder' },
+  { id: 'ridder-ridder', tema: 'ridder' },
+  { id: 'ridder-borg', tema: 'ridder' },
+  { id: 'ridder-superhelt', tema: 'ridder' },
+  { id: 'jul-nisse', tema: 'jul' },
+  { id: 'jul-juletre', tema: 'jul' },
+  { id: 'jul-pepperkakehus', tema: 'jul' },
+  { id: 'jul-snomann', tema: 'jul' },
   { id: 'blank', tema: 'tegn-selv' },
 ];
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <g fill="#fff" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M740 80 L758 80 M725.4 115.4 L738.1 128.1 M690 130 L690 148 M654.6 115.4 L641.9 128.1 M640 80 L622 80 M654.6 44.6 L641.9 31.9 M690 30 L690 12 M725.4 44.6 L738.1 31.9"/>
+    <circle cx="690" cy="80" r="36"/>
+    <circle cx="677.8" cy="72.8" r="5" fill="#000" stroke-width="5"/>
+    <circle cx="702.2" cy="72.8" r="5" fill="#000" stroke-width="5"/>
+    <path fill="none" stroke-width="6" d="M674.8 87.2 Q690 99.8 705.2 87.2"/>
+    <path fill="none" stroke-width="6" d="M90 230 Q110 212 130 230 Q150 212 170 230 M200 180 Q215 166 230 180 Q245 166 260 180"/>
+    <path transform="translate(60 140) scale(0.9)" d="M0 0 A28 28 0 0 1 10 -50 A38 38 0 0 1 78 -68 A32 32 0 0 1 135 -45 A24 24 0 0 1 140 0 Z"/>
+    <rect x="322" y="60" width="16" height="302"/>
+    <rect x="522" y="100" width="16" height="262"/>
+    <path d="M338 64 L410 84 L338 104 Z"/>
+    <path d="M538 104 L590 118 L538 132 Z"/>
+    <path d="M250 120 Q330 140 410 120 Q430 210 410 300 Q330 280 250 300 Q230 210 250 120 Z"/>
+    <path d="M330 170 L340.6 195.4 L368 197.6 L347.1 215.6 L353.5 242.4 L330 228 L306.5 242.4 L312.9 215.6 L292 197.6 L319.4 195.4 Z"/>
+    <path d="M460 160 Q530 175 600 160 Q615 235 600 310 Q530 295 460 310 Q445 235 460 160 Z"/>
+    <path fill="none" d="M452.5 235 H607.5"/>
+    <path d="M130 320 L250 320 L250 360 L690 360 L610 500 Q400 520 200 500 Z"/>
+    <path fill="none" d="M156.4 388 H674"/>
+    <circle cx="300" cy="425" r="14"/>
+    <circle cx="380" cy="425" r="14"/>
+    <circle cx="460" cy="425" r="14"/>
+    <circle cx="540" cy="425" r="14"/>
+    <path d="M0 470 Q50 450 100 470 T200 470 T300 470 T400 470 T500 470 T600 470 T700 470 T800 470 L800 620 L0 620 Z"/>
+    <path fill="none" stroke-width="6" d="M80 530 Q100 518 120 530 M300 560 Q320 548 340 560 M520 530 Q540 518 560 530 M660 570 Q680 558 700 570"/>
+  </g>
+</svg>

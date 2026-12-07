@@ -50,3 +50,12 @@ for (const { id } of TEGNINGER.filter((t) => t.id !== 'blank')) {
     for (const [x, y] of punkter) assert.ok(x >= 0 && x <= 800 && y >= 0 && y <= 600, `${x},${y} utenfor`);
   });
 }
+
+test('katalogen er komplett', () => {
+  assert.equal(TEGNINGER.length, 41);
+  const perTema = {};
+  for (const t of TEGNINGER) perTema[t.tema] = (perTema[t.tema] || 0) + 1;
+  assert.deepEqual(perTema, {
+    fotball: 7, biler: 6, maskiner: 5, dinoer: 5, rom: 5, hav: 4, ridder: 4, jul: 4, 'tegn-selv': 1,
+  });
+});
