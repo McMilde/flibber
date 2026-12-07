@@ -1,0 +1,73 @@
+// Gjør at Fargelegg virker uten nett.
+// Øk VERSJON når noe endres, så iPaden henter alt på nytt.
+const VERSJON = 'v1';
+const LAGER = `fargelegg-${VERSJON}`;
+
+const FILER = [
+  './',
+  'index.html',
+  'style.css',
+  'app.js',
+  'angrestakk.js',
+  'del.js',
+  'farger.js',
+  'fonter/bagel-fat-one-400.woff2',
+  'forside.js',
+  'ikon/apple-touch-icon.png',
+  'ikon/ikon-192.png',
+  'ikon/ikon-512.png',
+  'ikon/ikon-maskable-512.png',
+  'ikon/ikon.svg',
+  'katalog.js',
+  'lagring.js',
+  'manifest.webmanifest',
+  'regioner.js',
+  'tegneflate.js',
+  'tegneskjerm.js',
+  'tegninger/blank.svg',
+  'tegninger/fotball-spiss.svg',
+];
+
+self.addEventListener('install', (hendelse) => {
+  hendelse.waitUntil(
+    caches.open(LAGER)
+      .then((lager) => lager.addAll(FILER.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (hendelse) => {
+  hendelse.waitUntil(
+    caches.keys()
+      .then((navn) => Promise.all(navn.filter((n) => n.startsWith('fargelegg-') && n !== LAGER).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// Vis lagret versjon med en gang, og hent ny i bakgrunnen til neste gang.
+self.addEventListener('fetch', (hendelse) => {
+  const { request } = hendelse;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+
+  // Lagre alltid uten spørrestreng og #, og la selve siden ha én fast nøkkel.
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  const nokkel = request.mode === 'navigate' ? self.registration.scope : url.href;
+
+  hendelse.respondWith((async () => {
+    const lager = await caches.open(LAGER);
+    const lagret = await lager.match(nokkel);
+    const fraNett = fetch(request)
+      .then(async (svar) => {
+        if (svar.ok && svar.status === 200) await lager.put(nokkel, svar.clone()).catch(() => {});
+        return svar;
+      })
+      .catch(() => undefined);
+    if (lagret) {
+      hendelse.waitUntil(fraNett);
+      return lagret;
+    }
+    return (await fraNett) ?? (await lager.match('./')) ?? Response.error();
+  })());
+});

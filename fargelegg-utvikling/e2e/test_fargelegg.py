@@ -326,3 +326,34 @@ def test_snu_ipaden_beholder_malingen_og_treffer_riktig(ny_side, base_url):
     side.locator("[data-verktoy=tusj]").click()
     dra(side, (760, 200), (840, 200))
     assert nesten(piksel(side, 800, 200), RØD), piksel(side, 800, 200)  # strøk tegnes av nettleseren: ±2 i avrunding
+
+
+# ---------- hjemskjermapp og uten nett ----------
+
+def test_virker_uten_nett(ny_side, base_url):
+    side = apne(ny_side, base_url)
+    side.wait_for_function(
+        "() => navigator.serviceWorker.getRegistration().then((r) => !!(r && r.active))", timeout=10000)
+    side.reload()
+    side.wait_for_function("() => navigator.serviceWorker.controller !== null", timeout=10000)
+    side.context.set_offline(True)
+    side.reload()
+    expect(side.locator("#forside")).to_be_visible()
+    side.locator("button.tema[data-tema=fotball]").click()
+    side.locator(f"button.flis[data-id={TEGNING}]").click()
+    expect(side.locator("#tegneskjerm")).to_be_visible()
+    klar(side)
+    side.locator("[data-verktoy=fyll]").click()
+    trykk(side, *GRESS)
+    side.wait_for_function("([x, y]) => window.__fargelegg.piksel(x, y)[3] === 255", arg=list(GRESS))
+
+
+def test_manifest_og_ikoner(ny_side, base_url):
+    side = apne(ny_side, base_url)
+    manifest = side.evaluate("async () => (await fetch(document.querySelector('link[rel=manifest]').href)).json()")
+    assert manifest["short_name"] == "Fargelegg"
+    assert manifest["display"] == "standalone"
+    assert manifest["orientation"] == "any"
+    for ikon in manifest["icons"]:
+        assert side.evaluate("async (src) => (await fetch(src)).ok", ikon["src"]), ikon["src"]
+    assert side.locator("link[rel=apple-touch-icon]").count() == 1

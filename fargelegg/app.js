@@ -126,3 +126,13 @@ Object.assign(window.__fargelegg, {
   venteLagret: () => kjede,
   venteApnet: () => apnet,
 });
+
+// Uten nett: service worker. iPad-appen på hjemskjermen sjekker sjelden etter nye versjoner,
+// så be om en sjekk hver gang appen kommer fram igjen.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+  }).catch(() => {});
+}

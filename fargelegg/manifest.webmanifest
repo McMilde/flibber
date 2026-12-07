@@ -1,0 +1,18 @@
+{
+  "name": "Fargelegg",
+  "short_name": "Fargelegg",
+  "description": "Fargeleggingsark med fotball, kule biler, dinosaurer og mye mer.",
+  "lang": "nb",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1D2B64",
+  "theme_color": "#1D2B64",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
